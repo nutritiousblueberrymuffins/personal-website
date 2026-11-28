@@ -2211,6 +2211,353 @@ button.event-card[aria-current="true"] {
     line-height: 1.25rem;
 }
 
+/* ---------- Timeline map ----------
+   timeline-map.js: "Open as a map" turns the timeline into a full-screen, hand-drawn map, in the
+   spirit of Excalidraw. The paper (.timeline-map__viewport) carries the dot grid, scaled and
+   shifted with the view so it feels endless; the world (.timeline-map__world) is one transformed
+   box holding the thread (a Rough.js sketch under the cards), the cards, and the ink drawn on
+   top. Only the world's transform changes while panning and zooming. */
+
+/* "Open as a map", next to the timeline's arrows: a chip with a folded-map icon. */
+.timeline-map-open {
+    gap: 0.4375rem;
+}
+
+/* While it's open the page underneath stays still; see :root.journey-open for why snapping is
+   off too. The things pinned to the window step aside. */
+:root.map-open {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+    scroll-snap-type: none;
+}
+
+html.map-open :is(.office-toggle, .section-guide, .scroll-progress) {
+    visibility: hidden;
+}
+
+.timeline-map {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    font-family: "Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
+}
+
+.timeline-map[hidden] {
+    display: none;
+}
+
+.timeline-map__viewport {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    background-color: var(--color-canvas);
+    background-image: radial-gradient(circle, rgb(157 174 196 / 0.7) 1.2px, transparent 1.9px);
+    background-size: 28px 28px;
+}
+
+.timeline-map__viewport.is-panning {
+    cursor: grabbing;
+}
+
+.timeline-map--pen .timeline-map__viewport {
+    cursor: crosshair;
+}
+
+.timeline-map--erase .timeline-map__viewport {
+    cursor: cell;
+}
+
+.timeline-map__world {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+}
+
+/* Both drawing layers sit at the world's origin and simply overflow: their contents can be
+   anywhere on the paper. */
+.map-thread,
+.map-ink {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 1px;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.map-stroke__line {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* The eraser's target: a fat, invisible copy of each stroke. */
+.map-stroke__hit {
+    fill: none;
+    stroke: transparent;
+    stroke-width: 18px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: stroke;
+}
+
+/* A card: a sketchy rectangle (its own little SVG) with the words on top. */
+.map-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    width: 200px;
+    height: 96px;
+    padding: 0.75rem 1rem;
+    color: var(--color-ink);
+    line-height: 1.15;
+}
+
+.timeline-map--move .map-card {
+    cursor: grab;
+}
+
+.map-card.is-dragging {
+    cursor: grabbing;
+    filter: drop-shadow(0 10px 10px rgb(34 43 54 / 0.22));
+}
+
+.map-card__paper {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.map-card > span {
+    position: relative;
+}
+
+.map-card__date {
+    color: var(--color-muted);
+    font-size: 0.9375rem;
+}
+
+.map-card__title {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: 1.125rem;
+}
+
+.map-card__type {
+    margin-top: auto;
+    color: var(--color-brand);
+    font-size: 0.9375rem;
+}
+
+.map-card--today {
+    color: #fff;
+}
+
+.map-card--today .map-card__date,
+.map-card--today .map-card__type {
+    color: rgb(255 255 255 / 0.8);
+}
+
+/* A little label hanging over the card's top edge: where it began, you are here, upcoming. */
+.map-card__badge {
+    position: absolute;
+    top: -1.375rem;
+    left: 0.5rem;
+    color: var(--color-brand);
+    font-size: 0.9375rem;
+    white-space: nowrap;
+}
+
+.map-card--upcoming .map-card__badge {
+    color: var(--color-muted);
+}
+
+/* Floating controls, in the site's own (non-handwritten) type. */
+.timeline-map__head,
+.timeline-map__close,
+.timeline-map__tools {
+    position: absolute;
+    font-family: var(--font-sans);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 10px 28px -16px rgb(34 43 54 / 0.35);
+}
+
+.timeline-map__head {
+    top: 1rem;
+    left: 1rem;
+    max-width: 22rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-card);
+}
+
+.timeline-map__title {
+    color: var(--color-ink);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    line-height: 1.25rem;
+}
+
+.timeline-map__hint {
+    margin-top: 0.125rem;
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+}
+
+.timeline-map__close {
+    top: 1rem;
+    right: 1rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    color: var(--color-muted);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+}
+
+.timeline-map__close:hover {
+    color: var(--color-ink);
+    border-color: var(--color-axis);
+}
+
+.timeline-map__tools {
+    bottom: 1.25rem;
+    left: 50%;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: calc(100% - 2rem);
+    padding: 0.375rem;
+    border-radius: 999px;
+    transform: translateX(-50%);
+}
+
+.timeline-map__group {
+    display: flex;
+    align-items: center;
+    gap: 0.125rem;
+}
+
+.timeline-map__group + .timeline-map__group,
+.timeline-map__group + .map-tool--reset {
+    padding-left: 0.5rem;
+    border-left: 1px solid var(--color-border);
+}
+
+.map-tool {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    min-width: 2.25rem;
+    height: 2.25rem;
+    padding: 0 0.5rem;
+    color: var(--color-muted);
+    font: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    background: none;
+    border: 0;
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: color 160ms ease, background-color 160ms ease;
+}
+
+.map-tool:hover {
+    color: var(--color-ink);
+    background: var(--color-canvas);
+}
+
+.map-tool[aria-pressed="true"] {
+    color: var(--color-on-brand);
+    background: var(--color-brand);
+}
+
+.timeline-map__zoom {
+    min-width: 3rem;
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+}
+
+/* The pen colours: a dot each, ringed when chosen. */
+.map-colour {
+    width: 1.75rem;
+    height: 1.75rem;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.map-colour::before {
+    content: "";
+    display: block;
+    width: 0.875rem;
+    height: 0.875rem;
+    margin: auto;
+    background: var(--ink);
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3px transparent;
+    transition: box-shadow 160ms ease;
+}
+
+.map-colour[aria-pressed="true"]::before {
+    box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--ink);
+}
+
+@media (max-width: 640px) {
+    .timeline-map__head {
+        max-width: calc(100% - 5rem);
+        padding: 0.625rem 0.75rem;
+    }
+
+    .timeline-map__hint {
+        display: none;
+    }
+
+    /* The tools wrap onto two rows in a rounded box; the zoom readout goes (pinch instead). */
+    .timeline-map__tools {
+        bottom: 0.75rem;
+        gap: 0.25rem;
+        width: calc(100% - 1.5rem);
+        padding: 0.375rem 0.5rem;
+        border-radius: var(--radius-card);
+    }
+
+    .timeline-map__zoom,
+    .map-tool--reset span {
+        display: none;
+    }
+}
+
+@media print {
+    .timeline-map {
+        display: none;
+    }
+}
+
 /* ---------- My story ----------
    my-story.js: the "My story" tab opens a journey in 3D (words in index.html's
    <template id="my-story">). The camera pulls back and tilts: the page (.page) lies back like a

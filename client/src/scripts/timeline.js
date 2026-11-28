@@ -865,3 +865,6 @@ function render() {
 }
 
 render();
+
+// The same entries and labels for the full-screen map (timeline-map.js).
+export { entries, withToday, cardDate, LABELS, START_ID, NOW_ID, isUpcoming };

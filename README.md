@@ -82,7 +82,9 @@ npm run preview
   repeat in both directions, so dragging (mouse), swiping (touch), flicking, a sideways trackpad
   swipe, the back / forward arrows and the arrow keys keep going forward or backward, looping
   from the newest entry round to the oldest. It always settles with one entry centred; the selected entry's date range, organisation, summary and links show in a
-  panel under it, so `org`, `summary` and `links` are worth filling in.
+  panel under it, so `org`, `summary` and `links` are worth filling in. "Open as a map" shows the
+  same entries as a full-screen, hand-drawn map (Rough.js) that visitors can pan, zoom, rearrange
+  and draw on; nothing they do is saved.
 - **Projects and contact details:** the project cards, the email link and the GitHub links are plain
   markup in `client/index.html`.
 - **Sharing image and touch icon:** `docs/sharing-image/og.html` and `icon.html` are the sources

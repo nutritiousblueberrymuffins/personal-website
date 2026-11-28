@@ -120,7 +120,8 @@ Both halves deploy automatically from GitHub Actions on every push to `main`.
   `.label-section` and the caption styles. Each uses fluid `clamp()` sizes.
 
 - **Font:** Inter Variable (weights 100–900) from `@fontsource-variable/inter`. It is imported in
-  `main.js` and bundled by Vite, so no request goes to Google Fonts.
+  `main.js` and bundled by Vite, so no request goes to Google Fonts. The timeline map's handwriting
+  is Patrick Hand (`@fontsource/patrick-hand`), loaded the same way.
 
 - **Components** (`client/src/styles/site.css`):
 
@@ -230,7 +231,7 @@ the hero strip and the section guide link to.
 | Hero | `top` | Photo frame: a slideshow of six photos (arrows and a "2 / 6" counter in the top-right corner, click or swipe the photo, arrow keys; loops) under a name-tag card, intro heading and text, "View projects" button, links to GitHub · LinkedIn · Email, and the "On this thread" strip |
 | About | `about` | "At a glance" card listing background, focus, stack and next, and two paragraphs |
 | Projects | `projects` | A sideways carousel of project cards (two at a time, one on phones) with back / forward arrows, each card topped with a screenshot: NoTestudo and Nexus (linking to their sites) and this website (linking to its GitHub repo) |
-| Timeline | `timeline` | Arrows, the endless strip and the details panel (see [section 7](#7-interactive-timeline)) |
+| Timeline | `timeline` | Arrows, the endless strip, the details panel, and "Open as a map" (see [section 7](#7-interactive-timeline)) |
 | Contact | `contact` | Email, LinkedIn and GitHub cards |
 
 The page also has:
@@ -489,9 +490,36 @@ the thread, in the order they happened.
 | Trackpad sideways swipe / Shift + wheel | Scrolls; settles 140 ms after scrolling stops | `wheel` |
 | ← / → keys (strip focused) | Step one entry | `key` |
 | Home / End keys | Oldest / newest entry | `key` |
+| "Open as a map" (`#timeline-map-open`) | Opens the full-screen map (below) | – |
 
 The `n / total` position shows next to the arrows. A hint reads "Drag the thread or use the arrows",
 or "Swipe…" on touch screens.
+
+### The map
+
+"Open as a map" turns the timeline into a full-screen, hand-drawn map in the spirit of Excalidraw
+(`timeline-map.js`, "Timeline map" in `site.css`): every entry is a sketchy card along a wobbly navy
+thread on the site's dotted paper, oldest first, laid out as a snake of rows (six per row, three on
+a phone). The Today card is solid navy, upcoming ones are dashed, and the first carries "Where it
+began". The cards and the thread are drawn by Rough.js with fixed seeds, so the wobble never
+jitters; the handwriting is Patrick Hand (`@fontsource/patrick-hand`), self-hosted like Inter.
+
+- **Looking around:** drag the paper to pan (mouse, touch or pen); the wheel pans, Ctrl + wheel or a
+  trackpad pinch zooms toward the pointer, two fingers pinch on a phone; the arrow keys pan, + / -
+  zoom, 0 fits everything on screen. It opens fitted to the window, but never below 45%: on a phone
+  it shows the start of the thread instead.
+- **Playing with it:** with the Move tool (V), drag any card and the thread follows. The Pen (P)
+  draws freehand in navy, red or green; the Eraser (E) rubs strokes out (each stroke has a fat,
+  invisible twin to hit). "Reset map" puts the cards back and clears the drawing.
+- **Nothing is saved**, by design: a refresh starts over. Until a card has been moved, the snake is
+  laid out again each time the map opens, so it suits the window's width.
+- **How it's drawn:** one transformed box (`.timeline-map__world`, `translate` then `scale`) holds
+  the thread layer, the cards and the ink layer; only its transform changes while panning and
+  zooming, at most once a frame. The paper's dot grid is scaled and shifted with the view so it feels
+  endless. Screen to paper is `(screen - offset) / scale`.
+- **It's a modal dialog:** the rest of the page is inert while it's open, × or Escape closes it, and
+  focus goes back to the button. The timeline section stays the accessible version; the map is a
+  visual extra.
 
 ### Where it lives
 
@@ -543,6 +571,8 @@ or "Swipe…" on touch screens.
 - **Feel:** the constants at the top of `timeline.js`: `DRAG_THRESHOLD`, `MOMENTUM_MS`, `MAX_CARRY` and
   `EASE`.
 - **New type:** add it to `TYPES` in `timeline.js` (its label on the cards) and to the schema.
+- **The map:** `CARD` (size, spacing, swing, row gap), `perRow()`, `ZOOM` and `COLOURS` at the top of
+  `timeline-map.js`; the sketchiness is the `roughness` and `bowing` options there.
 
 ---
 
@@ -964,6 +994,7 @@ the tokens in [section 2](#2-threadline-design-system).
 | `client/src/scripts/motion.js` | Reveals, ripples, tilt, glow, magnet, progress bar |
 | `client/src/scripts/hero-thread.js` | Hero "On this thread" drifting strip |
 | `client/src/scripts/timeline.js` | The endless timeline and its details panel |
+| `client/src/scripts/timeline-map.js` | "Open as a map": the timeline as a full-screen, hand-drawn map (Rough.js) to pan, zoom, rearrange and draw on; nothing is saved (see [section 7](#7-interactive-timeline)) |
 | `client/src/scripts/photo-slides.js` | Hero photo slideshow: arrows, counter, click / swipe, arrow keys, screen-reader announcements |
 | `client/src/scripts/project-carousel.js` | Project carousel arrows: step one card, fade out at each end, hide if all cards fit |
 | `client/src/scripts/section-flow.js` | Section guide, chapter lines, current section |

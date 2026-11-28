@@ -84,18 +84,31 @@
     </template>
 
     <!-- "To-do list": todo-list.js turns this into the tab on the left of the header and the
-         drawer it opens, a read-only checklist of my goals. Each <li> is a goal, shown in this
-         order: data-done ticks it off, and data-when is the short date on its right (optional).
-         Edit the words freely. -->
+         drawer it opens, a read-only checklist: the things I'm working through to learn software
+         engineering, in order. Each <li> is an item: data-done ticks it off, data-when is the
+         short note on its right (optional), and a <span class="todo-item__links"> holds links to
+         the material. Edit the words freely. -->
     <template id="todo-list">
         <ul>
-            <li data-when="2027">Start the CPA</li>
-            <li data-when="Next">Land a software engineering role</li>
-            <li data-done data-when="Nov 2026">Put this website on GitHub Pages</li>
-            <li data-done data-when="Oct 2026">Learn Git and GitHub</li>
-            <li data-done data-when="Sep 2026">Start developer work at narb</li>
-            <li data-done data-when="Summer 2026">Work through the foundations: HTML, CSS, JavaScript, Python and C</li>
+            <li data-when="almost">Basic computer shortcuts, and how to use a computer without being a boomer <span class="todo-item__links"><a href="https://support.microsoft.com/en-us/windows/" target="_blank" rel="noopener">Windows</a> · <a href="https://support.apple.com/guide/mac-help/welcome/mac" target="_blank" rel="noopener">Mac</a> · <a href="https://help.ubuntu.com/" target="_blank" rel="noopener">Ubuntu</a> · just the notes left to write</span></li>
+            <li data-done data-when="Jul 2026"><cite>Code: The Hidden Language of Computer Hardware and Software</cite></li>
+            <li><cite>Computer Systems: A Programmer’s Perspective</cite> <span class="todo-item__links"><a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/" target="_blank" rel="noopener">CMU 15-213</a></span></li>
+            <li>Exploring How Computers Work <span class="todo-item__links"><a href="https://www.youtube.com/watch?v=QZwneRb-zqA" target="_blank" rel="noopener">YouTube</a></span></li>
+            <li>Crash Course Computer Science <span class="todo-item__links"><a href="https://www.youtube.com/playlist?list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo" target="_blank" rel="noopener">YouTube playlist</a></span></li>
+            <li>Build a Modern Computer from First Principles: From Nand to Tetris <span class="todo-item__links"><a href="https://www.coursera.org/learn/build-a-computer" target="_blank" rel="noopener">Coursera</a></span></li>
             <li data-done data-when="Jan 2026">Start Harvard’s CS50</li>
+            <li><cite>C Programming: A Modern Approach</cite>, or <cite>Beej’s Guide to C Programming</cite></li>
+            <li>Tutorial on pointers and arrays in C <span class="todo-item__links"><a href="https://github.com/jflaherty/ptrtut13" target="_blank" rel="noopener">GitHub</a></span></li>
+            <li data-done data-when="Summer 2026">Work through the foundations: HTML, CSS, JavaScript, Python and C</li>
+            <li data-done data-when="Oct 2026">Learn Git and GitHub</li>
+            <li>Data structures <span class="todo-item__links"><a href="https://www.tableau.com/learn/articles/books-about-data-structures-algorithms" target="_blank" rel="noopener">books to pick from</a></span></li>
+            <li>Networking</li>
+            <li data-done>Terminal</li>
+            <li data-done>Web development</li>
+            <li data-done>Databases basics and SQL</li>
+            <li data-done>Computer architecture</li>
+            <li>Linux and operating systems</li>
+            <li>Teach Yourself Computer Science <span class="todo-item__links"><a href="https://teachyourselfcs.com/" target="_blank" rel="noopener">teachyourselfcs.com</a></span></li>
         </ul>
     </template>
 

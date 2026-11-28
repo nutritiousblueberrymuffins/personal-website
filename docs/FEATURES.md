@@ -291,13 +291,16 @@ button at the bottom. Section snapping is off while it's open (browsers measure 
 transforms, so the tilted page would otherwise scroll itself).
 
 **"To-do list" (the tab on the left of the header, under the name):** clicking it, or pulling it
-down, opens a drawer with my goals as a read-only checklist (`todo-list.js`, "To-do list" in
-`site.css`): how many are done ("5 of 7 done") with a navy bar for that share, then each goal with a
-ring that's filled and ticked once it's done, and its date on the right. Open goals are in bold;
-done ones are grey. Screen readers hear "Done:" or "To do:" before each goal. The goals are plain
-HTML in `<template id="todo-list">` in `index.html`: each `<li>` is a goal, shown in that order;
-`data-done` ticks it off, and `data-when` is the short date on its right (optional). Pages without
-the template get no tab.
+down, opens a drawer with a read-only checklist of what Tony is working through to learn software
+engineering (`todo-list.js`, "To-do list" in `site.css`): nineteen items, from basic computer
+shortcuts through *Code*, CS50, C, the foundations, Git, data structures, networking, databases,
+computer architecture and operating systems to Teach Yourself CS; how many are done ("8 of 19 done")
+with a navy bar for that share, then each item with a ring that's filled and ticked once it's done,
+a short note on the right (a date, or "almost") and, underneath, links to the material. Open items
+are in bold; done ones are grey. Screen readers hear "Done:" or "To do:" before each item. The list
+is plain HTML in `<template id="todo-list">` in `index.html`: each `<li>` is an item, shown in that
+order; `data-done` ticks it off, `data-when` is the note on its right (optional), and a
+`<span class="todo-item__links">` holds the links. Pages without the template get no tab.
 
 **The Python mind map** (`python-mindmap/`, linked from About and from the site map): my Python
 study notes as one big Excalidraw drawing, 1,540 elements (633 text blocks, 582 arrows, 278

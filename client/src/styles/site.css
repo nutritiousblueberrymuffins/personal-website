@@ -2225,6 +2225,27 @@ button.event-card[aria-current="true"] {
     font-weight: 400;
 }
 
+.todo-item__text cite {
+    font-style: italic;
+}
+
+/* Under an item: links to the material, and the odd note, small and grey. */
+.todo-item__links {
+    display: block;
+    margin-top: 0.125rem;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-weight: 400;
+    line-height: 1.125rem;
+}
+
+.todo-item__links a {
+    color: var(--color-brand);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
 .todo-item__when {
     flex: none;
     color: var(--color-muted);

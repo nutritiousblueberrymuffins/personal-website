@@ -83,8 +83,9 @@ npm run preview
   swipe, the back / forward arrows and the arrow keys keep going forward or backward, looping
   from the newest entry round to the oldest. It always settles with one entry centred; the selected entry's date range, organisation, summary and links show in a
   panel under it, so `org`, `summary` and `links` are worth filling in.
-- **Site map:** "Map" in the header (or "Open as a map" on the timeline) shows the whole site as a
-  full-screen, hand-drawn map (Rough.js): an island per section with a card for everything in it,
+- **Site map:** the home page opens on a full-screen, hand-drawn map of the whole site (Rough.js),
+  which "Map" in the header (or "Open as a map" on the timeline) brings back; links straight to a
+  section skip it. It's an island per section with a card for everything in it,
   which visitors can pan, zoom, rearrange and draw on, and click to go to that spot on the page;
   nothing they do is saved. The cards are read from the page, so there's nothing to maintain.
 - **Projects and contact details:** the project cards, the email link and the GitHub links are plain

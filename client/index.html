@@ -31,6 +31,12 @@
         if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             document.documentElement.classList.add('motion-ok');
         }
+        // The site map comes first on every load (site-map.js opens it and takes this off again),
+        // so the page stays out of sight until then. A link straight to a section (#timeline, say)
+        // skips it.
+        if (!window.location.hash) {
+            document.documentElement.classList.add('map-first');
+        }
     </script>
 </head>
 

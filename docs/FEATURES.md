@@ -512,7 +512,14 @@ with its name hanging over the top edge and a card for everything in it:
 | Contact | One per contact card | That contact card, lit up |
 
 A thread joins the islands in page order; island names are buttons that go to their section. The
-island the visitor was on when the map opened says "● You are here". "Open as a map" opens zoomed
+island the visitor was on when the map opened says "● You are here".
+
+**It comes first.** On every load of the home page the map opens before the page: the inline
+script in `<head>` adds `map-first` to `<html>` before the first paint, which keeps the page (and the
+things pinned to the window) out of sight; `site-map.js` opens the map as soon as it runs and takes
+the class off when the map closes, so visitors click through to a spot or close it to the top of the
+page. A link straight to a section (`#timeline`, say) skips the map. If scripts never run, the page
+shows itself after 4 s (`map-first-failsafe`). "Open as a map" opens zoomed
 in on the Timeline island. The cards are read from the page itself (headings, project and contact
 cards, the glance facts) plus `timeline.js`'s entries, so they stay in step with the content.
 

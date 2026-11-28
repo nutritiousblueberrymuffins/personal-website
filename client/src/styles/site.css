@@ -2252,6 +2252,20 @@ html.map-open :is(.office-toggle, .section-guide, .scroll-progress) {
     visibility: hidden;
 }
 
+/* The map comes first: index.html's inline script adds map-first before the first paint, so the
+   page waits out of sight until site-map.js has opened the map (and takes the class off when the
+   map closes). Should the script never run, the page shows itself after 4 s anyway. */
+html.map-first :is(.page, .office-toggle, .section-guide, .scroll-progress) {
+    visibility: hidden;
+    animation: map-first-failsafe 0s 4s forwards;
+}
+
+@keyframes map-first-failsafe {
+    to {
+        visibility: visible;
+    }
+}
+
 .site-map {
     position: fixed;
     inset: 0;

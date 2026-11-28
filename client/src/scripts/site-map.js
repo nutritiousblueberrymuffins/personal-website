@@ -1,6 +1,7 @@
-// Site map: the whole website as a full-screen, hand-drawn map, in the spirit of Excalidraw. "Map"
-// in the header, or "Open as a map" next to the timeline's arrows (which opens on the Timeline),
-// takes over the screen with one island per section, in page order down the paper: Intro (with
+// Site map: the whole website as a full-screen, hand-drawn map, in the spirit of Excalidraw. It
+// comes first on every load of the home page (unless the address names a section), and "Map" in
+// the header, or "Open as a map" next to the timeline's arrows (which opens on the Timeline),
+// brings it back. It takes over the screen with one island per section, in page order: Intro (with
 // the header's My story, To-do list and Site stats), About (the At a glance facts), Projects, the
 // Timeline (every entry as a snake of cards along a wobbly thread) and Contact. A sketchy thread
 // joins the islands. The look lives in site.css ("Site map").
@@ -683,6 +684,8 @@ function createMap(islands) {
     pointers.clear();
     root.hidden = true;
     document.documentElement.classList.remove('map-open');
+    // The page can show itself now, if this was the map that came first.
+    document.documentElement.classList.remove('map-first');
     wake(then ?? (() => opener?.focus({ preventScroll: true })));
   }
   // Closes, and once the page is awake again, goes there.
@@ -729,5 +732,12 @@ if (islands.length && (navButton || timelineButton)) {
   if (timelineButton) {
     timelineButton.hidden = false;
     timelineButton.addEventListener('click', () => map.open(timelineButton, { island: 'timeline' }));
+  }
+  // The map comes first on every load (index.html's inline script sets map-first unless the
+  // address names a section): visitors click through to a spot on the page, or close it.
+  if (document.documentElement.classList.contains('map-first')) {
+    map.open(navButton ?? timelineButton);
+  } else {
+    document.documentElement.classList.remove('map-first');
   }
 }

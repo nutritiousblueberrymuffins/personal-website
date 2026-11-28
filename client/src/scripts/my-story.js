@@ -1,15 +1,14 @@
-// "My story": the tab in the middle of the header opens a short journey in 3D. The camera pulls
+// "My story": the tab in the middle of the header opens a note from me in 3D. The camera pulls
 // back and tilts, so you're looking down at the page lying like a sheet on the site's dotted
-// background; a panel pops up out of the page from the tab; and a timeline plays forward from
-// where I started to today, a stop at a time, ending on a quote. The words live in
-// <template id="my-story"> in index.html, so they can be edited as plain HTML; pages without it
-// get no tab. The look lives in site.css ("My story").
+// background, and a panel pops up out of the page from the tab with the story on it: how an
+// accounting kid who flunked C++ ended up here, and the note maps that made the difference, with
+// a button through to the Python note map. The words live in <template id="my-story"> in
+// index.html, so they can be edited as plain HTML; pages without it get no tab. The look lives in
+// site.css ("My story").
 //
 // Close it with the × button, Escape, or a press anywhere around the panel: in one quick move the
-// panel sinks straight back into the page while the camera returns. The timeline can be paused,
-// stepped with the arrows (the buttons or the arrow keys), or jumped by clicking a stop. With
-// reduced motion there's no camera move or pop: the panel simply appears over the frosted page,
-// and the line steps from stop to stop instead of running.
+// panel sinks straight back into the page while the camera returns. With reduced motion there's
+// no camera move or pop: the panel simply appears over the frosted page.
 //
 // Keeping it smooth: everything that moves is a transform or opacity animation, which the browser
 // runs off the main thread. The costly bits of main-thread work (putting the rest of the page to
@@ -43,16 +42,8 @@ const SINK_EASE = 'cubic-bezier(0.4, 0, 1, 1)';
 const RETURN_DELAY = 80;
 const RETURN_MS = 520;
 const RETURN_EASE = 'cubic-bezier(0.25, 0.1, 0.15, 1)';
-// A caption stays up for a moment plus a little per character, so longer ones stay longer.
-const dwellFor = (text) => Math.max(3800, 1600 + text.length * 42);
 
 const CLOSE_ICON = '<svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-const PLAY_ICONS = {
-  pause: '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 2h2v8H3zM7 2h2v8H7z" fill="currentColor"/></svg>',
-  play: '<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 1.8v8.4L10 6z" fill="currentColor"/></svg>',
-  replay: '<svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.6 6.4a3.5 3.5 0 1 0 1-3.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2.4 1.4v2.4h2.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-};
-const PLAY_LABELS = { pause: 'Pause', play: 'Play', replay: 'Replay' };
 
 // The camera at `t` of the way there (0 is where it normally is). Every frame uses the same list of
 // functions, so the browser can blend them smoothly.
@@ -71,14 +62,14 @@ function afterNextFrame(callback) {
   requestAnimationFrame(() => setTimeout(callback, 0));
 }
 
-// The stops and the closing quote, from the template.
+// From the template: the greeting (its first <p>, shown as the panel's title), the paragraphs,
+// and the link out (an <a class="journey__cta">), each a copy.
 function readStory() {
-  const stops = [...template.content.querySelectorAll('ol > li')].map((item) => {
-    const [heading, caption] = item.querySelectorAll('p');
-    const title = heading?.textContent.trim() ?? '';
-    return { label: item.dataset.label || title, heading: title, caption };
-  });
-  return { stops, quote: template.content.querySelector('figure') };
+  const nodes = [...template.content.children].map((node) => node.cloneNode(true));
+  const greeting = nodes.find((node) => node.matches('p'));
+  const link = nodes.find((node) => node.matches('a.journey__cta'));
+  const paragraphs = nodes.filter((node) => node !== greeting && node !== link);
+  return { greeting, paragraphs, link };
 }
 
 function element(tag, className, text) {
@@ -90,7 +81,7 @@ function element(tag, className, text) {
   return node;
 }
 
-function createJourney({ stops, quote }) {
+function createJourney({ greeting, paragraphs, link }) {
   const root = element('div', 'journey');
   root.hidden = true;
   root.setAttribute('role', 'dialog');
@@ -102,71 +93,25 @@ function createJourney({ stops, quote }) {
         <div class="journey__head">
           <div>
             <p class="label-section" id="journey-title">My story</p>
-            <p class="journey__sub">From where I started to today</p>
+            <p class="journey__sub"></p>
           </div>
           <button class="journey__close" type="button" aria-label="Close my story">${CLOSE_ICON}</button>
         </div>
-        <div class="journey__track" style="--stops: ${stops.length}">
-          <span class="journey__line" aria-hidden="true"><span class="journey__fill"></span></span>
-          <ol class="journey__stops"></ol>
-        </div>
-        <div class="journey__stage"></div>
-        <p class="journey__live" aria-live="polite"></p>
-        <div class="journey__foot">
-          <button class="journey__play" type="button"></button>
-          <div class="journey__step">
-            <button class="journey__arrow" type="button" data-step="-1" aria-label="Previous stop">‹</button>
-            <span class="journey__count" aria-hidden="true"></span>
-            <button class="journey__arrow" type="button" data-step="1" aria-label="Next stop">›</button>
-          </div>
-        </div>
+        <div class="journey__body"></div>
+        <div class="journey__foot"></div>
       </div>
     </div>`;
 
   const panel = root.querySelector('.journey__panel');
   const card = root.querySelector('.journey__card');
-  const fill = root.querySelector('.journey__fill');
-  const list = root.querySelector('.journey__stops');
-  const stage = root.querySelector('.journey__stage');
-  const live = root.querySelector('.journey__live');
-  const playButton = root.querySelector('.journey__play');
-  const count = root.querySelector('.journey__count');
-  const [prev, next] = root.querySelectorAll('.journey__arrow');
-  const last = stops.length - 1;
-
-  // A dot and a short label per stop on the track, and a caption per stop on the stage. The
-  // captions share one grid cell, so the panel keeps one size as they change.
-  const points = [];
-  const captions = [];
-  const spoken = [];
-  stops.forEach((stop, i) => {
-    const point = element('button', 'journey__stop');
-    point.type = 'button';
-    point.dataset.index = String(i);
-    point.setAttribute('aria-label', `${stop.heading} (stop ${i + 1} of ${stops.length})`);
-    point.append(element('span', 'journey__dot'), element('span', 'journey__label', stop.label));
-    const item = document.createElement('li');
-    item.append(point);
-    list.append(item);
-    points.push(point);
-
-    const caption = element('div', 'journey__caption');
-    const text = element('p', 'journey__text');
-    if (stop.caption) {
-      text.append(...[...stop.caption.childNodes].map((node) => node.cloneNode(true)));
-    }
-    caption.append(element('p', 'journey__when', stop.heading), text);
-    let words = `${stop.heading}. ${text.textContent.trim()}`;
-    if (i === last && quote) {
-      const figure = quote.cloneNode(true);
-      figure.className = 'journey__quote';
-      caption.append(figure);
-      words += ` ${figure.textContent.replace(/\s+/g, ' ').trim()}`;
-    }
-    stage.append(caption);
-    captions.push(caption);
-    spoken.push(words);
-  });
+  const body = root.querySelector('.journey__body');
+  if (greeting) {
+    root.querySelector('.journey__sub').append(...greeting.childNodes);
+  }
+  body.append(...paragraphs);
+  if (link) {
+    root.querySelector('.journey__foot').append(link);
+  }
 
   // Moved with the page while it's open, so the white sheet stands out on the white, dotted
   // background: a thin edge around it, with a soft shadow just outside it.
@@ -174,99 +119,9 @@ function createJourney({ stops, quote }) {
   frame.setAttribute('aria-hidden', 'true');
   document.body.append(frame, root);
 
-  // ---------- Playing the timeline ----------
-  // While a stop is up, the navy line runs on toward the next one; when it gets there, that stop
-  // comes up. The line's run is the timer, so pausing it pauses everything.
-
-  let index = 0;
-  let playing = false;
-  let ended = false;
-  let run = null;
-  let state = 'closed'; // opening, open, closing
-
-  function setMode(mode) {
-    playButton.innerHTML = `${PLAY_ICONS[mode]}<span>${PLAY_LABELS[mode]}</span>`;
-  }
-
-  function setPlaying(on) {
-    playing = on;
-    setMode(ended ? 'replay' : playing ? 'pause' : 'play');
-  }
-
-  function runLine(autoplay) {
-    run?.cancel();
-    run = null;
-    const from = last ? index / last : 1;
-    fill.style.width = `${(from * 100).toFixed(3)}%`;
-    ended = index >= last;
-    if (ended) {
-      setPlaying(false);
-      return;
-    }
-    run = fill.animate(
-      [{ width: `${(from * 100).toFixed(3)}%` }, { width: `${(((index + 1) / last) * 100).toFixed(3)}%` }],
-      {
-        duration: dwellFor(captions[index].textContent),
-        // With reduced motion the line doesn't run: it waits, then steps to the next stop.
-        easing: reduceMotion.matches ? 'steps(1, end)' : 'linear',
-        fill: 'forwards',
-      },
-    );
-    run.finished.then(() => show(index + 1)).catch(() => {});
-    // While the panel is still rising it waits; it starts once the panel is up.
-    if (!autoplay || state !== 'open') {
-      run.pause();
-    }
-    setPlaying(autoplay);
-  }
-
-  function show(i, autoplay = playing) {
-    index = Math.max(0, Math.min(last, i));
-    points.forEach((point, k) => {
-      point.classList.toggle('is-current', k === index);
-      point.classList.toggle('is-reached', k < index);
-      if (k === index) {
-        point.setAttribute('aria-current', 'step');
-      } else {
-        point.removeAttribute('aria-current');
-      }
-    });
-    captions.forEach((caption, k) => {
-      caption.classList.toggle('is-current', k === index);
-      caption.classList.toggle('is-before', k < index);
-      caption.setAttribute('aria-hidden', String(k !== index));
-    });
-    count.textContent = `${index + 1} / ${stops.length}`;
-    prev.disabled = index === 0;
-    next.disabled = index === last;
-    live.textContent = spoken[index];
-    runLine(autoplay);
-  }
-
-  playButton.addEventListener('click', () => {
-    if (ended) {
-      show(0, true);
-    } else if (playing) {
-      run?.pause();
-      setPlaying(false);
-    } else {
-      if (state === 'open') {
-        run?.play();
-      }
-      setPlaying(true);
-    }
-  });
-  prev.addEventListener('click', () => show(index - 1));
-  next.addEventListener('click', () => show(index + 1));
-  list.addEventListener('click', (event) => {
-    const point = event.target.closest('.journey__stop');
-    if (point) {
-      show(Number(point.dataset.index));
-    }
-  });
-
   // ---------- Opening and closing ----------
 
+  let state = 'closed'; // opening, open, closing
   let flat = false;
   let opener = null;
   let camera = [];
@@ -390,10 +245,11 @@ function createJourney({ stops, quote }) {
     root.hidden = false;
     card.style.removeProperty('transform');
     cardBox = null;
+    // Back to the top of the story each time.
+    body.scrollTop = 0;
     if (flat) {
       state = 'open';
     }
-    show(0, true);
     card.focus({ preventScroll: true });
     if (flat) {
       return;
@@ -418,9 +274,6 @@ function createJourney({ stops, quote }) {
       .then(() => {
         if (state === 'opening') {
           state = 'open';
-          if (playing) {
-            run?.play();
-          }
         }
       })
       .catch(() => {});
@@ -432,8 +285,6 @@ function createJourney({ stops, quote }) {
     }
     const settled = state === 'open';
     state = 'closing';
-    run?.pause();
-    setPlaying(false);
     clearTimeout(popTimer);
     root.classList.add('is-closing');
     if (flat) {
@@ -478,8 +329,6 @@ function createJourney({ stops, quote }) {
     if (state === 'closed') {
       return;
     }
-    run?.cancel();
-    run = null;
     pop?.cancel();
     pop = null;
     for (const move of camera) {
@@ -510,15 +359,9 @@ function createJourney({ stops, quote }) {
     }
   });
   document.addEventListener('keydown', (event) => {
-    if (state !== 'opening' && state !== 'open') {
-      return;
-    }
-    if (event.key === 'Escape') {
+    if ((state === 'opening' || state === 'open') && event.key === 'Escape') {
       event.preventDefault();
       close();
-    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
-      event.preventDefault();
-      show(index + (event.key === 'ArrowLeft' ? -1 : 1));
     }
   });
   // If the window changes size, or the page scrolls anyway, the sheet is cut again from what's on
@@ -565,7 +408,7 @@ function createJourney({ stops, quote }) {
 
 if (template instanceof HTMLTemplateElement) {
   const story = readStory();
-  if (story.stops.length) {
+  if (story.paragraphs.length) {
     const journey = createJourney(story);
     let tab = null;
     const markFound = () => tab?.element.classList.add('is-found');

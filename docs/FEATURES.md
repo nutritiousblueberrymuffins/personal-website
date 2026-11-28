@@ -245,8 +245,8 @@ The page also has:
 - a `<div class="page">` around the header, `main` and footer, so "My story" can tilt the whole page
   back in one piece (nothing else depends on it).
 
-**"My story" (the tab in the middle of the header):** clicking it, or pulling it down, opens a short
-journey in 3D (`my-story.js`, "My story" in `site.css`).
+**"My story" (the tab in the middle of the header):** clicking it, or pulling it down, opens a note
+from Tony in 3D (`my-story.js`, "My story" in `site.css`).
 
 1. **The camera pulls back and tilts** (0.95 s): the page lies back like a sheet on the site's own
    dotted background, cut to the part that was on screen and turned a few degrees, with a thin edge
@@ -256,15 +256,16 @@ journey in 3D (`my-story.js`, "My story" in `site.css`).
 2. **A panel pops out of the page** (0.95 s, starting 0.55 s in): it starts small, lying in the page
    where the tab is, then rises to face the visitor, overshooting toward them a little before it
    settles. It leans slightly toward the mouse.
-3. **A timeline plays forward** from where I started to today: six stops, each with a heading and a
-   caption. While a stop is up, the navy line runs on toward the next stop (longer captions stay up
-   longer: 3.8 s at least, plus about 42 ms a character); when it arrives, that stop comes up. The
-   last stop ends on the quote, then the button becomes "Replay".
-4. **Controls:** Pause / Play, back and forward arrows (or the arrow keys), a click on any stop, and
-   × / Escape / a press anywhere around the panel to close (with a mouse it closes as the button
-   goes down). Closing is one quick move of about 0.6 s: the panel sinks straight back into the
-   page and fades (0.26 s), while the camera glides back from 0.08 s on. Focus then goes back to
-   the tab.
+3. **The story**, in Tony's own words and lower case: "hey, i'm tony 👋" as the title, then six
+   paragraphs on how an accounting kid who flunked intro to C++ came back to coding through a
+   student innovation program, and how the note maps (big 2D canvases) became the way he learns and
+   the theme of this site. The paragraphs scroll inside the card once they run past about half the
+   screen, so the card never outgrows the window. "note maps" in the text, and the navy button at
+   the bottom ("see my python note map →"), go to the Python mind map page.
+4. **Closing:** × / Escape / a press anywhere around the panel (with a mouse it closes as the
+   button goes down). Closing is one quick move of about 0.6 s: the panel sinks straight back into
+   the page and fades (0.26 s), while the camera glides back from 0.08 s on. Focus then goes back
+   to the tab.
 
 **Keeping it smooth:**
 
@@ -284,10 +285,10 @@ Measured in Chrome: opening does about 16 ms of main-thread work before its firs
 80 to 90 ms), and closing starts within 2 ms of the press, finishes in 0.6 s (was about 1.3 s,
 in two steps), and keeps every frame on time until it's done.
 
-The stops and the quote are plain HTML in `<template id="my-story">` in `index.html`: each `<li>` is a
-stop (`data-label` is the short name under its dot, then a heading `<p>` and a caption `<p>`), and the
-`<figure>` is the closing quote. Section snapping is off while it's open (browsers measure snap
-points after transforms, so the tilted page would otherwise scroll itself).
+The words are plain HTML in `<template id="my-story">` in `index.html`: the first `<p>` is the
+greeting (the panel's title), the rest are the paragraphs, and the `<a class="journey__cta">` is the
+button at the bottom. Section snapping is off while it's open (browsers measure snap points after
+transforms, so the tilted page would otherwise scroll itself).
 
 **"To-do list" (the tab on the left of the header, under the name):** clicking it, or pulling it
 down, opens a drawer with my goals as a read-only checklist (`todo-list.js`, "To-do list" in
@@ -740,8 +741,7 @@ the browser may re-settle by about 20 px.
   smooth scrolling.
 - The hero strip doesn't drift, but can still be dragged. The timeline moves without animating.
 - The section guide still works.
-- "My story" has no camera move or pop: the panel appears over the frosted, blurred page, and its
-  line waits and then steps from stop to stop instead of running.
+- "My story" has no camera move or pop: the panel appears over the frosted, blurred page.
 
 **Accessibility features:**
 
@@ -751,8 +751,7 @@ the browser may re-settle by about 20 px.
   - The timeline region works with the arrow keys and Home / End.
   - Tabbing into the hero strip stops it and brings the focused card into view.
   - "My story" is a modal dialog: focus moves into it, the rest of the page is `inert` while it's
-    open, the arrow keys step through the stops, and Escape closes it. Each stop is read out as it
-    comes up (`aria-live`), and the stops are buttons marked `aria-current="step"`.
+    open, the story scrolls with the keyboard, and Escape closes it.
 - **Screen readers:**
   - Decorative and duplicate elements (clones, axis dates, ticks, dots) are
     `aria-hidden`.
@@ -1038,8 +1037,8 @@ the tokens in [section 2](#2-threadline-design-system).
 | `client/src/styles/animations.css` | Reduced-motion override |
 | `client/src/scripts/main.js` | Every page: font, analytics, motion, the Office easter egg, the header's To-do list, My story and Site stats tabs, home links |
 | `client/src/scripts/header-drawer.js` | The header's pull-down tabs: a thin tab under the header opens a drawer (pull it down 24 px or click; push up, click, ×, Escape or a click elsewhere closes it); the tab rides on the drawer's edge, opening one closes any other, and an open drawer sits over the other tabs. Used by To-do list (left) and Site stats (right). With `launch`, the same tab opens something else instead of a drawer: My story (centre) uses that. All three tabs stay in one row: at 520 px and narrower they drop their grip lines and some padding and sit flush with the edges, and below 350 px they drop their arrows too |
-| `client/src/scripts/todo-list.js` | "To-do list": the tab on the left of the header, under the name. Its drawer (narrower than the others, 30 rem) is a read-only checklist of my goals from `<template id="todo-list">` (see [section 5](#5-page-structure-and-content)): "5 of 7 done" with a navy bar, then each goal with a ring, filled and ticked once it's done, and its date on the right. Pages without the template get no tab |
-| `client/src/scripts/my-story.js` | "My story": the tab in the middle of the header opens the 3D journey (see [section 5](#5-page-structure-and-content)): the camera pulls back and tilts the page (`.page`) back onto the dotted background, a panel pops out of it from the tab, and a timeline of the stops in `<template id="my-story">` plays forward, ending on the quote. Pages without the template get no tab. Until it's opened once (remembered in `localStorage` as `my-story-opened`), the tab gives one small nudge every 10 s: it tugs down and bounces back (`tab-tug` in `motion.css`), then a light-blue glint sweeps through its letters (`tab-shine`) |
+| `client/src/scripts/todo-list.js` | "To-do list": the tab on the left of the header, under the name. Its drawer (narrower than the others, 30 rem) is a read-only checklist from `<template id="todo-list">` (see [section 5](#5-page-structure-and-content)): the things Tony is working through to learn software engineering, "8 of 19 done" with a navy bar, then each item with a ring, filled and ticked once it's done, a note on the right, and links to the material underneath. Pages without the template get no tab |
+| `client/src/scripts/my-story.js` | "My story": the tab in the middle of the header opens the 3D journey (see [section 5](#5-page-structure-and-content)): the camera pulls back and tilts the page (`.page`) back onto the dotted background, and a panel pops out of it from the tab with the story from `<template id="my-story">` (Tony's own words, scrolling inside the card) and a button through to the Python mind map. Pages without the template get no tab. Until it's opened once (remembered in `localStorage` as `my-story-opened`), the tab gives one small nudge every 10 s: it tugs down and bounces back (`tab-tug` in `motion.css`), then a light-blue glint sweeps through its letters (`tab-shine`) |
 | `client/src/scripts/header-stats.js` | "Site stats": the tab on the right of the header, under the nav. Its drawer shows the public 30-day summary from `/api/public-stats` (address built from `VITE_ANALYTICS_ENDPOINT`, falling back to the live Worker): six tiles, a visits-per-day chart with a scale and dates, and lists; it scrolls when taller than the screen. Fetched on first open and again after 5 minutes |
 | `client/src/scripts/office-clip.js` | Easter egg: a mug button fixed bottom-left that jingles every 6 s (`mug-jingle` in `motion.css`) until it has been clicked once, remembered in `localStorage` as `office-mug-found`. Clicking it slides "The Office x LinkedIn" banner, full width, up from the bottom edge (350 ms, ease-out, no fade) until the whole banner is in view, and plays a 9-second clip (`client/public/assets/office/`). A click anywhere or Escape slides it back down and stops the sound |
 | `client/src/scripts/home.js` | Home page: timeline, hero strip, section flow |

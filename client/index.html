@@ -69,42 +69,18 @@
     </header>
 
     <!-- "My story": my-story.js turns this into the tab in the middle of the header and the 3D
-         journey it opens. Each <li> is a stop, oldest first: data-label is the short name under
-         its dot, the first <p> the heading over the caption, the second <p> the caption. The
-         <figure> is the closing quote, shown on the last stop. Edit the words freely. -->
+         panel it opens. The first <p> is the greeting, shown as the panel's title; the rest are
+         the story, a paragraph each; the <a class="journey__cta"> is the button at the bottom.
+         Edit the words freely. -->
     <template id="my-story">
-        <ol>
-            <li data-label="The start">
-                <p>The start</p>
-                <p>Accounting, which taught me to care about systems that balance, records someone can audit, and work someone else can pick up.</p>
-            </li>
-            <li data-label="Jan 2026">
-                <p>January 2026</p>
-                <p>I started Harvard’s CS50.</p>
-            </li>
-            <li data-label="Foundations">
-                <p>Learning the foundations</p>
-                <p>MDN’s HTML, CSS and JavaScript docs, the Python docs, <cite>Code</cite>, <cite>Grokking Algorithms</cite> and <cite>The C Programming Language</cite>, and the math underneath: pre-algebra, intermediate algebra and Boolean algebra.</p>
-            </li>
-            <li data-label="Sep 2026">
-                <p>September 2026</p>
-                <p>Developer work at narb, building Nexus.</p>
-            </li>
-            <li data-label="Oct 2026">
-                <p>October 2026</p>
-                <p>NoTestudo, and building this website.</p>
-            </li>
-            <li data-label="Today → next">
-                <p>Today → next</p>
-                <p>The CPA, next year.</p>
-            </li>
-        </ol>
-        <figure>
-            <blockquote>
-                <p>I don’t think of it as leaving accounting for software. I’m doing both, and each one makes me better at the other.</p>
-            </blockquote>
-            <figcaption>Tony Nguyen  ·  Accountant and software engineer</figcaption>
-        </figure>
+        <p>hey, i'm tony 👋</p>
+        <p>if you clicked on this card you're probably curious about me.</p>
+        <p>so i didn't start out in software at all. i was an accounting kid who barely knew what coding was. freshman year i tried it anyway and signed up for intro to c++, and it did not go well. on literally the first assignment i couldn't even figure out how to run the program. before that i'd only touched python, which has a run button you just click, and c++ didn't have one. i spent hours trying to figure out why it wouldn't run and never really recovered after that. i flunked the class and went back to accounting.</p>
+        <p>fast forward to friendsgiving, where i met these guys who turned out to be part of a student innovation program funded by northrop grumman, where students run their own projects and startups tied to the company. one of them was the president of the program, and he started showing me all the stuff they were building. the most surprising one was mr. wheely, a floating trash interceptor that eats trash out of the water. they just kept showing me projects, and eventually i gave coding another try.</p>
+        <p>i remember trying to figure out why i failed the first time and what i could do differently to learn the material better. that's when i started making <a href="python-mindmap/">note maps</a>, these 2d canvases that give you the freedom to do pretty much whatever you want, and that's how i'd take my notes. i also started talking to the guys more, telling them what i was studying, and they'd give me advice on what to do next. we started hanging out more, they introduced me to more people, and that's when i started getting introduced to projects and realized how much fun it was.</p>
+        <p>at one of my internships (a research co-op) we were trying to build an autonomous aircraft. i remember having no clue what i was doing, so during the internship i'd literally take notes in these ginormous note maps so i could understand why they were doing things the way they were.</p>
+        <p>when i used to take notes, i'd literally just open up google docs and write down whatever they told me, and i don't think i was really absorbing the material that well. that's what inspired the big note maps, and i wanted the site's theme to represent them, since they're how i documented and understood different disciplines of software engineering. i don't think learning is a linear path, and there's no one conventional way to do it, so the theme of this site is supposed to be a real-time look at how i've been trying to learn software engineering.</p>
+        <a class="journey__cta" href="python-mindmap/">see my python note map<span aria-hidden="true">  →</span></a>
     </template>
 
     <!-- "To-do list": todo-list.js turns this into the tab on the left of the header and the

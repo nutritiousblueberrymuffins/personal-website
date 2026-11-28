@@ -113,7 +113,7 @@ function readIslands() {
       { title: text(section('top'), '#intro-title') || 'Start here', sub: 'Start here', go: () => scrollToSection('top') },
     ];
     const tabs = [
-      ['center', 'My story', 'The journey, in 3D'],
+      ['center', 'My story', 'how i got here'],
       ['left', 'To-do list', 'My goals'],
       ['right', 'Site stats', 'The last 30 days'],
     ];

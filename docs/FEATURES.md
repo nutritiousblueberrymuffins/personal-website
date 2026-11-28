@@ -236,7 +236,8 @@ the hero strip and the section guide link to.
 
 The page also has:
 
-- a header with the wordmark and nav, pinned to the top while scrolling (`position: sticky`, with a
+- a header with the wordmark and nav (About, Projects, Timeline, Contact, and "Map", a button that
+  opens the site map), pinned to the top while scrolling (`position: sticky`, with a
   frosted white backing and `scroll-padding-top` on `html` so nav jumps land below it);
 - a footer;
 - a "Skip to content" link as the first Tab stop;
@@ -490,36 +491,52 @@ the thread, in the order they happened.
 | Trackpad sideways swipe / Shift + wheel | Scrolls; settles 140 ms after scrolling stops | `wheel` |
 | ← / → keys (strip focused) | Step one entry | `key` |
 | Home / End keys | Oldest / newest entry | `key` |
-| "Open as a map" (`#timeline-map-open`) | Opens the full-screen map (below) | – |
+| "Open as a map" (`#timeline-map-open`) | Opens the site map (below) zoomed on the Timeline island | – |
 
 The `n / total` position shows next to the arrows. A hint reads "Drag the thread or use the arrows",
 or "Swipe…" on touch screens.
 
-### The map
+### The site map
 
-"Open as a map" turns the timeline into a full-screen, hand-drawn map in the spirit of Excalidraw
-(`timeline-map.js`, "Timeline map" in `site.css`): every entry is a sketchy card along a wobbly navy
-thread on the site's dotted paper, oldest first, laid out as a snake of rows (six per row, three on
-a phone). The Today card is solid navy, upcoming ones are dashed, and the first carries "Where it
-began". The cards and the thread are drawn by Rough.js with fixed seeds, so the wobble never
-jitters; the handwriting is Patrick Hand (`@fontsource/patrick-hand`), self-hosted like Inter.
+"Map" in the header nav, or "Open as a map" next to the timeline's arrows, turns the whole site into
+a full-screen, hand-drawn map in the spirit of Excalidraw (`site-map.js`, "Site map" in `site.css`).
+Down the site's dotted paper, in page order, sits one island per section, each a sketchy outline
+with its name hanging over the top edge and a card for everything in it:
+
+| Island | Cards | A click goes to |
+|--------|-------|-----------------|
+| Intro | The hero headline; My story, To-do list and Site stats | The top of the page; the header tab is pulled |
+| About | The About heading; the four "At a glance" facts | The About section; the glance card, lit up |
+| Projects | One per project card | That project, scrolled into view in its carousel and lit up |
+| Timeline | Every entry as a snake of rows (six per row, three on a phone) along a wobbly navy thread, oldest first; the Today card solid navy, upcoming ones dashed, the first with "Where it began" | The timeline, brought to that entry (`jumpTo()` in `timeline.js`) |
+| Contact | One per contact card | That contact card, lit up |
+
+A thread joins the islands in page order; island names are buttons that go to their section. The
+island the visitor was on when the map opened says "● You are here". "Open as a map" opens zoomed
+in on the Timeline island. The cards are read from the page itself (headings, project and contact
+cards, the glance facts) plus `timeline.js`'s entries, so they stay in step with the content.
 
 - **Looking around:** drag the paper to pan (mouse, touch or pen); the wheel pans, Ctrl + wheel or a
   trackpad pinch zooms toward the pointer, two fingers pinch on a phone; the arrow keys pan, + / -
-  zoom, 0 fits everything on screen. It opens fitted to the window, but never below 45%: on a phone
-  it shows the start of the thread instead.
-- **Playing with it:** with the Move tool (V), drag any card and the thread follows. The Pen (P)
-  draws freehand in navy, red or green; the Eraser (E) rubs strokes out (each stroke has a fat,
-  invisible twin to hit). "Reset map" puts the cards back and clears the drawing.
-- **Nothing is saved**, by design: a refresh starts over. Until a card has been moved, the snake is
+  zoom, 0 fits everything on screen. Fitting never goes below 45%: on a small screen it shows the
+  top-left of the map (or of the Timeline island) instead.
+- **Playing with it:** with the Move tool (V), drag any card somewhere else (a press that moves under
+  6 px is a click, the same rule as the timeline's strip). The Pen (P) draws freehand in navy, red or
+  green. "Reset map" puts the cards back and clears the drawing.
+- **Nothing is saved**, by design: a refresh starts over. Until a card has been moved, everything is
   laid out again each time the map opens, so it suits the window's width.
-- **How it's drawn:** one transformed box (`.timeline-map__world`, `translate` then `scale`) holds
-  the thread layer, the cards and the ink layer; only its transform changes while panning and
+- **How it's drawn:** Rough.js draws the islands, the threads and each card with fixed seeds, so the
+  wobble never jitters; the handwriting is Patrick Hand (`@fontsource/patrick-hand`), self-hosted
+  like Inter. One transformed box (`.site-map__world`, `translate` then `scale`) holds the thread
+  layer, the island names, the cards and the ink; only its transform changes while panning and
   zooming, at most once a frame. The paper's dot grid is scaled and shifted with the view so it feels
   endless. Screen to paper is `(screen - offset) / scale`.
+- **Going somewhere:** the map closes, the page wakes (its `inert` comes off after a frame) and then
+  the card's action runs: a smooth scroll (instant under reduced motion), a `.is-spotlit` glow for
+  2.4 s, the timeline jump, or a pull on a header tab.
 - **It's a modal dialog:** the rest of the page is inert while it's open, × or Escape closes it, and
-  focus goes back to the button. The timeline section stays the accessible version; the map is a
-  visual extra.
+  focus goes back to where it was opened from. The page itself stays the accessible version; the map
+  is a visual extra.
 
 ### Where it lives
 
@@ -571,8 +588,9 @@ jitters; the handwriting is Patrick Hand (`@fontsource/patrick-hand`), self-host
 - **Feel:** the constants at the top of `timeline.js`: `DRAG_THRESHOLD`, `MOMENTUM_MS`, `MAX_CARRY` and
   `EASE`.
 - **New type:** add it to `TYPES` in `timeline.js` (its label on the cards) and to the schema.
-- **The map:** `CARD` (size, spacing, swing, row gap), `perRow()`, `ZOOM` and `COLOURS` at the top of
-  `timeline-map.js`; the sketchiness is the `roughness` and `bowing` options there.
+- **The site map:** `CARD` (size, spacing, swing, row gaps), `ISLAND`, `perRow()`, `ZOOM` and
+  `COLOURS` at the top of `site-map.js`; the sketchiness is the `roughness` and `bowing` options
+  there; what's on each island is `readIslands()`.
 
 ---
 
@@ -994,7 +1012,7 @@ the tokens in [section 2](#2-threadline-design-system).
 | `client/src/scripts/motion.js` | Reveals, ripples, tilt, glow, magnet, progress bar |
 | `client/src/scripts/hero-thread.js` | Hero "On this thread" drifting strip |
 | `client/src/scripts/timeline.js` | The endless timeline and its details panel |
-| `client/src/scripts/timeline-map.js` | "Open as a map": the timeline as a full-screen, hand-drawn map (Rough.js) to pan, zoom, rearrange and draw on; nothing is saved (see [section 7](#7-interactive-timeline)) |
+| `client/src/scripts/site-map.js` | The site map: "Map" in the nav or "Open as a map" on the timeline opens the whole site as a full-screen, hand-drawn map (Rough.js), an island per section, to pan, zoom, rearrange, draw on and click through to places on the page; nothing is saved (see [section 7](#7-interactive-timeline)) |
 | `client/src/scripts/photo-slides.js` | Hero photo slideshow: arrows, counter, click / swipe, arrow keys, screen-reader announcements |
 | `client/src/scripts/project-carousel.js` | Project carousel arrows: step one card, fade out at each end, hide if all cards fit |
 | `client/src/scripts/section-flow.js` | Section guide, chapter lines, current section |

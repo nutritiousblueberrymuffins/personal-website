@@ -50,6 +50,8 @@
                     <li><a href="#projects">Projects</a></li>
                     <li><a href="#timeline">Timeline</a></li>
                     <li><a href="#contact">Contact</a></li>
+                    <!-- site-map.js shows this: the whole site as a hand-drawn map to click through. -->
+                    <li><button class="nav-map" type="button" id="site-map-open" aria-haspopup="dialog" hidden>Map</button></li>
                     <!-- Resume: put resume.pdf in client/public/ and remove "hidden" here and on the
                          hero's "Download resume" button. -->
                     <li hidden><a class="nav-resume" href="/resume.pdf" target="_blank" rel="noopener">Resume<span aria-hidden="true">  ↗</span></a></li>
@@ -334,8 +336,8 @@
                         <span class="timeline-now__dot" aria-hidden="true"></span>
                         Jump to now
                     </button>
-                    <!-- timeline-map.js shows this: it opens the timeline as a full-screen, hand-drawn
-                         map to pan, zoom, rearrange and draw on. -->
+                    <!-- site-map.js shows this: it opens the site map (hand-drawn, to pan, zoom,
+                         rearrange, draw on and click through) zoomed in on the timeline. -->
                     <button class="chip timeline-map-open" type="button" id="timeline-map-open" hidden>
                         <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.5 3.5 5.5 2l5 2 4-1.5v10L10.5 14l-5-2-4 1.5v-10ZM5.5 2v10M10.5 4v10" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
                         Open as a map

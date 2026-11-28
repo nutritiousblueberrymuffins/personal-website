@@ -866,5 +866,18 @@ function render() {
 
 render();
 
-// The same entries and labels for the full-screen map (timeline-map.js).
+// Brings an entry to the middle the shorter way round, for the site map (site-map.js).
+export function jumpTo(id) {
+  const target = shown.findIndex((entry) => entry.id === id);
+  if (target < 0) {
+    return;
+  }
+  const here = Math.round(pos);
+  const n = shown.length;
+  const forward = (target - entryAt(here) + n) % n;
+  const steps = forward <= n - forward ? forward : forward - n;
+  goTo(here + steps, { via: 'map', duration: steps ? Math.min(400 + Math.abs(steps) * 60, 1400) : 0 });
+}
+
+// The same entries and labels for the site map.
 export { entries, withToday, cardDate, LABELS, START_ID, NOW_ID, isUpcoming };

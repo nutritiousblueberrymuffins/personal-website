@@ -233,16 +233,16 @@
 /* ---------- Hover nudges ---------- */
 
 /* Menu links: an underline slides in from the left and out to the right. */
-.motion-ok .nav-links a {
+.motion-ok .nav-links :is(a, button) {
     position: relative;
 }
 
-.motion-ok .nav-links a:hover,
-.motion-ok .nav-links a[aria-current="page"] {
+.motion-ok .nav-links :is(a, button):hover,
+.motion-ok .nav-links :is(a, button)[aria-current="page"] {
     text-decoration: none;
 }
 
-.motion-ok .nav-links a::after {
+.motion-ok .nav-links :is(a, button)::after {
     content: "";
     position: absolute;
     left: 0;
@@ -256,7 +256,7 @@
     transition: transform 280ms var(--ease-out);
 }
 
-.motion-ok .nav-links a:hover::after {
+.motion-ok .nav-links :is(a, button):hover::after {
     transform: scaleX(1);
     transform-origin: left center;
 }

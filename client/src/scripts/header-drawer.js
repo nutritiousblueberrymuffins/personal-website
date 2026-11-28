@@ -19,14 +19,13 @@ const drawers = new Set();
  * @param {string} options.id         Base for element ids, e.g. "stats".
  * @param {string} options.tab        The tab's text, e.g. "Site stats".
  * @param {string} options.heading    The small label at the top of the drawer.
- * @param {'center'|'right'} options.place
- * @param {string} [options.footer]   Markup for a note under the body.
+ * @param {'left'|'center'|'right'} options.place
  * @param {() => void} [options.onOpen]
  * @param {(tab: HTMLButtonElement) => void} [options.launch]
  *   Turns the tab into a launcher: pulling or clicking it calls this, and no drawer is made.
  * @returns {{ body: HTMLElement, inner: HTMLElement, setOpen: (open: boolean) => void } | null}
  */
-export function createHeaderDrawer({ id, tab, heading, place, footer = '', onOpen, launch }) {
+export function createHeaderDrawer({ id, tab, heading, place, onOpen, launch }) {
   const host = document.querySelector('.site-header .container');
   if (!host) {
     return null;
@@ -45,7 +44,6 @@ export function createHeaderDrawer({ id, tab, heading, place, footer = '', onOpe
           <button class="header-drawer__close" type="button" aria-label="Close ${tab.toLowerCase()}">${CLOSE}</button>
         </div>
         <div class="header-drawer__body" aria-live="polite"></div>
-        ${footer}
       </div>
     </div>
     <button class="header-tab" type="button" aria-expanded="false" aria-controls="${id}-panel">

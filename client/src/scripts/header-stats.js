@@ -12,7 +12,6 @@ import { createHeaderDrawer } from './header-drawer.js';
 
 const COLLECTOR = import.meta.env.VITE_ANALYTICS_ENDPOINT || 'https://personal-website-analytics.tonynscholar.workers.dev/collect';
 const STATS_URL = new URL('/api/public-stats', COLLECTOR).href;
-const HOW_IT_WORKS = 'https://github.com/nutritiousblueberrymuffins/personal-website/tree/main/analytics';
 const REFRESH_MS = 5 * 60 * 1000;
 
 const SECTIONS = [
@@ -34,7 +33,6 @@ const drawer = createHeaderDrawer({
   tab: 'Site stats',
   heading: 'Site stats  ·  last 30 days',
   place: 'right',
-  footer: `<p class="header-drawer__note">From my own analytics: no cookies, no IP addresses. Referring sites and countries appear once they have 3 visits. <a href="${HOW_IT_WORKS}" target="_blank" rel="noopener">How it works  →</a></p>`,
   onOpen: () => {
     if (Date.now() - loadedAt > REFRESH_MS) {
       load();

@@ -2074,16 +2074,6 @@ button.event-card[aria-current="true"] {
     text-align: right;
 }
 
-.header-drawer__note {
-    color: var(--color-muted);
-    font-size: 0.6875rem;
-}
-
-.header-drawer__note a {
-    color: var(--color-brand);
-    font-weight: 600;
-}
-
 @media (max-width: 899px) {
     .stats-grid--small {
         grid-template-columns: repeat(2, 1fr);
@@ -2110,6 +2100,16 @@ button.event-card[aria-current="true"] {
     }
 
     .stats-grid--small {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media print {
+    .header-drawer {
+        display: none;
+    }
+}
+
 /* ---------- To-do list ----------
    todo-list.js: the "To-do list" tab on the left of the header opens a drawer with my goals
    (words in index.html's <template id="todo-list">): how many are done, with a navy bar for that
@@ -2209,16 +2209,6 @@ button.event-card[aria-current="true"] {
     font-size: 0.75rem;
     font-variant-numeric: tabular-nums;
     line-height: 1.25rem;
-}
-
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media print {
-    .header-drawer {
-        display: none;
-    }
 }
 
 /* ---------- My story ----------

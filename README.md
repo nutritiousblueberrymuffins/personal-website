@@ -86,8 +86,10 @@ npm run preview
 - **Projects and contact details:** the project cards, the email link and the GitHub links are plain
   markup in `client/index.html`.
 - **Sharing image and touch icon:** `docs/sharing-image/og.html` and `icon.html` are the sources
-  of `client/public/og-image.png` and `apple-touch-icon.png`. They still show the previous cream
-  and red design and need redrawing in the Threadline style; then re-render them with Chrome:
+  of `client/public/og-image.png` and `apple-touch-icon.png`. The sharing image is in the
+  Threadline style (the dotted background, the name tag, the hero headline and a short thread of
+  cards); the touch icon still shows the previous cream and red design and needs redrawing. After
+  editing either, re-render it with Chrome:
 
   ```bash
   "C:\Program Files\Google\Chrome\Application\chrome.exe" --headless=new --allow-file-access-from-files --force-device-scale-factor=1 --hide-scrollbars --virtual-time-budget=8000 --window-size=1200,630 --screenshot=client\public\og-image.png docs\sharing-image\og.html

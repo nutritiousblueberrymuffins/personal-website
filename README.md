@@ -15,7 +15,7 @@ Live site: https://nutritiousblueberrymuffins.github.io/personal-website/
 |------|------------|
 | `client/` | The site: a Vite project with plain HTML, CSS and JavaScript |
 | `client/index.html` | The one-page site: hero with the thread links, about, projects, timeline, contact |
-| `client/timeline/index.html` | Forwards old `/timeline/` links to the home page's timeline, keeping any filter |
+| `client/timeline/index.html` | Forwards old `/timeline/` links to the home page's timeline, keeping any query string |
 | `client/404.html` | Not-found page, served by GitHub Pages for unknown URLs |
 | `client/src/data/timeline.json` | The timeline entries. Edit this file to change the timeline |
 | `client/src/data/timeline.schema.json` | What an entry may contain; editors use it to validate `timeline.json` |
@@ -77,8 +77,8 @@ npm run preview
   `timeline.schema.json` spells out the rules. The cards show the date, title and type; a
   full date (`2026-10-09`) also prints the day on the line, a year or month prints the year. An
   entry with `"draft": true` shows in local development only, never on the live site, so samples
-  and unfinished items can stay in the file. Filters can be linked to directly, for example
-  `/?type=work#timeline`; old `/timeline/` links forward there. The timeline is an endless strip: the entries
+  and unfinished items can stay in the file. Old `/timeline/` links forward to `/#timeline`.
+  The timeline is an endless strip: the entries
   repeat in both directions, so dragging (mouse), swiping (touch), flicking, a sideways trackpad
   swipe, the back / forward arrows and the arrow keys keep going forward or backward, looping
   from the newest entry round to the oldest. It always settles with one entry centred; the selected entry's date range, organisation, summary and links show in a
@@ -98,7 +98,7 @@ npm run preview
 The site follows the Figma file "Tony — Personal website (Threadline style)": navy on white, Inter
 throughout, hairline borders, 10 px cards, and one thread line that everything hangs on.
 `client/src/styles/designtoken.css` holds the colours, spacing and text styles under the Figma
-names; `site.css` builds the components (event, project and contact cards, buttons, filter chips,
+names; `site.css` builds the components (event, project and contact cards, buttons, chips,
 the thread) and the page. One difference from Figma: secondary text uses `#687482` instead of
 `#74808e`, which is too light on white for WCAG AA at caption sizes.
 
@@ -147,7 +147,7 @@ the script ever fails to load, anything waiting to be revealed shows after 4 sec
 
 The site has its own visitor analytics, with no third party: `client/src/scripts/analytics.js`
 records page views, clicks, rage and dead clicks, scroll depth, sections viewed, time on page,
-timeline filters and errors, without cookies or IP addresses, and sends them to a Cloudflare
+moves through the timeline and errors, without cookies or IP addresses, and sends them to a Cloudflare
 Worker in `analytics/` that stores them in D1 and serves a password-protected dashboard with a
 click heatmap. It stays off until the Cloudflare secrets and the `ANALYTICS_ENDPOINT` variable
 are set; [analytics/README.md](analytics/README.md) has the steps.
@@ -197,7 +197,7 @@ other scores are stable. What the pass covers:
   timeline moves its line to the left below 901 px.
 - **Keyboard:** a "Skip to content" link is the first Tab stop on every page, every control shows
   a 3 px focus ring, only the selected portrait dot is in the Tab order (the arrow keys choose the
-  others), and the player, showcase buttons, project cards, filters and links are all reachable.
+  others), and the player, showcase buttons, project cards and links are all reachable.
 - **Contrast** (WCAG AA): the brand red is `#e60000`, small red text uses `#c00000` and secondary
   text uses `#625d5b`; the ratios are noted in `client/src/styles/designtoken.css`.
 - **Motion:** with "reduce motion" switched on, nothing animates and every element shows its final

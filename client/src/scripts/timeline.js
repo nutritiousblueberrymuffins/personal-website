@@ -2,8 +2,7 @@
 // alternating above and below the line and each date on the free side of it. The data is
 // bundled at build time (GitHub Pages has no server), so editing the JSON and pushing updates
 // the page. Entries marked draft show in local development only, which keeps samples and
-// unfinished items off the live site. The type filters update ?type= in the address so a
-// filtered view can be shared.
+// unfinished items off the live site.
 //
 // Moving through it: the thread is an endless strip. The entries repeat in both directions, so
 // dragging (mouse) or swiping (touch) keeps going forward or backward, past the newest entry
@@ -25,8 +24,6 @@ const TYPES = [
 const LABELS = Object.fromEntries(TYPES);
 // Types where a missing end date means "still going" rather than "a single moment".
 const ONGOING_TYPES = new Set(['work', 'education']);
-const QUERY_PARAM = 'type';
-const SHARE_NOTE = '  ·  the filters update the address, so a view can be shared.';
 // How far the pointer must move before a press on the thread counts as a drag, not a click.
 const DRAG_THRESHOLD = 6;
 // A flick carries on for about this long at the speed it was released at.
@@ -36,8 +33,6 @@ const EASE = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
 
 const thread = document.getElementById('timeline-thread');
 const viewport = document.getElementById('timeline-viewport');
-const filters = document.getElementById('timeline-filters');
-const status = document.getElementById('timeline-status');
 const detail = document.getElementById('timeline-detail');
 const positionLabel = document.getElementById('timeline-position');
 const prevButton = document.getElementById('timeline-prev');
@@ -52,17 +47,16 @@ const entries = data.entries
 
 // Where the journey began: the oldest entry overall. On the thread it gets a "Start" flag on the
 // line (where the loop wraps from newest back to oldest, a dashed stretch), a ringed dot and a
-// "Where it began" label; "Back to the start" rewinds to it. Marked only when it's in the
-// current filter, since the first project, say, isn't the start of the journey.
+// "Where it began" label; "Back to the start" rewinds to it.
 const START_ID = entries[0]?.id;
 const START_LABEL = 'Where it began';
 
 // Where the journey is now, worked out from the visitor's date. A "Today" card with the real
-// current date sits on the thread in date order (under every filter; it isn't counted in the
-// chips), marked "You are here" with a pulsing dot; the thread opens on it and "Jump to now"
-// returns to it. Its details name the most recent entry and the next one. Entries that start
-// after today are upcoming (dashed card, hollow dot, dashed line leading to them). Dates compare
-// as strings, so "2027-01" is after "2026-11-17" and "2026-11" is not.
+// current date sits on the thread in date order (it isn't counted as an entry), marked "You are
+// here" with a pulsing dot; "Jump to now" returns to it. Its details name the most recent entry
+// and the next one. Entries that start after today are upcoming (dashed card, hollow dot, dashed
+// line leading to them). Dates compare as strings, so "2027-01" is after "2026-11-17" and
+// "2026-11" is not.
 const NOW_DATE = new Date();
 const TODAY = `${NOW_DATE.getFullYear()}-${String(NOW_DATE.getMonth() + 1).padStart(2, '0')}-${String(NOW_DATE.getDate()).padStart(2, '0')}`;
 const isUpcoming = (entry) => entry.start > TODAY;
@@ -833,16 +827,16 @@ const relayout = () => {
 window.addEventListener('resize', relayout);
 document.fonts?.ready.then(relayout);
 
-// ---------- Filters ----------
+// ---------- Building the thread ----------
 
-function render(type) {
-  shown = withToday(type ? entries.filter((entry) => entry.type === type) : entries);
+function render() {
+  shown = withToday(entries);
   const n = shown.length;
   looping = n >= 2;
   period = n % 2 ? n * 2 : n;
   const count = looping ? period * 3 : n;
-  // Open on the START card, where the journey began, when it's in this filter (otherwise on
-  // "You are here"), in the middle period of the track. "Jump to now" goes to the present.
+  // Open on the START card, where the journey began (on "You are here" while there are no
+  // entries), in the middle period of the track. "Jump to now" goes to the present.
   const nowIndex = shown.findIndex((entry) => entry.id === NOW_ID);
   const startIndex = shown.findIndex((entry) => entry.id === START_ID);
   const opening = startIndex >= 0 ? startIndex : nowIndex >= 0 ? nowIndex : n - 1;
@@ -857,68 +851,17 @@ function render(type) {
   openItem = null;
   thread.replaceChildren(...trackItems);
   thread.style.setProperty('--count', String(count));
-  const empty = n === 0;
-  viewport.hidden = empty;
-  detail.hidden = empty;
-  prevButton.disabled = empty || n === 1;
-  nextButton.disabled = empty || n === 1;
+  prevButton.disabled = n === 1;
+  nextButton.disabled = n === 1;
   if (startButton) {
-    startButton.hidden = !shown.some((entry) => entry.id === START_ID);
+    startButton.hidden = startIndex < 0;
   }
   if (nowButton) {
     nowButton.hidden = nowIndex < 0;
   }
-  positionLabel.textContent = '';
-  current = -1;
-  detail.replaceChildren();
-
-  if (empty) {
-    status.textContent = type ? `No ${LABELS[type].toLowerCase()} entries yet.` : 'No entries yet.';
-    return;
-  }
-  const noun = entries.length === 1 ? 'entry' : 'entries';
-  // The Today card isn't an entry, so it isn't counted.
-  status.textContent = `Showing ${shown.length - 1} of ${entries.length} ${noun}${SHARE_NOTE}`;
   measure();
   place(start);
   select(opening);
 }
 
-function setFilter(type, { updateUrl = true } = {}) {
-  for (const button of filters.querySelectorAll('button')) {
-    button.setAttribute('aria-pressed', String(button.dataset.type === type));
-  }
-  render(type);
-  if (updateUrl) {
-    const url = new URL(window.location.href);
-    if (type) {
-      url.searchParams.set(QUERY_PARAM, type);
-    } else {
-      url.searchParams.delete(QUERY_PARAM);
-    }
-    window.history.replaceState(null, '', url);
-  }
-}
-
-// The chips are in the HTML (one per type in TYPES, plus "All") so they take up space before the
-// script runs; this fills in the counts and wires up the clicks.
-function buildFilters() {
-  const counts = {};
-  for (const entry of entries) {
-    counts[entry.type] = (counts[entry.type] ?? 0) + 1;
-  }
-  for (const button of filters.querySelectorAll('button')) {
-    const type = button.dataset.type;
-    button.querySelector('.chip__count').textContent = String(type ? counts[type] ?? 0 : entries.length);
-    // A type with nothing on the timeline yet gets no chip.
-    button.hidden = Boolean(type) && !counts[type];
-    button.addEventListener('click', () => {
-      setFilter(type);
-      track('timeline_filtered', { filter: type || 'all', shown: shown.length });
-    });
-  }
-}
-
-buildFilters();
-const requested = new URLSearchParams(window.location.search).get(QUERY_PARAM);
-setFilter(requested && LABELS[requested] ? requested : '', { updateUrl: false });
+render();

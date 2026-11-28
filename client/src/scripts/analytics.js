@@ -12,7 +12,7 @@
 //   section_viewed     each section that comes 40% into view
 //   page_leave         time the page was visible, and the deepest scroll
 //   js_error           JavaScript errors on the page
-//   ...and custom events through track(), such as timeline_filtered.
+//   ...and custom events through track(), such as timeline_navigated.
 //
 // Privacy: no cookies and no storage of personal data. A visit is a random id that exists only
 // while the page is open, so no one is followed across visits. Text typed into fields is never

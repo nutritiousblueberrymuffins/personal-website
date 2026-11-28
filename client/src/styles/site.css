@@ -749,99 +749,6 @@ a.project-card:hover .project-card__link {
     text-align: right;
 }
 
-/* Stepping (glance.js adds .is-stepping): one fact at a time. Every fact sits in the same grid
-   cell, so the card keeps the height of the longest and never jumps. The new fact slides in
-   from the side you're heading toward (--dir: 1 forward, -1 back) while the old one slides
-   out the other way. */
-.glance.is-stepping dl {
-    display: grid;
-    overflow: hidden;
-}
-
-.glance.is-stepping dl > div {
-    grid-area: 1 / 1;
-    flex-direction: column;
-    align-items: flex-start;
-    justify-content: flex-start;
-    gap: 0.375rem;
-    padding-block: var(--space-xs);
-    opacity: 0;
-    visibility: hidden;
-    transform: translateX(calc(var(--dir, 1) * 1.5rem));
-    transition: opacity 220ms ease, transform 320ms var(--ease-out, ease), visibility 0s 320ms;
-}
-
-.glance.is-stepping dl > div.is-leaving {
-    transform: translateX(calc(var(--dir, 1) * -1.5rem));
-}
-
-.glance.is-stepping dl > div.is-current {
-    opacity: 1;
-    visibility: visible;
-    transform: none;
-    transition: opacity 260ms ease 60ms, transform 320ms var(--ease-out, ease), visibility 0s;
-}
-
-.glance.is-stepping dt {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    line-height: 0.875rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-}
-
-.glance.is-stepping dd {
-    color: var(--color-brand);
-    font-size: 1.3125rem;
-    line-height: 1.625rem;
-    text-align: left;
-}
-
-/* Dots on the left (one per fact, the current one stretched into a pill), arrows on the right. */
-.glance__controls {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-md);
-}
-
-.glance__controls[hidden] {
-    display: none;
-}
-
-.glance__dots {
-    display: flex;
-    align-items: center;
-}
-
-/* The dot is drawn by ::before; the button around it is a bigger, easier target. */
-.glance__dot {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.625rem 0.25rem;
-    background: none;
-    border: 0;
-    cursor: pointer;
-}
-
-.glance__dot::before {
-    content: "";
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: var(--radius-pill);
-    background: var(--color-border);
-    transition: width 260ms var(--ease-out, ease), background-color 200ms ease;
-}
-
-.glance__dot:hover::before {
-    background: var(--color-axis);
-}
-
-.glance__dot[aria-current="true"]::before {
-    width: 1.5rem;
-    background: var(--color-brand);
-}
-
 /* ---------- Projects ---------- */
 
 /* 24 px between cards in a grid. As many columns as fit at 300 px or wider: three at full
@@ -910,13 +817,7 @@ a.project-card:hover .project-card__link {
 
 /* ---------- Timeline ---------- */
 
-.filters {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs);
-}
-
-/* Filter chip: pill, 6 x 12 px padding, Body/Small label + Caption/Bold count. */
+/* Chip: a pill, 6 x 12 px padding, Body/Small label ("Back to the start", "Jump to now"). */
 .chip {
     display: inline-flex;
     align-items: center;
@@ -935,28 +836,6 @@ a.project-card:hover .project-card__link {
 
 .chip:hover {
     border-color: var(--color-axis);
-}
-
-/* Reserves the count's width so the chip does not widen when the script fills it in. */
-.chip__count {
-    display: inline-block;
-    min-width: 1ch;
-    color: var(--color-muted);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    line-height: 0.875rem;
-    text-align: center;
-}
-
-.chip[aria-pressed="true"] {
-    color: var(--color-on-brand);
-    background: var(--color-brand);
-    border-color: var(--color-brand);
-}
-
-.chip[aria-pressed="true"] .chip__count {
-    color: inherit;
-    opacity: 0.8;
 }
 
 /* Back / forward arrows, the "2 / 6" position and a hint, above the thread. */
@@ -1396,14 +1275,6 @@ button.event-card[aria-current="true"] {
 .timeline-detail__links a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
-}
-
-.timeline-status {
-    margin-top: 2rem;
-    color: var(--color-muted);
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-    white-space: pre-wrap;
 }
 
 .timeline-empty {

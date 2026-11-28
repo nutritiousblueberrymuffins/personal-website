@@ -131,9 +131,9 @@ Both halves deploy automatically from GitHub Actions on every push to `main`.
   | `.contact-card` | Icon, label, value |
   | `.button--primary` / `.button--secondary` | Buttons |
   | `.icon-link` | Icon plus label |
-  | `.chip` | Pill-shaped filter button with a count |
+  | `.chip` | Pill-shaped button ("Back to the start", "Jump to now") |
   | `.arrow-button` | Timeline and project carousel back / forward |
-  | `.glance` | "At a glance" panel; `.is-stepping` (added by `glance.js`) shows one fact at a time with `.glance__dots` and arrows |
+  | `.glance` | "At a glance" panel: a short list of facts, label on the left, value on the right (stacked on phones) |
   | `.thread`, `.thread__item`, `.thread__tick`, `.thread__dot`, `.thread__date` | The thread itself, built on a CSS grid |
 
 **To change it:**
@@ -228,9 +228,9 @@ the hero strip and the section guide link to.
 | Section | `id` | Contents |
 |---------|------|----------|
 | Hero | `top` | Photo frame: a slideshow of six photos (arrows and a "2 / 6" counter in the top-right corner, click or swipe the photo, arrow keys; loops) under a name-tag card, intro heading and text, "View projects" button, links to GitHub · LinkedIn · Email, and the "On this thread" strip |
-| About | `about` | "At a glance" card that steps through background, focus, stack and next one at a time (arrows, dots or the arrow keys; loops; a plain list without JavaScript) and two paragraphs |
+| About | `about` | "At a glance" card listing background, focus, stack and next, and two paragraphs |
 | Projects | `projects` | A sideways carousel of project cards (two at a time, one on phones) with back / forward arrows, each card topped with a screenshot: NoTestudo and Nexus (linking to their sites) and this website (linking to its GitHub repo) |
-| Timeline | `timeline` | Filters, arrows, the endless strip and the details panel (see [section 7](#7-interactive-timeline)) |
+| Timeline | `timeline` | Arrows, the endless strip and the details panel (see [section 7](#7-interactive-timeline)) |
 | Contact | `contact` | Email, LinkedIn and GitHub cards |
 
 The page also has:
@@ -310,7 +310,7 @@ Every `<a>` and `<section>` that analytics should name carries a `data-track-*` 
 
 | Page | What it does |
 |------|--------------|
-| `client/timeline/index.html` | The old timeline page. It forwards `/timeline/?type=work` to `/?type=work#timeline`, keeping the filter, and is marked `noindex` |
+| `client/timeline/index.html` | The old timeline page. It forwards `/timeline/` to `/#timeline` (keeping any query string) and is marked `noindex` |
 | `client/404.html` | A not-found page in the Threadline style. Its "home" link is set by `main.js` from `data-home-link`, so it works at any depth under `/personal-website/` |
 
 ---
@@ -398,13 +398,12 @@ the thread, in the order they happened.
   its card's top edge, a ringed dot, a "✦ Where it began" label on its card and in the details
   panel. The line leading into it from the previous entry (newest looping back to the oldest) is
   dashed. The card shows the tab by not clipping its overflow, so click ripples are off on it. "Back to the start", next to the arrows, rewinds backward through the entries to it; it's
-  greyed out when already there and hidden under filters that don't include the first entry.
+  greyed out when already there.
 - **Where it is now:** worked out from the visitor's date. A solid navy **Today** card with the real
-  date ("Tue, Nov 17, 2026") sits on the thread in date order under every filter (`TODAY_ENTRY` in
-  `timeline.js`; not counted in the chips, the status line or the "n / 23" numbering, where it
-  shows as "Today"). It's "● You are here": a pulsing dot (`now-pulse` in `motion.css`), and its
-  details name the most recent entry and the next one. "Jump to now" returns to it; the thread
-  opens on the START card instead (or on Today under filters without the first entry). Entries dated after today are "Upcoming": dashed card, hollow
+  date ("Tue, Nov 17, 2026") sits on the thread in date order (`TODAY_ENTRY` in `timeline.js`; not
+  counted in the "n / 23" numbering, where it shows as "Today"). It's "● You are here": a pulsing
+  dot (`now-pulse` in `motion.css`), and its details name the most recent entry and the next one.
+  "Jump to now" returns to it; the thread opens on the START card instead. Entries dated after today are "Upcoming": dashed card, hollow
   dashed dot, dashed tick, and dashed line leading to them. "Jump to now" goes back to the present the
   shorter way round. Upcoming entries turn into past ones on their own as the dates pass.
 
@@ -431,7 +430,6 @@ the thread, in the order they happened.
   no server. Editing the file and pushing updates the live site.
 - **Drafts:** draft entries (`"draft": true`) show only in local development (`import.meta.env.DEV`).
   Right now there are no drafts, so the live site shows all 23 entries. Drafts are still bundled into the page's script, so keep anything private out of them.
-- **Filter chips:** one per type in the HTML; a type with no entries gets no chip.
 - **Study links:** books link to the publisher's or author's page, never to a copy of the book.
 - **Card pages and the mini timeline:** each card is a little book (`cardBook` / `showPage` in
   `timeline.js`, "Card pages" and "Opened cards" in `site.css`). Closed, it shows its cover (date,
@@ -482,7 +480,6 @@ the thread, in the order they happened.
 | Trackpad sideways swipe / Shift + wheel | Scrolls; settles 140 ms after scrolling stops | `wheel` |
 | ← / → keys (strip focused) | Step one entry | `key` |
 | Home / End keys | Oldest / newest entry | `key` |
-| Filter chips (All, Work, Education, …) | Show one type; update `?type=` in the address so the view can be shared | `timeline_filtered` event |
 
 The `n / total` position shows next to the arrows. A hint reads "Drag the thread or use the arrows",
 or "Swipe…" on touch screens.
@@ -490,14 +487,11 @@ or "Swipe…" on touch screens.
 ### Where it lives
 
 - **HTML** (`client/index.html`):
-  - `#timeline-filters`: the chips. They are in the HTML so the page doesn't jump when the script fills
-    in the counts.
   - `.timeline-controls`: the arrows, `#timeline-position` and the hint.
   - `div.thread-scroll#timeline-viewport`: the focusable `role="region"`, `aria-roledescription="carousel"`
     window.
   - `ol#timeline-thread`: the track.
   - `#timeline-detail`: an `aria-live` details panel.
-  - `#timeline-status`: "Showing n of m entries".
 - **CSS** (`site.css`, "Timeline"):
   - `.thread-scroll` has `overflow: hidden`, a mask that fades entries at the edges, and
     `touch-action: pan-y` so vertical page scrolling still works on phones.
@@ -509,10 +503,10 @@ or "Swipe…" on touch screens.
 ### How the endless strip works
 
 - **The track.**
-  - `render()` builds a track of the shown entries repeated for 3 "periods".
+  - `render()` builds a track of the entries (with the Today card) repeated for 3 "periods".
   - A period is the entry count, or twice it when the count is odd. That way each entry keeps its
     above/below side across repeats.
-  - It starts centred on the newest entry in the middle period.
+  - It starts centred on the START card in the middle period.
 - **Position.** `pos` is the track position in items, fractional while moving. `place(pos)` sets
   `translateX` so item `pos` is centred.
 - **Measuring.** `measure()` uses `offsetLeft` (layout positions), so the section's scale-in animation
@@ -523,7 +517,7 @@ or "Swipe…" on touch screens.
   - `select()` updates the details panel and sends the `timeline_navigated` analytics event.
 - **Catching it mid-move.** A drag that starts during an animation reads the current transform matrix.
 - **Momentum.** The release speed comes from the last 100 ms of pointer samples only.
-- **One entry:** with a single entry (for example under a filter), looping is off. Dragging past the end
+- **One entry:** with a single entry, looping is off. Dragging past the end
   then resists like a rubber band (`/ 3`).
 - **Resizes:** a resize or font load re-measures and re-centres.
 
@@ -539,8 +533,7 @@ or "Swipe…" on touch screens.
 - **Content:** edit `timeline.json`.
 - **Feel:** the constants at the top of `timeline.js`: `DRAG_THRESHOLD`, `MOMENTUM_MS`, `MAX_CARRY` and
   `EASE`.
-- **New type:** add it to `TYPES` in `timeline.js`, add a chip in `index.html`, and add the type to the
-  schema.
+- **New type:** add it to `TYPES` in `timeline.js` (its label on the cards) and to the schema.
 
 ---
 
@@ -631,8 +624,8 @@ or "Swipe…" on touch screens.
   - It sets `--progress` for the navy fill and briefly adds `.is-announcing`.
   - Within 40 px of the top, the hero is always current.
 
-**Known side effect:** with proximity snapping, if content changes height near a section's start (for
-example a timeline filter), the browser may re-settle by about 20 px.
+**Known side effect:** with proximity snapping, if content changes height near a section's start,
+the browser may re-settle by about 20 px.
 
 **To change it:**
 
@@ -671,9 +664,8 @@ example a timeline filter), the browser may re-settle by about 20 px.
 - **Screen readers:**
   - Decorative and duplicate elements (clones, axis dates, ticks, dots) are
     `aria-hidden`.
-  - The timeline's selection is announced through an `aria-live` panel, and filter results through a
-    `role="status"` line.
-  - Filter chips use `aria-pressed`, and the current section's guide link uses `aria-current`.
+  - The timeline's selection is announced through an `aria-live` panel.
+  - The current section's guide link uses `aria-current`.
 - **Contrast:** all text passes WCAG AA (see [section 2](#2-threadline-design-system)).
 - **Touch:**
   - Nav tap targets are 44 px on phones.
@@ -701,7 +693,7 @@ party, and sends the events to our collector ([section 12](#12-visitor-analytics
 | `section_viewed` | A `main section[id]` is 40% in view (once each) | `section` |
 | `page_leave` | Page hidden for good (`pagehide`) | `engaged_ms` (time the tab was actually visible), `max_depth` |
 | `js_error` | An uncaught JavaScript error | `message` (≤ 200 chars), `source` file, `line` |
-| `timeline_filtered` | A filter chip is clicked | `filter`, `shown` |
+| `timeline_filtered` | No longer sent: the timeline's filter chips were removed. The collector still accepts it, so older ones stay on the dashboard | `filter`, `shown` |
 | `timeline_navigated` | The timeline settles on a different entry | `via` (`arrow`, `card`, `key`, `drag`, `swipe`, `wheel`), `entry`, `position`, `steps` |
 
 **Click labels:**
@@ -832,7 +824,8 @@ The code is in `analytics/src/index.js` and `collect.js`. The collector:
 - how far visitors get (share of visits that saw each section) and scroll depth;
 - the most clicked things;
 - projects opened, contact methods, and "On this thread" links followed;
-- timeline filters used, timeline entries viewed, and how visitors move through the timeline;
+- timeline entries viewed and how visitors move through the timeline (and the timeline filters
+  used, from before they were removed);
 - rage and dead clicks;
 - referrers, countries, devices, browsers, pages and JavaScript errors;
 - a **click heatmap** drawn over the live page in an iframe (desktop or phone view), with clicks, rage
@@ -960,9 +953,8 @@ the tokens in [section 2](#2-threadline-design-system).
 | `client/src/scripts/analytics.js` | The analytics tracker |
 | `client/src/scripts/motion.js` | Reveals, ripples, tilt, glow, magnet, progress bar |
 | `client/src/scripts/hero-thread.js` | Hero "On this thread" drifting strip |
-| `client/src/scripts/timeline.js` | The endless timeline, filters, details panel |
+| `client/src/scripts/timeline.js` | The endless timeline and its details panel |
 | `client/src/scripts/photo-slides.js` | Hero photo slideshow: arrows, counter, click / swipe, arrow keys, screen-reader announcements |
-| `client/src/scripts/glance.js` | "At a glance" card: one fact at a time, arrows, dots, arrow keys, screen-reader announcements |
 | `client/src/scripts/project-carousel.js` | Project carousel arrows: step one card, fade out at each end, hide if all cards fit |
 | `client/src/scripts/section-flow.js` | Section guide, chapter lines, current section |
 | `client/src/data/timeline.json` / `.schema.json` | Timeline entries and their schema |

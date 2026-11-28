@@ -9,6 +9,8 @@ import './analytics.js';
 import './motion.js';
 // The mug in the bottom-left corner: The Office x LinkedIn, with sound.
 import './office-clip.js';
+// The pinned header's height, measured into --header-h for the CSS that sits things below it.
+import './header-height.js';
 // The header's pull-down tabs: "To-do list" on the left, "My story" in the middle, "Site stats"
 // on the right.
 import './todo-list.js';
@@ -21,3 +23,4 @@ import './header-stats.js';
 for (const link of document.querySelectorAll('[data-home-link]')) {
   link.href = import.meta.env.BASE_URL;
 }
+

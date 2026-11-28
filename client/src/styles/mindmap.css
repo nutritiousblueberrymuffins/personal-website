@@ -15,8 +15,8 @@
 .mindmap {
     display: flex;
     flex-direction: column;
-    /* The header is 5 rem tall (7 rem on phones). */
-    height: calc(100dvh - 5rem - 1px);
+    /* Everything below the header (--header-h, measured by main.js; 5 rem on a wide screen). */
+    height: calc(100dvh - var(--header-h, 5rem) - 1px);
 }
 
 .mindmap__head {
@@ -49,13 +49,10 @@
     font-weight: 600;
 }
 
-.mindmap__status {
-    flex: none;
+/* Only if the drawing can't be fetched. */
+.mindmap__error {
+    padding: var(--space-lg);
     color: var(--color-muted);
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
 }
 
 /* The viewer: edge to edge, with the site's hairline above it. */
@@ -71,7 +68,7 @@
 
 @media (max-width: 640px) {
     .mindmap {
-        height: calc(100dvh - 7rem - 1px);
+        height: calc(100dvh - var(--header-h, 7rem) - 1px);
     }
 
     .mindmap__head {

@@ -4,24 +4,21 @@
 //
 // The scene (public/mindmap/scene.json) lists its 278 images but doesn't carry them: each is a
 // WebP next to it, fetched only when it comes within a screen of the view, then handed to the
-// viewer with addFiles(). So opening the page costs the script and the scene, not 13 MB of
-// pictures. This is the only page that loads React and Excalidraw.
+// viewer with addFiles(). So opening the page costs the script and the scene, not the pictures.
+// This is the only page that loads React and Excalidraw.
 import { createElement, StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Excalidraw } from '@excalidraw/excalidraw';
 import '@excalidraw/excalidraw/index.css';
+// This page has no main.js; the viewer's height depends on the header's, measured into --header-h.
+import './header-height.js';
 
 const mount = document.getElementById('mindmap-canvas');
-const status = document.getElementById('mindmap-status');
 const assets = new URL('../mindmap/', document.baseURI);
 // How far beyond the screen an image may be and still be fetched, in screens.
 const MARGIN = 1;
 // Fetches in flight at once.
 const PARALLEL = 6;
-
-function say(text) {
-  if (status) status.textContent = text;
-}
 
 async function main() {
   const scene = await fetch(new URL('scene.json', assets)).then((response) => {
@@ -30,8 +27,6 @@ async function main() {
   });
   const images = scene.elements.filter((element) => element.type === 'image');
   const pending = new Map(Object.entries(scene.files));
-  const total = pending.size;
-  const loaded = new Set();
   const queue = [];
   let busy = 0;
   let api = null;
@@ -49,7 +44,6 @@ async function main() {
         reader.readAsDataURL(blob);
       });
       api?.addFiles([{ id, dataURL, mimeType: file.mimeType, created: file.created }]);
-      loaded.add(id);
     } catch {
       // Left out; the viewer shows the image's frame empty.
     }
@@ -60,11 +54,6 @@ async function main() {
     while (busy < PARALLEL && queue.length) {
       busy++;
       load(queue.shift());
-    }
-    if (!pending.size && !queue.length && !busy) {
-      say(`${loaded.size} images loaded.`);
-    } else if (loaded.size) {
-      say(`${loaded.size} of ${total} images loaded…`);
     }
   }
 
@@ -101,7 +90,6 @@ async function main() {
         UIOptions: { canvasActions: { changeViewBackgroundColor: false, clearCanvas: false, export: false, loadScene: false, saveToActiveFile: false, toggleTheme: false, saveAsImage: false } },
         excalidrawAPI: (instance) => {
           api = instance;
-          say('Drawing ready.');
           want(instance.getAppState());
         },
         onScrollChange: () => {
@@ -116,5 +104,8 @@ async function main() {
 
 main().catch((error) => {
   console.error(error);
-  say("The drawing couldn't be loaded. Try reloading the page.");
+  const note = document.createElement('p');
+  note.className = 'mindmap__error';
+  note.textContent = "The drawing couldn't be loaded. Try reloading the page.";
+  mount.replaceChildren(note);
 });

@@ -236,8 +236,9 @@ the hero strip and the section guide link to.
 
 The page also has:
 
-- a header with the wordmark and nav (About, Projects, Timeline, Contact, and "Map", a button that
-  opens the site map), pinned to the top while scrolling (`position: sticky`, with a
+- a header with the wordmark and nav (About, Projects, Timeline, Contact, "Python notemap 😂",
+  which is the mind map page, and "Map", a button that opens the site map), pinned to the top while
+  scrolling (`position: sticky`, with a
   frosted white backing and `scroll-padding-top` on `html` so nav jumps land below it);
 - a footer;
 - a "Skip to content" link as the first Tab stop;
@@ -317,10 +318,11 @@ drawing was last at in Obsidian.
   fetched only when it comes within a screen of the view (`onScrollChange`, settled 150 ms after
   moving, six fetches at a time) and handed to the viewer with `addFiles()`. So opening the page
   costs the viewer's script (1.2 MB, 390 KB gzipped: React and Excalidraw, loaded on this page
-  only) and the scene, not the pictures. A status line counts the images in.
+  only) and the scene, not the pictures.
 - **Fonts:** Excalidraw loads its fonts from `window.EXCALIDRAW_ASSET_PATH`, which the page points at
   `public/mindmap/`; the drawing uses Excalifont.
-- **Licensing:** the screenshots are of docs.python.org, which the page credits.
+- **Licensing:** the screenshots are of docs.python.org (the title bar is Tony's own words; there's
+  no credit line on the page at the moment).
 
 **Contact details:**
 

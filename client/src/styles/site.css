@@ -89,10 +89,11 @@ body::before {
     backdrop-filter: blur(8px);
 }
 
-/* Jumps to #about, #projects and the rest stop below the pinned header, not under it.
-   Keep in step with the header's height (5 rem plus its 1 px border; taller on phones). */
+/* Jumps to #about, #projects and the rest stop below the pinned header, not under it. main.js
+   measures the header into --header-h (the nav wraps onto two rows on narrow screens); 5 rem is
+   its height on a wide screen, for before the script runs. */
 html {
-    scroll-padding-top: calc(5rem + 1px);
+    scroll-padding-top: calc(var(--header-h, 5rem) + 1px);
 }
 
 .site-header .container {
@@ -1406,9 +1407,10 @@ button.event-card[aria-current="true"] {
 
 /* Phones. */
 @media (max-width: 640px) {
-    /* The stacked header is taller: 1 rem top + 42 px name + 8 px gap + 46 px links + border. */
+    /* The stacked header is taller: 1 rem top + 42 px name + 8 px gap + 46 px links + border,
+       and more when the links wrap; --header-h (main.js) tracks it. */
     html {
-        scroll-padding-top: 7rem;
+        scroll-padding-top: calc(var(--header-h, 7rem) + 1px);
     }
 
     /* One project at a time; the arrows tuck inside the edges, since the 20 px gutter can't fit
@@ -1872,10 +1874,10 @@ button.event-card[aria-current="true"] {
 }
 
 /* Contents. The inner part scrolls once the drawer would run past the bottom of the screen
-   (the header is 5 rem, 7 rem on phones; the rest leaves room for the tab and a margin), and
-   the scroll doesn't spill over to the page. */
+   (the header's height is --header-h, from main.js; the rest leaves room for the tab and a
+   margin), and the scroll doesn't spill over to the page. */
 .header-drawer__inner {
-    max-height: calc(100dvh - 8.5rem);
+    max-height: calc(100dvh - var(--header-h, 5rem) - 3.5rem);
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: thin;
@@ -2102,7 +2104,7 @@ button.event-card[aria-current="true"] {
 
 @media (max-width: 640px) {
     .header-drawer__inner {
-        max-height: calc(100dvh - 10.5rem);
+        max-height: calc(100dvh - var(--header-h, 7rem) - 3.5rem);
         padding-inline: var(--space-md);
     }
 

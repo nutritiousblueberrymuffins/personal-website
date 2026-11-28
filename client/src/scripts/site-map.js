@@ -135,6 +135,11 @@ function readIslands() {
         go: () => spotlight(glance),
       })),
     ];
+    // The Python mind map is a page of its own; its card opens that page.
+    const mindmap = section('about').querySelector('.about__mindmap');
+    if (mindmap) {
+      cards.push({ title: 'Python mind map', sub: 'My study notes, as a drawing', note: 'Open the page →', style: 'project', go: () => { window.location.href = mindmap.href; } });
+    }
     islands.push({ id: 'about', name: 'About', cards });
   }
 

@@ -720,6 +720,12 @@ a.project-card:hover .project-card__link {
     max-width: 40rem;
 }
 
+/* Under the glance card: the link to the Python mind map page. */
+.about__mindmap {
+    align-self: flex-start;
+    font-weight: 600;
+}
+
 .glance {
     display: flex;
     flex-direction: column;

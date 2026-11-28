@@ -229,7 +229,7 @@ the hero strip and the section guide link to.
 | Section | `id` | Contents |
 |---------|------|----------|
 | Hero | `top` | Photo frame: a slideshow of six photos (arrows and a "2 / 6" counter in the top-right corner, click or swipe the photo, arrow keys; loops) under a name-tag card, intro heading and text, "View projects" button, links to GitHub · LinkedIn · Email, and the "On this thread" strip |
-| About | `about` | "At a glance" card listing background, focus, stack and next, and two paragraphs |
+| About | `about` | "At a glance" card listing background, focus, stack and next, a link to the Python mind map page, and two paragraphs |
 | Projects | `projects` | A sideways carousel of project cards (two at a time, one on phones) with back / forward arrows, each card topped with a screenshot: NoTestudo and Nexus (linking to their sites) and this website (linking to its GitHub repo) |
 | Timeline | `timeline` | Arrows, the endless strip, the details panel, and "Open as a map" (see [section 7](#7-interactive-timeline)) |
 | Contact | `contact` | Email, LinkedIn and GitHub cards |
@@ -297,6 +297,31 @@ HTML in `<template id="todo-list">` in `index.html`: each `<li>` is a goal, show
 `data-done` ticks it off, and `data-when` is the short date on its right (optional). Pages without
 the template get no tab.
 
+**The Python mind map** (`python-mindmap/`, linked from About and from the site map): my Python
+study notes as one big Excalidraw drawing, 1,540 elements (633 text blocks, 582 arrows, 278
+screenshots of the Python docs, 57 links to them) on a canvas far taller than any screen, shown in
+Excalidraw's own viewer in view-only mode (`mindmap.jsx`, `mindmap.css`), so it looks and moves
+exactly as in Excalidraw: drag to pan, wheel or pinch to zoom, links open. It opens at the view the
+drawing was last at in Obsidian.
+
+- **Preparing it:** `npm run build:mindmap "<path to the .excalidraw export>"` (`scripts/build-mindmap.mjs`)
+  reads an export from Obsidian's Excalidraw plugin (File → Export → .excalidraw, with the images
+  embedded; the export itself is 27 MB and stays out of the repository) and writes
+  `public/mindmap/`: `scene.json` (the elements, 1.4 MB, 0.2 MB over the wire), `images/<id>.webp`
+  (each screenshot shrunk to at most twice its drawn size and saved as WebP: 18.9 MB of PNG became
+  3.3 MB) and `fonts/` (Excalidraw's own, bar the 13 MB Chinese fallback). It drops deleted
+  elements, images whose file isn't in the export (two, as of November 2026) and the stray text
+  blocks Obsidian leaves when Excalidraw elements are pasted as text, and unties arrows from
+  anything dropped. Re-run it after re-exporting; nothing updates itself.
+- **Loading it:** the page fetches `scene.json` and shows the drawing at once; each image is
+  fetched only when it comes within a screen of the view (`onScrollChange`, settled 150 ms after
+  moving, six fetches at a time) and handed to the viewer with `addFiles()`. So opening the page
+  costs the viewer's script (1.2 MB, 390 KB gzipped: React and Excalidraw, loaded on this page
+  only) and the scene, not the pictures. A status line counts the images in.
+- **Fonts:** Excalidraw loads its fonts from `window.EXCALIDRAW_ASSET_PATH`, which the page points at
+  `public/mindmap/`; the drawing uses Excalifont.
+- **Licensing:** the screenshots are of docs.python.org, which the page credits.
+
 **Contact details:**
 
 | Detail | Value | Appears in |
@@ -322,6 +347,7 @@ Every `<a>` and `<section>` that analytics should name carries a `data-track-*` 
 | Page | What it does |
 |------|--------------|
 | `client/timeline/index.html` | The old timeline page. It forwards `/timeline/` to `/#timeline` (keeping any query string) and is marked `noindex` |
+| `client/python-mindmap/index.html` | The Python mind map: the site's header, a title bar, and Excalidraw's viewer (view-only) filling the window with the drawing exported from Obsidian (see [section 5](#5-page-structure-and-content)) |
 | `client/404.html` | A not-found page in the Threadline style. Its "home" link is set by `main.js` from `data-home-link`, so it works at any depth under `/personal-website/` |
 
 ---
@@ -506,7 +532,7 @@ with its name hanging over the top edge and a card for everything in it:
 | Island | Cards | A click goes to |
 |--------|-------|-----------------|
 | Intro | The hero headline; My story, To-do list and Site stats | The top of the page; the header tab is pulled |
-| About | The About heading; the four "At a glance" facts | The About section; the glance card, lit up |
+| About | The About heading; the four "At a glance" facts; the Python mind map | The About section; the glance card, lit up; the mind map page |
 | Projects | One per project card | That project, scrolled into view in its carousel and lit up |
 | Timeline | Every entry as a snake of rows (six per row, three on a phone) along a wobbly navy thread, oldest first; the Today card solid navy, upcoming ones dashed, the first with "Where it began" | The timeline, brought to that entry (`jumpTo()` in `timeline.js`) |
 | Contact | One per contact card | That contact card, lit up |
@@ -1019,6 +1045,10 @@ the tokens in [section 2](#2-threadline-design-system).
 | `client/src/scripts/motion.js` | Reveals, ripples, tilt, glow, magnet, progress bar |
 | `client/src/scripts/hero-thread.js` | Hero "On this thread" drifting strip |
 | `client/src/scripts/timeline.js` | The endless timeline and its details panel |
+| `client/src/scripts/mindmap.jsx` | The Python mind map page: Excalidraw's viewer (React) in view-only mode, loading `public/mindmap/scene.json` and fetching each image as it comes into view (see [section 5](#5-page-structure-and-content)) |
+| `client/src/styles/mindmap.css` | That page's layout: header, title bar, the viewer filling the rest |
+| `client/scripts/build-mindmap.mjs` | `npm run build:mindmap <export>`: turns an Obsidian Excalidraw export into `public/mindmap/` (cleaned scene, WebP images, fonts) |
+| `client/public/mindmap/` | The prepared mind map: `scene.json`, `images/`, `fonts/` (about 6 MB, committed) |
 | `client/src/scripts/site-map.js` | The site map: "Map" in the nav or "Open as a map" on the timeline opens the whole site as a full-screen, hand-drawn map (Rough.js), an island per section, to pan, zoom, rearrange, draw on and click through to places on the page; nothing is saved (see [section 7](#7-interactive-timeline)) |
 | `client/src/scripts/photo-slides.js` | Hero photo slideshow: arrows, counter, click / swipe, arrow keys, screen-reader announcements |
 | `client/src/scripts/project-carousel.js` | Project carousel arrows: step one card, fade out at each end, hide if all cards fit |

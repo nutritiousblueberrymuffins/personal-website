@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="Tony Nguyen's Python study notes as a mind map: sequence types, classes, functions, control flow, modules and more, drawn in Excalidraw.">
+    <meta name="theme-color" content="#ffffff">
+    <title>Python mind map | Tony Nguyen</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="stylesheet" href="../src/styles/designtoken.css">
+    <link rel="stylesheet" href="../src/styles/site.css">
+    <link rel="stylesheet" href="../src/styles/mindmap.css">
+    <!-- Excalidraw loads its fonts from here (scripts/build-mindmap.mjs copies them in). -->
+    <script>
+        window.EXCALIDRAW_ASSET_PATH = new URL('../mindmap/', document.baseURI).pathname;
+    </script>
+</head>
+
+<body class="mindmap-page">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container">
+            <a class="wordmark" href="../"><span aria-hidden="true">✦  </span>Tony Nguyen</a>
+            <nav aria-label="Primary navigation">
+                <ul class="nav-links">
+                    <li><a href="../">Home</a></li>
+                    <li><a href="../#about">About</a></li>
+                    <li><a href="../#timeline">Timeline</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main" tabindex="-1" class="mindmap">
+        <div class="mindmap__head container">
+            <div>
+                <p class="label-section">Python mind map</p>
+                <h1 class="mindmap__title">My Python notes, as one big drawing.</h1>
+                <p class="mindmap__hint">Drag to look around, scroll or pinch to zoom. Drawn in Excalidraw while working through the Python docs; the screenshots are from <a href="https://docs.python.org/3/" target="_blank" rel="noopener">docs.python.org</a>.</p>
+            </div>
+            <p class="mindmap__status" id="mindmap-status" role="status" aria-live="polite">Loading the drawing…</p>
+        </div>
+        <!-- mindmap.jsx puts the Excalidraw viewer here, in view-only mode. -->
+        <div class="mindmap__canvas" id="mindmap-canvas"></div>
+    </main>
+
+    <script type="module" src="../src/scripts/mindmap.jsx"></script>
+</body>
+
+</html>

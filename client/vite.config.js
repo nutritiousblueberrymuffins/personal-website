@@ -12,10 +12,14 @@ export default defineConfig({
   // Multi-page site: every HTML file listed here becomes its own entry.
   appType: 'mpa',
   build: {
+    // The mind-map page's chunk carries React and Excalidraw (about 1.2 MB, 390 KB gzipped); only
+    // that page loads it, so the usual 500 KB warning doesn't apply.
+    chunkSizeWarningLimit: 2000,
     rollupOptions: {
       input: {
         home: page('./index.html'),
         timeline: page('./timeline/index.html'),
+        mindmap: page('./python-mindmap/index.html'),
         notFound: page('./404.html'),
       },
     },

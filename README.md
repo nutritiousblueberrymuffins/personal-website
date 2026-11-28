@@ -88,6 +88,16 @@ npm run preview
   section skip it. It's an island per section with a card for everything in it,
   which visitors can pan, zoom, rearrange and draw on, and click to go to that spot on the page;
   nothing they do is saved. The cards are read from the page, so there's nothing to maintain.
+- **Python mind map:** `client/python-mindmap/` shows the Excalidraw drawing of my Python notes in
+  Excalidraw's own viewer, linked from About. To update it, export the drawing from Obsidian
+  (File → Export → `.excalidraw`, images embedded) and run, in `client/`:
+
+  ```bash
+  npm run build:mindmap "C:\Users\tonyn\Downloads\python mindmap.excalidraw"
+  ```
+
+  That rewrites `client/public/mindmap/` (the cleaned drawing, the screenshots as small WebPs, and
+  Excalidraw's fonts); commit the result. The export itself stays out of the repository.
 - **Projects and contact details:** the project cards, the email link and the GitHub links are plain
   markup in `client/index.html`.
 - **Sharing image and touch icon:** `docs/sharing-image/og.html` and `icon.html` are the sources

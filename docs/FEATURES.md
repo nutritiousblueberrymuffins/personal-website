@@ -74,8 +74,8 @@ Both halves deploy automatically from GitHub Actions on every push to `main`.
 | File | Loaded by | What it starts |
 |------|-----------|----------------|
 | Inline `<script>` in `<head>` | Every page | Adds `motion-ok` to `<html>` before the first paint, unless the visitor prefers reduced motion |
-| `client/src/scripts/main.js` | Every page | Inter font, the analytics tracker (`analytics.js`), the motion layer (`motion.js`), the Office easter egg (`office-clip.js`), home links |
-| `client/src/scripts/home.js` | Home page | The timeline (`timeline.js`), the hero strip (`hero-thread.js`), the photo slideshow (`photo-slides.js`), the "At a glance" stepper (`glance.js`), the project arrows (`project-carousel.js`), the section flow (`section-flow.js`) |
+| `client/src/scripts/main.js` | Every page | Inter font, the analytics tracker (`analytics.js`), the motion layer (`motion.js`), the Office easter egg (`office-clip.js`), the header's tabs (`todo-list.js`, `my-story.js`, `header-stats.js`), home links |
+| `client/src/scripts/home.js` | Home page | The timeline (`timeline.js`), the hero strip (`hero-thread.js`), the photo slideshow (`photo-slides.js`), the project arrows (`project-carousel.js`), the section flow (`section-flow.js`) |
 
 **Stylesheets, in load order:**
 
@@ -285,6 +285,15 @@ The stops and the quote are plain HTML in `<template id="my-story">` in `index.h
 stop (`data-label` is the short name under its dot, then a heading `<p>` and a caption `<p>`), and the
 `<figure>` is the closing quote. Section snapping is off while it's open (browsers measure snap
 points after transforms, so the tilted page would otherwise scroll itself).
+
+**"To-do list" (the tab on the left of the header, under the name):** clicking it, or pulling it
+down, opens a drawer with my goals as a read-only checklist (`todo-list.js`, "To-do list" in
+`site.css`): how many are done ("5 of 7 done") with a navy bar for that share, then each goal with a
+ring that's filled and ticked once it's done, and its date on the right. Open goals are in bold;
+done ones are grey. Screen readers hear "Done:" or "To do:" before each goal. The goals are plain
+HTML in `<template id="todo-list">` in `index.html`: each `<li>` is a goal, shown in that order;
+`data-done` ticks it off, and `data-when` is the short date on its right (optional). Pages without
+the template get no tab.
 
 **Contact details:**
 
@@ -944,9 +953,10 @@ the tokens in [section 2](#2-threadline-design-system).
 | `client/src/styles/site.css` | Layout, components, dot grid, breakpoints, section guide |
 | `client/src/styles/motion.css` | Animations and hover effects, section transitions |
 | `client/src/styles/animations.css` | Reduced-motion override |
-| `client/src/scripts/main.js` | Every page: font, analytics, motion, the Office easter egg, the header's My story and Site stats tabs, home links |
-| `client/src/scripts/header-drawer.js` | The header's pull-down tabs: a thin tab under the header opens a drawer (pull it down 24 px or click; push up, click, ×, Escape or a click elsewhere closes it); the tab rides on the drawer's edge, and opening one closes the other. Used by Site stats (right). With `launch`, the same tab opens something else instead of a drawer: My story (centre) uses that |
-| `client/src/scripts/my-story.js` | "My story": the tab in the middle of the header opens the 3D journey (see [section 5](#5-page-structure-and-content)): the camera pulls back and tilts the page (`.page`) back onto the dotted background, a panel pops out of it from the tab, and a timeline of the stops in `<template id="my-story">` plays forward, ending on the quote. Pages without the template get no tab. On phones the tab moves to the left so it doesn't meet Site stats. Until it's opened once (remembered in `localStorage` as `my-story-opened`), the tab gives one small nudge every 10 s: it tugs down and bounces back (`tab-tug` in `motion.css`), then a light-blue glint sweeps through its letters (`tab-shine`) |
+| `client/src/scripts/main.js` | Every page: font, analytics, motion, the Office easter egg, the header's To-do list, My story and Site stats tabs, home links |
+| `client/src/scripts/header-drawer.js` | The header's pull-down tabs: a thin tab under the header opens a drawer (pull it down 24 px or click; push up, click, ×, Escape or a click elsewhere closes it); the tab rides on the drawer's edge, opening one closes any other, and an open drawer sits over the other tabs. Used by To-do list (left) and Site stats (right). With `launch`, the same tab opens something else instead of a drawer: My story (centre) uses that. All three tabs stay in one row: at 520 px and narrower they drop their grip lines and some padding and sit flush with the edges, and below 350 px they drop their arrows too |
+| `client/src/scripts/todo-list.js` | "To-do list": the tab on the left of the header, under the name. Its drawer (narrower than the others, 30 rem) is a read-only checklist of my goals from `<template id="todo-list">` (see [section 5](#5-page-structure-and-content)): "5 of 7 done" with a navy bar, then each goal with a ring, filled and ticked once it's done, and its date on the right. Pages without the template get no tab |
+| `client/src/scripts/my-story.js` | "My story": the tab in the middle of the header opens the 3D journey (see [section 5](#5-page-structure-and-content)): the camera pulls back and tilts the page (`.page`) back onto the dotted background, a panel pops out of it from the tab, and a timeline of the stops in `<template id="my-story">` plays forward, ending on the quote. Pages without the template get no tab. Until it's opened once (remembered in `localStorage` as `my-story-opened`), the tab gives one small nudge every 10 s: it tugs down and bounces back (`tab-tug` in `motion.css`), then a light-blue glint sweeps through its letters (`tab-shine`) |
 | `client/src/scripts/header-stats.js` | "Site stats": the tab on the right of the header, under the nav. Its drawer shows the public 30-day summary from `/api/public-stats` (address built from `VITE_ANALYTICS_ENDPOINT`, falling back to the live Worker): six tiles, a visits-per-day chart with a scale and dates, and lists; it scrolls when taller than the screen. Fetched on first open and again after 5 minutes |
 | `client/src/scripts/office-clip.js` | Easter egg: a mug button fixed bottom-left that jingles every 6 s (`mug-jingle` in `motion.css`) until it has been clicked once, remembered in `localStorage` as `office-mug-found`. Clicking it slides "The Office x LinkedIn" banner, full width, up from the bottom edge (350 ms, ease-out, no fade) until the whole banner is in view, and plays a 9-second clip (`client/public/assets/office/`). A click anywhere or Escape slides it back down and stops the sound |
 | `client/src/scripts/home.js` | Home page: timeline, hero strip, section flow |

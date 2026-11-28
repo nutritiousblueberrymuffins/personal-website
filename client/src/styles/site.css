@@ -1652,10 +1652,11 @@ button.event-card[aria-current="true"] {
     }
 }
 
-/* ---------- Header drawers (Site stats, My story) ----------
-   header-drawer.js hangs thin tabs from the header: "My story" in the middle, "Site stats" on the
-   right under the nav. Pulling a tab down (or clicking it) opens its drawer under the header; the
-   tab rides on the drawer's bottom edge, and opening one closes the other. The height animates
+/* ---------- Header drawers (To-do list, My story, Site stats) ----------
+   header-drawer.js hangs thin tabs from the header: "To-do list" on the left under the name, "My
+   story" in the middle, "Site stats" on the right under the nav. Pulling a tab down (or clicking
+   it) opens its drawer under the header; the tab rides on the drawer's bottom edge, and opening
+   one closes any other. The height animates
    with grid rows (0fr to 1fr), so a drawer unrolls downward. Drawers live in the sticky header's
    content column, so they line up with it and stay put while the page scrolls. */
 .site-header .container {
@@ -1666,12 +1667,26 @@ button.event-card[aria-current="true"] {
     position: absolute;
     /* Just under the header's 1 px bottom border. */
     top: calc(100% + 1px);
+    z-index: 0;
     display: grid;
     grid-template-rows: 0fr auto;
     width: min(46rem, 100%);
     /* Only the tab and the open panel take clicks, not the empty band around the tab. */
     pointer-events: none;
-    transition: grid-template-rows 380ms cubic-bezier(0.16, 1, 0.3, 1);
+    /* Closing, it stays over the other tabs until it has rolled back up (see .is-open). */
+    transition: grid-template-rows 380ms cubic-bezier(0.16, 1, 0.3, 1), z-index 0s 380ms;
+}
+
+/* Lined up with the left edge of the name, with its tab under it. It holds a short list, so the
+   drawer is narrower than the others. */
+.header-drawer--left {
+    left: 0;
+    justify-items: start;
+    width: min(30rem, 100%);
+}
+
+.header-drawer--left .header-tab {
+    margin-left: 1.5rem;
 }
 
 .header-drawer--center {
@@ -1690,15 +1705,9 @@ button.event-card[aria-current="true"] {
     margin-right: 1.5rem;
 }
 
-/* Phones: both tabs would meet in the middle, so My story moves to the left edge. */
+/* Phones: the outer tabs move closer to the edges so all three fit in a row. */
 @media (max-width: 640px) {
-    .header-drawer--center {
-        left: 0;
-        justify-items: start;
-        transform: none;
-    }
-
-    .header-drawer--center .header-tab {
+    .header-drawer--left .header-tab {
         margin-left: 1rem;
     }
 
@@ -1707,8 +1716,11 @@ button.event-card[aria-current="true"] {
     }
 }
 
+/* An open drawer goes over the other tabs at once, whichever comes first in the page. */
 .header-drawer.is-open {
+    z-index: 1;
     grid-template-rows: 1fr auto;
+    transition: grid-template-rows 380ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .header-drawer__panel {
@@ -1810,6 +1822,33 @@ button.event-card[aria-current="true"] {
 
 .header-drawer.is-open .header-tab svg {
     transform: rotate(180deg);
+}
+
+/* Small phones: three tabs in a row need less room, so they drop their grip lines and some
+   padding and sit flush with the edges of the header's content. Below 350 px they drop their
+   arrows too. */
+@media (max-width: 520px) {
+    .header-tab {
+        padding-inline: 0.5rem;
+    }
+
+    .header-tab__grip {
+        display: none;
+    }
+
+    .header-drawer--left .header-tab {
+        margin-left: 0;
+    }
+
+    .header-drawer--right .header-tab {
+        margin-right: 0;
+    }
+}
+
+@media (max-width: 349px) {
+    .header-tab svg {
+        display: none;
+    }
 }
 
 /* Contents. The inner part scrolls once the drawer would run past the bottom of the screen
@@ -2071,6 +2110,107 @@ button.event-card[aria-current="true"] {
     }
 
     .stats-grid--small {
+/* ---------- To-do list ----------
+   todo-list.js: the "To-do list" tab on the left of the header opens a drawer with my goals
+   (words in index.html's <template id="todo-list">): how many are done, with a navy bar for that
+   share, then each goal with a ring that's filled and ticked once it's done, and its date on the
+   right. It's read-only, so nothing in it is a control. */
+.todo-progress {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    color: var(--color-muted);
+    font-size: 0.8125rem;
+    line-height: 1.125rem;
+}
+
+.todo-progress p {
+    white-space: nowrap;
+}
+
+.todo-progress strong {
+    color: var(--color-ink);
+}
+
+/* The same meter as in Site stats' lists, a little taller. */
+.todo-progress__bar {
+    flex: 1;
+    height: 0.5rem;
+    overflow: hidden;
+    background: var(--color-canvas);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-pill);
+}
+
+.todo-progress__bar > span {
+    display: block;
+    height: 100%;
+    background: var(--color-brand);
+}
+
+.todo-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+/* A row per goal with a hairline between them. The ring sits on the first line of a goal that
+   wraps. */
+.todo-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-sm);
+    padding-block: 0.625rem;
+    border-top: 1px solid var(--color-border);
+}
+
+.todo-item:first-child {
+    padding-top: 0;
+    border-top: 0;
+}
+
+.todo-item:last-child {
+    padding-bottom: 0;
+}
+
+.todo-item__check {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 1.125rem;
+    height: 1.125rem;
+    margin-top: 0.0625rem;
+    color: var(--color-on-brand);
+    border: 1.5px solid var(--color-axis);
+    border-radius: 50%;
+}
+
+.todo-item.is-done .todo-item__check {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+}
+
+.todo-item__text {
+    flex: 1;
+    min-width: 0;
+    color: var(--color-ink);
+    font-weight: 600;
+    line-height: 1.25rem;
+}
+
+.todo-item.is-done .todo-item__text {
+    color: var(--color-muted);
+    font-weight: 400;
+}
+
+.todo-item__when {
+    flex: none;
+    color: var(--color-muted);
+    font-size: 0.75rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.25rem;
+}
+
         grid-template-columns: repeat(2, 1fr);
     }
 }

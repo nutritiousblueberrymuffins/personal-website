@@ -9,7 +9,9 @@ import './analytics.js';
 import './motion.js';
 // The mug in the bottom-left corner: The Office x LinkedIn, with sound.
 import './office-clip.js';
-// The header's pull-down tabs: "My story" in the middle, "Site stats" on the right.
+// The header's pull-down tabs: "To-do list" on the left, "My story" in the middle, "Site stats"
+// on the right.
+import './todo-list.js';
 import './my-story.js';
 import './header-stats.js';
 

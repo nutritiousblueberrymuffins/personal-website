@@ -1,6 +1,7 @@
 // Header drawers: a thin tab hanging from the header that opens a drawer underneath it. Used by
-// "Site stats" (header-stats.js, on the right). "My story" (my-story.js, in the middle) uses the
-// same tab with `launch` instead: pulling or clicking it calls launch() and there is no drawer.
+// "To-do list" (todo-list.js, on the left) and "Site stats" (header-stats.js, on the right).
+// "My story" (my-story.js, in the middle) uses the same tab with `launch` instead: pulling or
+// clicking it calls launch() and there is no drawer.
 //
 // Pull the tab down (or click it) to open; push it back up, click it, the close button, Escape,
 // or a click elsewhere to close. The tab rides on the drawer's bottom edge. Opening one drawer

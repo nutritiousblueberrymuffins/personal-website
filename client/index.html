@@ -97,6 +97,22 @@
         </figure>
     </template>
 
+    <!-- "To-do list": todo-list.js turns this into the tab on the left of the header and the
+         drawer it opens, a read-only checklist of my goals. Each <li> is a goal, shown in this
+         order: data-done ticks it off, and data-when is the short date on its right (optional).
+         Edit the words freely. -->
+    <template id="todo-list">
+        <ul>
+            <li data-when="2027">Start the CPA</li>
+            <li data-when="Next">Land a software engineering role</li>
+            <li data-done data-when="Nov 2026">Put this website on GitHub Pages</li>
+            <li data-done data-when="Oct 2026">Learn Git and GitHub</li>
+            <li data-done data-when="Sep 2026">Start developer work at narb</li>
+            <li data-done data-when="Summer 2026">Work through the foundations: HTML, CSS, JavaScript, Python and C</li>
+            <li data-done data-when="Jan 2026">Start Harvard’s CS50</li>
+        </ul>
+    </template>
+
     <main id="main" tabindex="-1">
 
         <section class="hero" id="top" aria-labelledby="intro-title">

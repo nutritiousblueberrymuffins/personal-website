@@ -1,3231 +1,452 @@
-/* Threadline layout and components, built from the Figma file "Tony — Personal website
-   (Threadline style)": Home / Desktop 1440 and the Style guide frame. Tokens and text styles
-   live in designtoken.css. Desktop values are the Figma ones; the breakpoints at the end follow
-   the style guide's rule that below 900 px the thread turns vertical. */
 
-/* ---------- Drifting dot grid ----------
-   One fixed layer behind the whole page, the size of the window, so it fits any screen and
-   follows every resize: 2.5 px Axis-coloured dots on a 28 px grid. It slides right by
-   8 cells (224 px) every 30 s at a constant speed while fading from 90% to 50% and back,
-   then restarts; because 224 px is a whole number of cells the restart is invisible.
-   (Figma uses 2 px dots at 60% to 30%; on real screens that was too faint to notice.)
-   Only transform and opacity animate, so the browser can move it on the GPU without
-   repainting. A fixed layer's overflow never makes the page scroll sideways.
-   animations.css stops it for people who prefer reduced motion. */
-body::before {
-    content: "";
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    left: -14rem;
-    right: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-image: radial-gradient(circle at 0.875rem 0.875rem, var(--color-axis) 0.0781rem, transparent 0.1094rem);
-    background-size: 1.75rem 1.75rem;
-    opacity: 0.9;
-    animation: dot-drift 30s linear infinite;
-    will-change: transform, opacity;
-}
-
-@keyframes dot-drift {
-    0% {
-        transform: translateX(0);
-        opacity: 0.9;
-    }
-
-    50% {
-        opacity: 0.5;
-    }
-
-    100% {
-        transform: translateX(14rem);
-        opacity: 0.9;
-    }
-}
-
-/* The still dot grid inside the photo frame (Figma "Thread/Dot grid"). */
-.dot-grid {
-    background-color: var(--color-canvas);
-    background-image: radial-gradient(circle at 0.0625rem 0.0625rem, rgb(157 174 196 / 0.7) 0.0625rem, transparent 0.0938rem);
-    background-size: 1.75rem 1.75rem;
-    background-position: 0.9375rem 0.9375rem;
-}
-
-/* ---------- Page structure ---------- */
-
-/* The 1200 px content column, with side gutters that shrink with the window (120 px in the
-   1440 Figma frame, 20 px on a phone). */
-.container {
-    width: min(calc(100% - 2 * var(--gutter)), var(--content-width));
-    margin-inline: auto;
-}
-
-.band {
-    padding-block: var(--band-space);
-}
-
-/* Section heading: label, heading and blurb 12 px apart; 32 px to the content. */
-.section-heading {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    max-width: 47.5rem;
-    margin-bottom: 2rem;
-}
-
-/* ---------- Header ---------- */
-
-/* The header stays pinned to the top while the page scrolls. A frosted white backing keeps
-   content that slides under it from showing through, and z-index keeps it above the cards
-   (but under the scroll progress bar). */
 .site-header {
-    position: sticky;
-    top: 0;
-    z-index: 45;
-    border-bottom: 1px solid var(--color-border);
-    background: rgb(255 255 255 / 0.85);
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
 }
 
-/* Jumps to #about, #projects and the rest stop below the pinned header, not under it. main.js
-   measures the header into --header-h (the nav wraps onto two rows on narrow screens); 5 rem is
-   its height on a wide screen, for before the script runs. */
-html {
-    scroll-padding-top: calc(var(--header-h, 5rem) + 1px);
-}
-
-.site-header .container {
+.navigation {
+    width: min(100% - 9.5rem, 1288px);
+    min-height: 84px;
+    margin-inline: auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--space-lg);
-    min-height: 5rem;
-}
-
-/* Wordmark: Inter Bold 21 / 26 */
-.wordmark {
-    color: var(--color-brand);
-    font-size: 1.3125rem;
-    font-weight: 700;
-    line-height: 1.625rem;
-    white-space: pre;
-    /* 7 px top and bottom makes it as tall as the nav pill (26 + 14 = 40 px). */
-    padding: 0.4375rem 1.25rem;
-}
-
-.nav-links {
-    display: flex;
-    align-items: center;
     gap: 2rem;
-    margin: 0;
-    padding: 0 1.5rem;
-    list-style: none;
+    
 }
 
-/* The wordmark and the links sit on white pills, like the cards, so the dot grid doesn't run
-   behind them. */
-.wordmark,
+.logo {
+    color: var(--red);
+    font-size: 1.5rem;
+    font-weight: 1000;
+    line-height: 1;
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 3px;
+    
+}
+
 .nav-links {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-    box-shadow: 0 1px 3px rgb(34 43 54 / 0.06);
-}
-
-/* Nav: Inter Bold 14 / 20, in the brand blue. "Map" is a button (it opens a dialog) dressed as
-   a link. */
-.nav-links :is(a, button) {
-    display: inline-block;
-    padding-block: 0.625rem;
-    color: var(--color-brand);
-    font-weight: 700;
-    white-space: pre;
-}
-
-.nav-links button {
-    padding-inline: 0;
-    font: inherit;
-    font-weight: 700;
-    background: none;
-    border: 0;
-    cursor: pointer;
-}
-
-.nav-links button[hidden] {
-    display: none;
-}
-
-.nav-links :is(a, button):hover,
-.nav-links a[aria-current="page"] {
-    color: var(--color-brand);
-    text-decoration: underline;
-    text-underline-offset: 0.375rem;
-}
-
-.nav-links .nav-resume {
-    color: var(--color-brand);
-}
-
-/* ---------- Buttons and links ---------- */
-
-/* Button: 8 px radius, 10 x 20 px padding, Inter Semi Bold 14 / 20 */
-.button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 0.625rem 1.25rem;
-    border: 1px solid transparent;
-    border-radius: var(--radius-button);
-    font-size: 0.875rem;
-    font-weight: 600;
-    line-height: 1.25rem;
-    white-space: nowrap;
-    transition: background-color 160ms ease, border-color 160ms ease;
-}
-
-.button--primary {
-    color: var(--color-on-brand);
-    background: var(--color-brand);
-}
-
-.button--primary:hover {
-    background: #1d2d57;
-}
-
-.button--secondary {
-    color: var(--color-ink);
-    background: var(--color-surface);
-    border-color: var(--color-border);
-}
-
-.button--secondary:hover {
-    border-color: var(--color-axis);
-}
-
-/* Icon + label link, Body/Small in Brand. */
-.icon-link {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    min-height: 1.5rem;
-    color: var(--color-brand);
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-}
-
-.icon-link:hover span {
-    text-decoration: underline;
-    text-underline-offset: 0.1875rem;
-}
-
-/* 20 px icons, sized in rem so they grow with the page on wide screens. */
-.icon-link img,
-.contact-card img {
-    display: block;
-    flex: none;
-    width: 1.25rem;
-    height: 1.25rem;
-}
-
-/* ---------- Cards ---------- */
-
-/* Event card: the unit of the whole site. A timeline entry, a hero illustration and a section
-   link all use it. Caption/Bold date, Heading/Small title, Caption/Regular type. */
-.event-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-    width: 100%;
-    padding: var(--space-md);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-}
-
-.event-card__date {
-    color: var(--color-muted);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    line-height: 0.875rem;
-    white-space: pre-wrap;
-}
-
-.event-card__title {
-    color: var(--color-ink);
-    font-size: 0.875rem;
-    font-weight: 700;
-    line-height: 1.125rem;
-}
-
-.event-card__type {
-    color: var(--color-brand);
-    font-size: 0.6875rem;
-    line-height: 0.875rem;
-    white-space: pre-wrap;
-}
-
-a.event-card,
-a.project-card,
-a.contact-card {
-    transition: border-color 160ms ease, transform 160ms ease;
-}
-
-a.event-card:hover,
-a.project-card:hover,
-a.contact-card:hover {
-    border-color: var(--color-axis);
-    transform: translateY(-2px);
-}
-
-/* Project card: 24 px padding, 12 px between lines. */
-.project-card {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    padding: var(--space-lg);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-}
-
-/* A screenshot across the top of the card, edge to edge: it cancels the card's padding on three
-   sides and rounds its top corners to sit inside the card's border. */
-.project-card__image {
-    display: block;
-    width: calc(100% + 2 * var(--space-lg));
-    max-width: none;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    margin: calc(-1 * var(--space-lg)) calc(-1 * var(--space-lg)) var(--space-xs);
-    object-fit: cover;
-    object-position: top;
-    background: var(--color-canvas);
-    border-bottom: 1px solid var(--color-border);
-    border-radius: calc(var(--radius-card) - 1px) calc(var(--radius-card) - 1px) 0 0;
-}
-
-.project-card__eyebrow {
-    color: var(--color-muted);
-    font-size: 0.6875rem;
-    font-weight: 700;
-    line-height: 0.875rem;
-    text-transform: uppercase;
-    white-space: pre-wrap;
-}
-
-/* Heading/Card: Inter Bold 19 / 24 */
-.project-card__title {
-    color: var(--color-ink);
-    font-size: 1.1875rem;
-    font-weight: 700;
-    line-height: 1.5rem;
-}
-
-.project-card__description {
-    flex: 1;
-    color: var(--color-muted);
-}
-
-.project-card__tech {
-    color: var(--color-brand);
-    font-size: 0.6875rem;
-    line-height: 0.875rem;
-    white-space: pre-wrap;
-}
-
-.project-card__link {
-    color: var(--color-brand);
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-    white-space: pre;
-}
-
-a.project-card:hover .project-card__link {
-    text-decoration: underline;
-    text-underline-offset: 0.1875rem;
-}
-
-/* Contact card: icon, label, value. */
-.contact-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.625rem;
-    padding: var(--space-lg);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-}
-
-.contact-card__value {
-    max-width: 100%;
-    color: var(--color-brand);
-    overflow-wrap: anywhere;
-}
-
-/* ---------- The thread ----------
-   A 2 px Axis line with 12 px Brand dots. Each item is a column: a card above or below the
-   line, joined to its dot by a tick; on the timeline the date sits on the free side.
-
-   Rows: 1 cards above | 2 tick above | 3 the line | 4 tick below | 5 cards below.
-   Items share the rows through subgrid, so the line stays straight whatever the card heights.
-   Each item sets --col; the line is the ::before, spanning every column. */
-.thread {
-    --card-width: 11.25rem;
-    --tick-above: 1.5rem;
-    --tick-below: 1.375rem;
-    --inset: 1.25rem;
-    display: grid;
-    grid-template-columns: repeat(var(--count), minmax(0, var(--card-width)));
-    grid-template-rows: auto var(--tick-above) 2px var(--tick-below) auto;
-    justify-content: space-between;
-    /* The least space between cards; when the window narrows, the cards shrink instead. */
-    column-gap: 1rem;
-    margin: 0;
-    padding: 0 var(--inset);
-    list-style: none;
-}
-
-.thread::before {
-    content: "";
-    grid-row: 3;
-    grid-column: 1 / -1;
-    margin-inline: calc(-1 * var(--inset));
-    background: var(--color-axis);
-}
-
-.thread__item {
-    grid-column: var(--col);
-    grid-row: 1 / -1;
-    display: grid;
-    grid-template-rows: subgrid;
-    justify-items: center;
-    position: relative;
-}
-
-/* Focus: on the timeline, every card but the current one fades (timeline.js sets --focus from how
-   many entries away in time they are: full for the current card, 45% for its neighbours, 20%
-   beyond), and a card comes back to full as the strip settles on it, by arrow, drag or scroll.
-   A faded card brightens a little on hover, so it still reads as clickable. */
-.thread--timeline .thread__item {
-    opacity: var(--focus, 1);
-    transition: opacity 320ms ease, translate var(--open-ms) var(--open-ease);
-}
-
-.thread--timeline .thread__item:hover {
-    opacity: max(var(--focus, 1), 0.75);
-}
-
-.thread__item > .event-card {
-    grid-row: 1;
-    align-self: end;
-}
-
-.thread__item--below > .event-card {
-    grid-row: 5;
-    align-self: start;
-}
-
-.thread__tick {
-    grid-row: 2;
-    width: 2px;
-    height: 100%;
-    background: var(--color-axis);
-}
-
-.thread__item--below > .thread__tick {
-    grid-row: 4;
-}
-
-.thread__dot {
-    grid-row: 3;
-    align-self: center;
-    z-index: 1;
-    width: 0.75rem;
-    height: 0.75rem;
-    margin-block: -0.3125rem;
-    border-radius: 50%;
-    background: var(--color-brand);
-}
-
-/* Axis date (Caption/Regular), on the side of the line away from the card. */
-.thread__date {
-    grid-row: 4;
-    align-self: end;
-    color: var(--color-muted);
-    font-size: 0.6875rem;
-    line-height: 0.875rem;
-    white-space: nowrap;
-}
-
-.thread__item--below > .thread__date {
-    grid-row: 2;
-    align-self: start;
-}
-
-/* Hero "On this thread": 264 px section links, 48 px apart, on a strip that drifts slowly to the
-   left forever (hero-thread.js repeats the cards and moves the track). The window clips it and
-   fades the ends; on touch screens vertical page scrolling still works over it. */
-.thread-marquee {
-    overflow: hidden;
-    padding-block: 0.25rem 0.5rem;
-    touch-action: pan-y;
-    cursor: grab;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent);
-}
-
-.thread-marquee.is-dragging {
-    cursor: grabbing;
-    user-select: none;
-}
-
-.thread-marquee.is-dragging .event-card {
-    cursor: grabbing;
-}
-
-.thread--nav {
-    --count: 4;
-    --card-width: 16.5rem;
-    --tick-below: 0.875rem;
-    --inset: 0px;
-    grid-template-columns: repeat(var(--count), var(--card-width));
-    justify-content: start;
-    column-gap: 3rem;
-    width: max-content;
-    will-change: transform;
-}
-
-@media (max-width: 640px) {
-    .thread--nav {
-        --card-width: 14rem;
-        column-gap: 2rem;
-    }
-}
-
-.thread--nav .thread__item--above > .thread__tick {
-    height: 1rem;
-    align-self: end;
-}
-
-/* ---------- Hero ---------- */
-
-.hero {
-    padding-top: clamp(2.5rem, 5vw, 4.5rem);
-    padding-bottom: clamp(3rem, 4.4vw, 4rem);
-}
-
-.hero__top {
-    display: flex;
-    align-items: center;
-    gap: clamp(2rem, 5vw, 4.5rem);
-}
-
-/* 400 x 480 in Figma; keeps that shape as it shrinks. */
-.photo {
-    position: relative;
-    flex: 0 1 25rem;
-    min-width: 16.25rem;
-    aspect-ratio: 400 / 480;
-    overflow: hidden;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-}
-
-/* A photo added to the frame fills it, under the name tag. */
-.photo > img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-/* Photo slideshow (photo-slides.js adds .is-sliding): the slides are stacked and cross-fade.
-   Without the script only the first shows. The name tag, counter and arrows come later in the
-   HTML, so they paint on top. */
-.photo__slides {
-    position: absolute;
-    inset: 0;
-    touch-action: pan-y;
-}
-
-.photo.is-sliding .photo__slides {
-    cursor: pointer;
-}
-
-.photo__slide {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 450ms ease, visibility 0s 450ms;
-}
-
-.photo:not(.is-sliding) .photo__slide:first-child,
-.photo__slide.is-current {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 450ms ease, visibility 0s;
-}
-
-.photo__slide img {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    user-select: none;
-    -webkit-user-drag: none;
-}
-
-/* A wide shot kept whole, over a blurred, dimmed, slightly enlarged copy that fills the rest. */
-.photo__slide[data-fit="contain"] img:not(.photo__fill) {
-    object-fit: contain;
-}
-
-.photo__fill {
-    filter: blur(1.25rem) brightness(0.8);
-    transform: scale(1.2);
-}
-
-/* "‹ 2 / 6 ›" in a small white pill in the top-right corner, which is background (wall, sky,
-   blur) in the photos, so it never sits on a face. */
-.photo__controls {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    z-index: 2;
-    display: flex;
-    align-items: center;
-    gap: 0.125rem;
-    padding: 0.1875rem;
-    background: rgb(255 255 255 / 0.92);
-    border-radius: var(--radius-pill);
-    box-shadow: 0 2px 10px rgb(34 43 54 / 0.18);
-}
-
-.photo__controls[hidden] {
-    display: none;
-}
-
-.photo .photo__arrow {
-    width: 2rem;
-    height: 2rem;
-    border-color: transparent;
-}
-
-.photo .photo__arrow svg {
-    width: 1rem;
-    height: 1rem;
-}
-
-.photo__count {
-    min-width: 2.5em;
-    color: var(--color-ink);
-    font-size: 0.75rem;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-    line-height: 1rem;
-    text-align: center;
-}
-
-/* While the slideshow runs, the name tag drops its year line and tightens up, to cover less
-   of each photo. */
-.photo.is-sliding .event-card {
-    left: 0.75rem;
-    bottom: 0.75rem;
-    gap: 0.25rem;
-    width: auto;
-    max-width: calc(100% - 1.5rem);
-    padding: 0.625rem 0.875rem;
-}
-
-.photo.is-sliding .event-card__date {
-    display: none;
-}
-
-.photo .event-card {
-    position: absolute;
-    left: 1.1875rem;
-    bottom: 1.1875rem;
-    width: min(15rem, calc(100% - 2.375rem));
-}
-
-.intro {
-    display: flex;
-    flex: 0 1 40rem;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.25rem;
-    min-width: 0;
-}
-
-.intro .display-hero {
-    max-width: 35rem;
-}
-
-.intro .body-large {
-    max-width: 30rem;
-}
-
-.actions {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-sm);
-}
-
-.social {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.5rem;
+    align-items: center;
+    gap: 2.75rem;
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
-.thread-nav {
-    margin-top: clamp(2.5rem, 3.9vw, 3.5rem);
+.nav-links a {
+    font-size: 1.125rem;
+    font-weight: 700;
+    transition: color 160ms ease;
 }
 
-.thread-nav .label-section {
-    margin-bottom: 1.125rem;
+.nav-links a:hover,
+.nav-links a:focus-visible,
+.nav-links .active {
+    color: var(--red-text);
 }
 
-/* ---------- About ---------- */
-
-.about {
-    display: flex;
-    align-items: flex-start;
-    gap: clamp(2rem, 4.4vw, 4rem);
-}
-
-.about__aside {
-    display: flex;
-    flex: 0 1 25rem;
-    flex-direction: column;
-    gap: var(--space-lg);
-    min-width: 18.75rem;
-}
-
-.about__text {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
+.profile-column,
+.showcase-column {
     min-width: 0;
 }
 
-.about__text .body-large {
-    max-width: 40rem;
+.introduction-caption h1 span,
+.resume-button {
+    min-width: 120px;
+    min-height: 53px;
+    display: grid;
+    place-items: center;
+    padding: 0.75rem 1.5rem;
+    color: var(--background);
+    background: var(--black);
+    border-radius: 9px 9px 9px 9px;
+    font-weight: 750;
+    transition: transform 160ms ease, background 160ms ease;
 }
 
-/* Under the glance card: the link to the Python mind map page. */
-.about__mindmap {
-    align-self: flex-start;
-    font-weight: 600;
+.resume-button:hover,
+.resume-button:focus-visible {
+    background: var(--red);
+    transform: translateY(-2px);
 }
 
-.glance {
+.social-links {
     display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
-    padding: 1.25rem;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
+    align-items: center;
+    gap: 0.9rem;
 }
 
-.glance h3 {
-    color: var(--color-ink);
-    font-size: 1.1875rem;
-    font-weight: 700;
-    line-height: 1.5rem;
+.social-links a {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    color: var(--background);
+    background: var(--black);
+    border-radius: 50%;
+    transition: transform 160ms ease, background 160ms ease;
 }
 
-.glance dl {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-sm);
+.social-links a:hover,
+.social-links a:focus-visible {
+    background: var(--red);
+    transform: translateY(-2px);
+}
+
+.social-links img {
+    width: 23px;
+    height: 23px;
+}
+
+.projects-section {
+    width: min(100% - 9.5rem, 1288px);
+    margin: 6.2rem auto 6rem;
+}
+
+.section-heading {
+    text-align: center;
+}
+
+.section-heading h2,
+.contact-section h1,
+.contact-section h2 {
     margin: 0;
+    color: var(--red);
+    font-size: 2.35rem;
+    font-weight: 850;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
 }
 
-.glance dl > div {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: var(--space-md);
-}
-
-.glance dt {
-    color: var(--color-muted);
-}
-
-.glance dd {
-    margin: 0;
-    color: var(--color-ink);
-    font-weight: 700;
-    line-height: 1.125rem;
-    text-align: right;
-}
-
-/* ---------- Projects ---------- */
-
-/* 24 px between cards in a grid. As many columns as fit at 300 px or wider: three at full
-   width, two on tablets, one on phones, changing as the window is resized. */
-/* Project carousel: a sideways row of cards, --per-view at a time (one on phones), that snaps
-   to each card. It scrolls by swipe, trackpad or keyboard; project-carousel.js adds the arrows.
-   The 12 px of padding (cancelled by the negative margin) leaves room for a card's hover lift
-   and shadow, which the scroll box would otherwise clip. */
-.project-carousel {
-    --per-view: 2;
-    position: relative;
-    /* Lets the arrows size themselves from the carousel width (cqi units). */
-    container-type: inline-size;
+.section-heading p {
+    margin: 1.05rem 0 0;
+    color: var(--muted);
 }
 
 .project-grid {
-    --bleed: 0.75rem;
     display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: calc((100% - (var(--per-view) - 1) * var(--space-lg)) / var(--per-view));
-    gap: var(--space-lg);
-    margin: calc(-1 * var(--bleed)) calc(-1 * var(--bleed)) calc(-2 * var(--bleed));
-    padding: var(--bleed) var(--bleed) calc(2 * var(--bleed));
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--bleed);
-    scrollbar-width: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+    margin-top: 3.55rem;
 }
 
-.project-grid::-webkit-scrollbar {
-    display: none;
+.project-card {
+    min-height: 223px;
+    padding: 1.9rem;
+    color: white;
+    background: var(--red);
+    border-radius: 22px;
+    transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
-.project-grid > * {
-    scroll-snap-align: start;
+.project-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 35px rgba(187, 0, 0, 0.16);
 }
 
-/* The arrows sit on the row's edges, half over the cards, centred on the cards' 16:9 screenshots
-   (a card is (carousel width - gaps) / per-view wide, so its image is 9/16 of that). They're placed
-   with offsets, not transform, because motion.css uses transform for the magnet effect (and
-   sets position: relative on every .arrow-button with a selector worth three classes, hence
-   this longer one). At either end,
-   the arrow that can't go further fades out. */
-.project-carousel > button.arrow-button.project-arrow {
-    position: absolute;
-    top: calc((100cqi - (var(--per-view) - 1) * var(--space-lg)) / var(--per-view) * 9 / 32);
-    z-index: 2;
-    margin-top: -1.375rem;
-    box-shadow: 0 2px 10px rgb(34 43 54 / 0.14);
-    transition: opacity 200ms ease, border-color 160ms ease, transform 250ms var(--ease-out, ease);
-}
-
-.project-arrow--prev {
-    left: -1.375rem;
-}
-
-.project-arrow--next {
-    right: -1.375rem;
-}
-
-.project-carousel > button.arrow-button.project-arrow:disabled {
-    opacity: 0;
-    pointer-events: none;
-}
-
-/* ---------- Timeline ---------- */
-
-/* Chip: a pill, 6 x 12 px padding, Body/Small label ("Back to the start", "Jump to now"). */
-.chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    padding: 0.375rem 0.75rem;
-    color: var(--color-ink);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-    font: inherit;
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-    cursor: pointer;
-    transition: border-color 160ms ease, background-color 160ms ease;
-}
-
-.chip:hover {
-    border-color: var(--color-axis);
-}
-
-/* Back / forward arrows, the "2 / 6" position and a hint, above the thread. */
-.timeline-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-sm) var(--space-md);
-    margin-top: 2rem;
-}
-
-.timeline-arrows {
-    display: flex;
-    gap: var(--space-xs);
-}
-
-.arrow-button {
-    display: inline-grid;
+.project-icon {
+    width: 53px;
+    height: 53px;
+    display: grid;
     place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    color: var(--color-brand);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-    cursor: pointer;
-    transition: border-color 160ms ease, background-color 160ms ease;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.1);
 }
 
-.arrow-button svg {
-    width: 1.25rem;
-    height: 1.25rem;
+.project-icon img {
+    width: 28px;
+    height: 28px;
 }
 
-.arrow-button:hover:not(:disabled) {
-    border-color: var(--color-brand);
+.project-card h3 {
+    margin: 1.25rem 0 0;
+    font-size: 1.25rem;
+    font-weight: 750;
 }
 
-.arrow-button:disabled {
-    opacity: 0.4;
-    cursor: default;
+.project-card p {
+    max-width: 330px;
+    margin: 1.25rem 0 0;
+    font-size: 0.93rem;
+    font-weight: 400;
+    line-height: 1.55;
 }
 
-.timeline-position {
-    min-width: 3.5em;
-    color: var(--color-ink);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-}
-
-.timeline-hint {
-    margin-left: auto;
-    color: var(--color-muted);
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-}
-
-.hint-touch {
-    display: none;
-}
-
-/* Touch-only screens (no hover) are told to swipe. */
-@media (hover: none) {
-    .hint-pointer {
-        display: none;
-    }
-
-    .hint-touch {
-        display: inline;
-    }
-}
-
-/* The timeline is an endless strip: a window onto a track of entries that repeats in both
-   directions. timeline.js moves the track with transform as it is dragged, swiped, flicked,
-   scrolled sideways or stepped with the arrows, and always settles with one entry centred.
-   Vertical page scrolling still works over it on touch screens (touch-action: pan-y). */
-.thread-scroll {
-    position: relative;
-    margin-top: var(--space-md);
-    /* 12 px on top so the start card's "Start" tab, which sits half above its card, isn't clipped. */
-    padding-block: 0.75rem;
-    overflow: hidden;
-    touch-action: pan-y;
-    cursor: grab;
-    /* Entries fade in and out at the edges, so the strip reads as going on and on. */
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-    border-radius: var(--radius-card);
-}
-
-.thread-scroll:focus-visible {
-    outline: 2px solid var(--color-brand);
-    outline-offset: 4px;
-    -webkit-mask-image: none;
-    mask-image: none;
-}
-
-.thread-scroll.is-dragging {
-    cursor: grabbing;
-    user-select: none;
-}
-
-.thread--timeline {
-    --card-width: 12.5rem;
-    /* How an opened card widens (timeline.js OPEN_MS says the same), and by how much
-       (timeline.js sets --open-extra). See "Opened cards". */
-    --open-ms: 480ms;
-    --open-ease: cubic-bezier(0.3, 0.7, 0.25, 1);
-    --inset: 0px;
-    grid-template-columns: repeat(var(--count), var(--card-width));
-    justify-content: start;
-    column-gap: 1.5rem;
-    width: max-content;
-    will-change: transform;
-}
-
-/* Timeline cards are buttons: clicking one selects it. */
-button.event-card {
-    margin: 0;
-    color: inherit;
-    font: inherit;
-    text-align: left;
-    cursor: pointer;
-    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
-}
-
-.thread-scroll.is-dragging button.event-card {
-    cursor: grabbing;
-}
-
-button.event-card:hover {
-    border-color: var(--color-axis);
-    transform: translateY(-2px);
-}
-
-button.event-card[aria-current="true"] {
-    border-color: var(--color-brand);
-    box-shadow: 0 0 0 1px var(--color-brand);
-}
-
-.thread__item .thread__dot {
-    transition: box-shadow 160ms ease;
-}
-
-/* The selected entry's dot gets a thin navy ring, kept within the gap above the axis date. */
-.thread__item.is-current .thread__dot {
-    box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3.5px var(--color-brand);
-}
-
-/* ---------- Where the journey began ----------
-   timeline.js marks the oldest entry with .thread__item--start. Its dot is a ring a size up, its
-   card carries a "Where it began" label and a "Start" tab on its top edge. The loop wraps from
-   the newest entry back to this one, so the line from the previous dot to this one is dashed:
-   it's the way round, not the next step in time. */
-/* Everything in the start item shares its one column: the dashed stretch overlaps the dot's
-   cell, which auto-placement would otherwise resolve by adding columns. */
-.thread__item--start > * {
-    grid-column: 1;
-}
-
-.thread__item--start .thread__dot {
-    box-sizing: border-box;
-    width: 1.125rem;
-    height: 1.125rem;
-    margin-block: -0.5rem;
-    background: var(--color-surface);
-    border: 3px solid var(--color-brand);
-}
-
-/* The card lets its "Start" tab stick out over its top edge. motion.css clips timeline cards
-   (position: relative; overflow: hidden) to keep click ripples inside, with a selector worth
-   three classes, so this one is a notch more specific; the ripple is dropped on this card so
-   it can't spill out instead. */
-.thread--timeline .thread__item--start > button.event-card {
-    position: relative;
-    overflow: visible;
-}
-
-.thread__item--start .ripple {
-    display: none;
-}
-
-/* A navy tab half over the card's top border, lined up with the card's text. The white ring
-   notches it into the border. */
-.thread__start {
-    position: absolute;
-    top: 0;
-    left: var(--space-md);
-    z-index: 2;
-    padding: 0.1875rem 0.5rem;
-    color: var(--color-on-brand);
-    font-size: 0.625rem;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    line-height: 0.75rem;
-    text-transform: uppercase;
-    white-space: nowrap;
-    background: var(--color-brand);
-    border-radius: var(--radius-pill);
-    box-shadow: 0 0 0 3px var(--color-surface);
-    transform: translateY(-50%);
-}
-
-/* The dashed stretch: from the previous item's dot to this one's. The gaps are page white,
-   laid over the solid line underneath. */
-.thread--timeline .thread__item--start:not(:first-child)::after {
-    content: "";
-    grid-column: 1;
-    grid-row: 3;
-    justify-self: start;
-    align-self: stretch;
-    width: calc(var(--card-width) + 1.5rem + var(--prev-extra, 0px));
-    margin-left: calc(-1.5rem - var(--card-width) / 2 - var(--prev-extra, 0px));
-    background: repeating-linear-gradient(90deg, var(--color-axis) 0 0.375rem, var(--color-surface) 0.375rem 0.75rem);
-    transition: width var(--open-ms) var(--open-ease), margin-left var(--open-ms) var(--open-ease);
-}
-
-.event-card__badge {
-    color: var(--color-brand);
-    font-size: 0.625rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    line-height: 0.75rem;
-    text-transform: uppercase;
-    white-space: pre;
-}
-
-/* ---------- Where the journey is now ----------
-   timeline.js marks the latest entry up to today .thread__item--now ("You are here") and any
-   later ones .thread__item--upcoming. The now dot wears a soft halo (motion.css makes it pulse);
-   upcoming entries are sketched in: dashed card, hollow dashed dot, and dashed line leading to
-   them from the entry before. */
-.thread__item--now .thread__dot {
-    position: relative;
-    box-shadow: 0 0 0 4px rgb(39 59 112 / 0.18);
-}
-
-/* The Today card (timeline.js adds it with the visitor's date): solid navy, so the present
-   stands out from every entry around it. */
-.thread__item--today > button.event-card,
-.thread__item--today > button.event-card:hover {
-    color: var(--color-on-brand);
-    background: var(--color-brand);
-    border-color: var(--color-brand);
-}
-
-.thread__item--today .event-card__title {
-    color: var(--color-on-brand);
-}
-
-.thread__item--today .event-card__date,
-.thread__item--today .event-card__type,
-.thread__item--today .event-card__badge--now {
-    color: rgb(245 245 245 / 0.8);
-}
-
-.thread__item--today > button.event-card[aria-current="true"] {
-    box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--color-brand);
-}
-
-.thread__item--upcoming > * {
-    grid-column: 1;
-}
-
-.thread__item--upcoming > .event-card {
-    border-style: dashed;
-    border-color: var(--color-axis);
-}
-
-.thread__item--upcoming .thread__dot {
-    box-sizing: border-box;
-    background: var(--color-surface);
-    border: 2px dashed var(--color-brand);
-}
-
-.thread__item--upcoming .thread__tick {
-    background: repeating-linear-gradient(180deg, var(--color-axis) 0 0.25rem, transparent 0.25rem 0.5rem);
-}
-
-/* From the previous entry's dot to this one's, dashed over the solid line. */
-.thread--timeline .thread__item--upcoming:not(:first-child)::after {
-    content: "";
-    grid-column: 1;
-    grid-row: 3;
-    justify-self: start;
-    align-self: stretch;
-    width: calc(var(--card-width) + 1.5rem + var(--prev-extra, 0px));
-    margin-left: calc(-1.5rem - var(--card-width) / 2 - var(--prev-extra, 0px));
-    background: repeating-linear-gradient(90deg, var(--color-axis) 0 0.375rem, var(--color-surface) 0.375rem 0.75rem);
-    transition: width var(--open-ms) var(--open-ease), margin-left var(--open-ms) var(--open-ease);
-}
-
-.event-card__badge--upcoming {
-    color: var(--color-muted);
-}
-
-/* "Jump to now": a chip with a small navy dot, like the now dot on the thread. */
-.timeline-now {
-    gap: 0.4375rem;
-}
-
-.timeline-now__dot {
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--color-brand);
-    box-shadow: 0 0 0 3px rgb(39 59 112 / 0.18);
-}
-
-.timeline-now:disabled {
-    opacity: 0.45;
-    cursor: default;
-}
-
-/* "Back to the start", next to the arrows: a chip with a rewind icon. */
-.timeline-start {
-    gap: 0.375rem;
-}
-
-.timeline-start:disabled {
-    opacity: 0.45;
-    cursor: default;
-}
-
-/* The selected entry in full. */
-.timeline-detail {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-    max-width: 45rem;
-    margin-top: var(--space-lg);
-    padding: var(--space-lg);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-}
-
-/* On a timeline card with a link, the type line ("Study ↗") opens the resource. Only the words
-   and arrow are the target, so a click anywhere else on the card still selects it. */
-.event-card__type--link {
-    display: inline-flex;
-    align-self: flex-start;
-    align-items: baseline;
-    gap: 0.25rem;
-    cursor: pointer;
-    text-decoration: underline;
-    text-decoration-color: transparent;
-    text-underline-offset: 0.1875rem;
-    transition: text-decoration-color 160ms ease;
-}
-
-.event-card__type--link:hover {
-    text-decoration-color: currentColor;
-}
-
-.event-card__type-arrow {
-    font-size: 0.875em;
-    transition: transform 200ms var(--ease-out, ease);
-}
-
-.event-card__type--link:hover .event-card__type-arrow {
-    transform: translate(1px, -1px);
-}
-
-/* Resource backdrop: when an entry has an image (timeline.js sets --detail-image), the screenshot
-   of what was read or visited fills the panel's background. The white fades out early, so the
-   screenshot seeps faintly in behind the right part of the text and shows clearly beyond it; a
-   soft white glow round the letters keeps them readable over it. On phones the image sits behind
-   a near-solid veil. */
-.timeline-detail.has-image {
-    background-image:
-        linear-gradient(90deg, var(--color-surface) 0%, var(--color-surface) 26%, rgb(255 255 255 / 0.9) 38%, rgb(255 255 255 / 0.62) 56%, rgb(255 255 255 / 0.15) 100%),
-        var(--detail-image);
-    /* The screenshot is a little taller than the panel (cropped at the bottom) and anchored
-       right, so it reaches the right and bottom edges and starts about a third of the way in;
-       what shows is the left part of the page, where its title and heading usually are. */
-    background-position: center, right top;
-    background-repeat: no-repeat;
-    background-size: cover, auto 125%;
-}
-
-/* Both in fractions of the panel, so the text stays mostly on the lighter side at any width. */
-.timeline-detail.has-image > * {
-    max-width: 58%;
-    text-shadow: 0 0 0.375rem var(--color-surface), 0 0 0.75rem var(--color-surface);
-}
-
-@media (max-width: 640px) {
-    .timeline-detail.has-image {
-        background-image:
-            linear-gradient(rgb(255 255 255 / 0.86), rgb(255 255 255 / 0.94)),
-            var(--detail-image);
-        background-position: center, center top;
-        background-size: cover, cover;
-    }
-
-    .timeline-detail.has-image > * {
-        max-width: none;
-    }
-}
-
-.timeline-detail__title {
-    color: var(--color-ink);
-    font-size: 1.1875rem;
-    font-weight: 700;
-    line-height: 1.5rem;
-}
-
-.timeline-detail__meta {
-    color: var(--color-muted);
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-    white-space: pre-wrap;
-}
-
-.timeline-detail__summary {
-    color: var(--color-muted);
-    font-size: 0.875rem;
-    line-height: 1.375rem;
-}
-
-.timeline-detail__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-md);
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-}
-
-.timeline-detail__links a {
-    color: var(--color-brand);
-    white-space: pre;
-}
-
-.timeline-detail__links a:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.timeline-empty {
-    margin-top: 2rem;
-    color: var(--color-muted);
-}
-
-/* ---------- Contact and footer ---------- */
-
-.contact {
-    padding-bottom: 0;
+.contact-section {
+    min-height: 485px;
+    padding: 6.25rem 1.5rem 3rem;
+    border-top: 1px solid var(--line);
     text-align: center;
 }
 
-.contact .section-heading {
-    align-items: center;
-    gap: var(--space-lg);
-    max-width: 42.5rem;
-    margin-inline: auto;
-    margin-bottom: var(--space-lg);
-}
-
-/* 282 px cards, as many per row as fit (four at full width), centred so a row of two or three
-   still sits in the middle. */
-.contact-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, 17.625rem);
-    justify-content: center;
-    gap: var(--space-lg);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    text-align: left;
-}
-
-.contact-grid > li {
-    display: flex;
-}
-
-.contact-grid .contact-card {
-    flex: 1;
-}
-
-.site-footer {
-    padding-bottom: 2.5rem;
-}
-
-.site-footer .container {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: var(--space-xs) var(--space-lg);
-    margin-top: 2.5rem;
-    padding-top: var(--space-lg);
-    border-top: 1px solid var(--color-border);
-    color: var(--color-muted);
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-}
-
-.site-footer p {
-    white-space: pre-wrap;
-}
-
-/* ---------- Not-found page ---------- */
-
-.not-found {
+.contact-section address {
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
-    gap: 1.25rem;
-    min-height: 60vh;
-    padding-top: 7.5rem;
+    margin-top: 1.9rem;
+    color: var(--muted);
+    font-size: 1.35rem;
+    font-style: normal;
+    line-height: 1.5;
 }
 
-/* ---------- Responsive ----------
-   Sizes, gutters and spacing above are fluid, so the page scales smoothly as the window is
-   resized. The rules below only change the arrangement where the desktop layout stops
-   fitting. */
+.contact-section address a:hover,
+.contact-section address a:focus-visible {
+    color: var(--red-text);
+}
 
-/* Below 900 px the thread turns vertical: the line runs down the left edge and the cards stack
-   on the right. The hero photo and the about aside move under their text. */
-@media (max-width: 899px) {
-    .hero__top,
-    .about {
-        flex-direction: column;
-        align-items: stretch;
+.contact-socials {
+    justify-content: center;
+    margin-top: 3.5rem;
+}
+
+.footer-line {
+    margin: 3.8rem 0 0;
+    color: var(--muted);
+    font-size: 1.25rem;
+}
+
+/* Hero layout follows the supplied 1440 x 760 reference. */
+.hero {
+    width: min(calc(100% - 114px), 1326px);
+    margin: 29px auto 0;
+    display: grid;
+    grid-template-columns: minmax(0, 542fr) minmax(0, 699fr);
+    gap: clamp(32px, 5.7vw, 82px);
+    align-items: start;
+}
+.portrait-placeholder {
+    width: 100%;
+    aspect-ratio: 542 / 470;
+    border: 2px solid var(--black);
+    background: #f0ddc5;
+}
+.portrait-pagination {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-top: 6px;
+}
+.introduction-caption { margin-top: 22px; text-align: center; }
+.introduction-caption h1 {
+    margin: 0;
+    color: var(--black);
+    font-size: clamp(36px, 4.45vw, 64px);
+    font-weight: 900;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+.introduction-caption p {
+    margin: 8px 0 0;
+    color: var(--red-text);
+    font-size: clamp(16px, 1.75vw, 25px);
+    font-weight: 800;
+    line-height: 1.25;
+}
+.profile-actions { display: flex; justify-content: center; margin-top: 32px; }
+.hero .social-links { gap: 41px; }
+.hero .social-links a { width: 45px; height: 45px; }
+.music-player {
+    display: grid;
+    grid-template-columns: 156px minmax(0, 1fr);
+    gap: 8px;
+    align-items: center;
+    min-height: 137px;
+    color: #111827;
+}
+.record {
+    width: 156px;
+    aspect-ratio: 156 / 137;
+    background: #090b0c;
+    border-radius: 50%;
+}
+.record img { display: block; width: 100%; height: 100%; }
+.track-window { min-width: 0; }
+.track-eyebrow {
+    margin: 0 0 4px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+.track-title { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.25; }
+.track-progress { height: 6px; margin-top: 16px; border-radius: 3px; background: #f3f4f6; overflow: hidden; }
+.track-progress span { display: block; height: 100%; width: 44.3%; border-radius: inherit; background: var(--red); }
+.track-times { display: flex; justify-content: space-between; margin-top: 8px; color: var(--muted); font-size: 12px; font-weight: 600; }
+.playback-controls { display: flex; justify-content: center; gap: 12px; margin-top: 5px; }
+.playback-controls button {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 26px;
+    padding: 2px;
+    border: 1px solid #f3f4f6;
+    border-radius: 20px;
+    color: #111827;
+    background: white;
+    box-shadow: 0 2px 4px #00000012;
+}
+.playback-controls .playback-toggle { width: 44px; background: var(--red); border-color: var(--red); box-shadow: none; }
+.playback-controls img { width: 18px; height: 18px; }
+.animation-panel {
+    width: 100%;
+    aspect-ratio: 699 / 454;
+    margin-top: 35px;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--black);
+    overflow: hidden;
+    border-radius: 0;
+    color: #f4f2ef;
+    background: #f0ddc5;
+    font-size: clamp(36px, 4.45vw, 64px);
+    font-weight: 900;
+}
+.animation-panel span { animation: none; }
+.showcase-controls { display: flex; gap: 11px; margin-top: 22px; }
+.showcase-controls button {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    color: white;
+    background: #060202;
+}
+.showcase-controls img { width: 22px; height: 22px; }
+.hero button:disabled { opacity: 1; cursor: default; }
+.hero a:focus-visible { outline: 3px solid var(--red); outline-offset: 5px; }
+@media (max-width: 1100px) {
+    .hero { width: calc(100% - 64px); gap: 32px; }
+    .music-player { grid-template-columns: 112px minmax(0, 1fr); }
+    .record { width: 112px; }
+    .track-title { font-size: 16px; }
+    .hero .social-links { gap: 28px; }
+}
+@media (max-width: 760px) {
+    .hero { width: min(calc(100% - 32px), 620px); grid-template-columns: 1fr; margin-top: 24px; gap: 36px; }
+    .portrait-placeholder { aspect-ratio: 542 / 470; }
+    .introduction-caption h1 { font-size: clamp(36px, 8vw, 56px); }
+    .introduction-caption p { font-size: clamp(16px, 3.5vw, 22px); }
+    .profile-actions { flex-direction: row; align-items: center; margin-top: 28px; }
+    .music-player { grid-template-columns: 112px minmax(0, 1fr); }
+    .animation-panel { margin-top: 24px; font-size: clamp(36px, 8vw, 56px); }
+}
+@media (max-width: 400px) {
+    .music-player { grid-template-columns: 84px minmax(0, 1fr); }
+    .record { width: 84px; }
+    .track-title { font-size: 14px; }
+}
+
+/* Project cards are links to their repositories (phase 4). */
+.project-card {
+    display: block;
+}
+
+.project-card:focus-visible {
+    outline: 3px solid var(--black);
+    outline-offset: 4px;
+}
+
+.project-card__tech {
+    margin: 1.1rem 0 0;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* ---------- Responsive layout ----------
+   Must stay after the base rules above: the same selectors appear there, and later rules win. */
+
+@media (max-width: 1100px) {
+    .navigation,
+    .projects-section {
+        width: min(100% - 4rem, 900px);
     }
 
-    .photo {
-        order: 2;
-        flex: none;
-        width: min(100%, 25rem);
-        min-width: 0;
-    }
-
-    .about__aside {
-        order: 2;
-        flex: none;
-        width: min(100%, 25rem);
-        min-width: 0;
-    }
-
-    /* Stacked, the desktop flex-basis would become a 640 px height. */
-    .intro {
-        flex: none;
+    .project-card {
+        padding: 1.5rem;
     }
 }
 
-/* Phones. */
-@media (max-width: 640px) {
-    /* The stacked header is taller: 1 rem top + 42 px name + 8 px gap + 46 px links + border,
-       and more when the links wrap; --header-h (main.js) tracks it. */
-    html {
-        scroll-padding-top: calc(var(--header-h, 7rem) + 1px);
+@media (max-width: 760px) {
+    .navigation {
+        width: min(100% - 2rem, 620px);
+        min-height: 76px;
     }
 
-    /* One project at a time; the arrows tuck inside the edges, since the 20 px gutter can't fit
-       half an arrow. */
-    .project-carousel {
-        --per-view: 1;
+    /* 1.2rem bold still counts as large text, so the brand red keeps enough contrast. */
+    .logo {
+        font-size: 1.2rem;
+        overflow-wrap: anywhere;
     }
 
-    .project-arrow--prev {
-        left: 0.5rem;
+    .nav-links {
+        gap: 1.25rem;
     }
 
-    .project-arrow--next {
-        right: 0.5rem;
+    .nav-links a {
+        font-size: 1rem;
     }
 
-    .site-header .container {
+    .projects-section {
+        width: min(100% - 2rem, 620px);
+        margin-top: 5rem;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+        margin-top: 2.5rem;
+    }
+
+    .project-card {
+        min-height: 205px;
+    }
+
+    .contact-section {
+        min-height: 0;
+        padding-top: 4.5rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .navigation {
         flex-direction: column;
         align-items: flex-start;
-        gap: var(--space-xs);
-        padding-top: 1rem;
+        gap: 0.9rem;
+        padding-block: 1rem;
     }
 
-    /* A card corner instead of a pill, in case the links wrap onto two lines. */
     .nav-links {
-        flex-wrap: wrap;
-        gap: 0 1.25rem;
-        padding: 0 1rem;
-        border-radius: var(--radius-card);
+        width: 100%;
+        justify-content: space-between;
+        gap: 0.5rem;
     }
 
-    /* Nav links get a 44 px tall tap area. */
-    .nav-links :is(a, button) {
-        padding-block: 0.75rem;
+    .nav-links a {
+        font-size: 0.95rem;
     }
 
-    .contact-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .glance dl > div {
-        flex-direction: column;
-        gap: 2px;
-    }
-
-    .glance dd {
-        text-align: left;
+    .contact-section address,
+    .footer-line {
+        font-size: 1.05rem;
     }
 }
 
-/* ---------- Section guide ----------
-   Fixed on the right edge (section-flow.js builds it): a thin vertical thread with a dot per
-   section, on a small frosted pill so it reads over whatever scrolls beneath it. The navy part of
-   the thread fills to the current section; the current dot is navy and larger. Names float out
-   to the left on hover or focus, and briefly when a section is reached; they take no width of
-   their own, so the pill stays as narrow as the dots.
-   It shows from 900 px wide (the layout's desktop breakpoint), centred in the space below the
-   pinned header; on short windows the dots close up, and below 400 px tall it steps aside. */
-.section-guide {
-    display: none;
-}
-
-@media (min-width: 900px) and (min-height: 400px) {
-    .section-guide {
-        display: block;
-        position: fixed;
-        /* The header is 5 rem, so half of it shifts the centre into the space under it. */
-        top: calc(50% + 2.5rem);
-        right: clamp(0.5rem, 1.5vw, 2rem);
-        z-index: 40;
-        padding: 0.5rem 0.375rem;
-        background: rgb(255 255 255 / 0.85);
-        -webkit-backdrop-filter: blur(6px);
-        backdrop-filter: blur(6px);
-        border: 1px solid var(--color-border);
-        border-radius: var(--radius-pill);
-        box-shadow: 0 4px 14px -6px rgb(34 43 54 / 0.25);
-        transform: translateY(-50%);
-    }
-}
-
-.section-guide ol {
-    --row: 1.5rem;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-/* Below 1280 px the page's side margin shrinks to about 50 px, so the pill tucks in close to the
-   edge and slims down to fit inside it rather than over the content. */
-@media (min-width: 900px) and (max-width: 1279px) {
-    .section-guide {
-        right: 0.375rem;
-        padding-inline: 0.1875rem;
+/* Tablets: the header's one row must hold the full handle and four links. */
+@media (min-width: 761px) and (max-width: 900px) {
+    .logo {
+        font-size: 1.25rem;
     }
 
-    .section-guide a {
-        width: 1.375rem;
-    }
-}
-
-/* Short windows: the dots close up so the guide stays clear of the header and the bottom edge. */
-@media (min-width: 900px) and (max-height: 600px) {
-    .section-guide ol {
-        --row: 1.25rem;
-        gap: 0.25rem;
+    .nav-links {
+        gap: 1.5rem;
     }
 
-    .section-guide {
-        padding-block: 0.375rem;
-    }
-}
-
-/* The thread, from the first dot's centre to the last, and its navy fill up to the current
-   section. */
-.section-guide ol::before,
-.section-guide ol::after {
-    content: "";
-    position: absolute;
-    top: calc(var(--row) / 2);
-    bottom: calc(var(--row) / 2);
-    left: calc(50% - 1px);
-    width: 2px;
-    background: var(--color-axis);
-    border-radius: 1px;
-}
-
-.section-guide ol::after {
-    background: var(--color-brand);
-    transform: scaleY(var(--progress, 0));
-    transform-origin: center top;
-    transition: transform 600ms cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-
-.section-guide a {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 1.5rem;
-    min-height: var(--row);
-    color: var(--color-ink);
-}
-
-.section-guide__dot {
-    position: relative;
-    z-index: 1;
-    flex: none;
-    width: 0.75rem;
-    height: 0.75rem;
-    border: 2px solid var(--color-axis);
-    border-radius: 50%;
-    background: var(--color-surface);
-    transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 200ms ease, border-color 200ms ease;
-}
-
-.section-guide a:hover .section-guide__dot {
-    border-color: var(--color-brand);
-}
-
-.section-guide a[aria-current="true"] .section-guide__dot {
-    border-color: var(--color-brand);
-    background: var(--color-brand);
-    transform: scale(1.35);
-}
-
-/* Out to the left of the pill, vertically centred on its dot. */
-.section-guide__name {
-    position: absolute;
-    top: 50%;
-    right: calc(100% + 0.875rem);
-    padding: 0.125rem 0.625rem;
-    color: var(--color-ink);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-    box-shadow: 0 2px 8px -4px rgb(34 43 54 / 0.25);
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1.125rem;
-    white-space: nowrap;
-    opacity: 0;
-    transform: translate(0.375rem, -50%);
-    transition: opacity 220ms ease, transform 220ms ease;
-    pointer-events: none;
-}
-
-.section-guide:hover .section-guide__name,
-.section-guide a:focus-visible .section-guide__name,
-.section-guide.is-announcing a[aria-current="true"] .section-guide__name {
-    opacity: 1;
-    transform: translate(0, -50%);
-}
-
-/* ---------- Office easter egg ----------
-   office-clip.js adds a mug button fixed in the bottom-left corner. Clicking it slides a
-   full-width banner up from the bottom edge (slide only, no fade) until the whole of
-   "The Office x LinkedIn" is in view, and the clip plays. Clicking anywhere or Escape slides it back down. */
-.office-toggle {
-    position: fixed;
-    left: 1rem;
-    bottom: 1rem;
-    z-index: 46;
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    padding: 0;
-    color: var(--color-brand);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-    box-shadow: 0 4px 14px -4px rgb(34 43 54 / 0.25);
-    cursor: pointer;
-    transition: transform 250ms var(--ease-out, ease), border-color 160ms ease;
-}
-
-.office-toggle:hover {
-    border-color: var(--color-brand);
-    transform: translateY(-2px) rotate(-10deg);
-}
-
-/* Above everything else on the page (the highest elsewhere is the skip link, at 100). Pinned
-   to the bottom edge, full width, and parked one banner-height below the screen; the slide
-   ends the moment the whole banner is in view. visibility switches off only after the slide
-   down has finished. */
-.office-overlay {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 1000;
-    cursor: pointer;
-    box-shadow: 0 -12px 40px -12px rgb(34 43 54 / 0.45);
-    visibility: hidden;
-    transform: translateY(100%);
-    transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s 350ms;
-}
-
-.office-overlay.is-open {
-    visibility: visible;
-    transform: none;
-    transition: transform 350ms cubic-bezier(0.16, 1, 0.3, 1), visibility 0s;
-}
-
-.office-overlay__banner {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 1;
-}
-
-@media print {
-    .office-toggle,
-    .office-overlay {
-        display: none;
-    }
-}
-
-/* ---------- Header drawers (To-do list, My story, Site stats) ----------
-   header-drawer.js hangs thin tabs from the header: "To-do list" on the left under the name, "My
-   story" in the middle, "Site stats" on the right under the nav. Pulling a tab down (or clicking
-   it) opens its drawer under the header; the tab rides on the drawer's bottom edge, and opening
-   one closes any other. The height animates
-   with grid rows (0fr to 1fr), so a drawer unrolls downward. Drawers live in the sticky header's
-   content column, so they line up with it and stay put while the page scrolls. */
-.site-header .container {
-    position: relative;
-}
-
-.header-drawer {
-    position: absolute;
-    /* Just under the header's 1 px bottom border. */
-    top: calc(100% + 1px);
-    z-index: 0;
-    display: grid;
-    grid-template-rows: 0fr auto;
-    width: min(46rem, 100%);
-    /* Only the tab and the open panel take clicks, not the empty band around the tab. */
-    pointer-events: none;
-    /* Closing, it stays over the other tabs until it has rolled back up (see .is-open). */
-    transition: grid-template-rows 380ms cubic-bezier(0.16, 1, 0.3, 1), z-index 0s 380ms;
-}
-
-/* Lined up with the left edge of the name, with its tab under it. It holds a short list, so the
-   drawer is narrower than the others. */
-.header-drawer--left {
-    left: 0;
-    justify-items: start;
-    width: min(30rem, 100%);
-}
-
-.header-drawer--left .header-tab {
-    margin-left: 1.5rem;
-}
-
-.header-drawer--center {
-    left: 50%;
-    justify-items: center;
-    transform: translateX(-50%);
-}
-
-/* Lined up with the right edge of the nav pill, with its tab under it. */
-.header-drawer--right {
-    right: 0;
-    justify-items: end;
-}
-
-.header-drawer--right .header-tab {
-    margin-right: 1.5rem;
-}
-
-/* Phones: the outer tabs move closer to the edges so all three fit in a row. */
-@media (max-width: 640px) {
-    .header-drawer--left .header-tab {
-        margin-left: 1rem;
-    }
-
-    .header-drawer--right .header-tab {
-        margin-right: 1rem;
-    }
-}
-
-/* An open drawer goes over the other tabs at once, whichever comes first in the page. */
-.header-drawer.is-open {
-    z-index: 1;
-    grid-template-rows: 1fr auto;
-    transition: grid-template-rows 380ms cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.header-drawer__panel {
-    width: 100%;
-    min-height: 0;
-    overflow: hidden;
-    pointer-events: auto;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-top: 0;
-    border-radius: 0 0 var(--radius-card) var(--radius-card);
-    box-shadow: 0 18px 40px -18px rgb(34 43 54 / 0.35);
-    visibility: hidden;
-    transition: visibility 0s 380ms;
-}
-
-.header-drawer.is-open .header-drawer__panel {
-    visibility: visible;
-    transition: visibility 0s;
-}
-
-.header-drawer__inner {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-md);
-    padding: var(--space-md) var(--space-lg) var(--space-lg);
-}
-
-.header-drawer__head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.header-drawer__close {
-    display: grid;
-    place-items: center;
-    width: 1.75rem;
-    height: 1.75rem;
-    padding: 0;
-    color: var(--color-muted);
-    background: none;
-    border: 0;
-    border-radius: var(--radius-pill);
-    cursor: pointer;
-}
-
-.header-drawer__close:hover {
-    color: var(--color-ink);
-    background: var(--color-canvas);
-}
-
-/* The tab: thin, a grip line and a small label, hanging just under the header's border. */
-.header-tab {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-    margin-top: -1px;
-    padding: 0.125rem 0.75rem 0.25rem;
-    color: var(--color-muted);
-    font: inherit;
-    font-size: 0.625rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    line-height: 0.75rem;
-    text-transform: uppercase;
-    pointer-events: auto;
-    touch-action: none;
-    cursor: grab;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-top: 0;
-    border-radius: 0 0 0.625rem 0.625rem;
-    box-shadow: 0 4px 10px -6px rgb(34 43 54 / 0.3);
-    transition: color 160ms ease, padding 200ms ease;
-}
-
-.header-tab:hover,
-.header-drawer.is-open .header-tab {
-    color: var(--color-brand);
-    padding-bottom: 0.375rem;
-}
-
-.header-tab:active {
-    cursor: grabbing;
-}
-
-.header-tab__grip {
-    width: 1.25rem;
-    height: 3px;
-    border-radius: var(--radius-pill);
-    background: currentColor;
-    opacity: 0.5;
-}
-
-.header-tab svg {
-    transition: transform 300ms var(--ease-out, ease);
-}
-
-.header-drawer.is-open .header-tab svg {
-    transform: rotate(180deg);
-}
-
-/* Small phones: three tabs in a row need less room, so they drop their grip lines and some
-   padding and sit flush with the edges of the header's content. Below 350 px they drop their
-   arrows too. */
-@media (max-width: 520px) {
-    .header-tab {
-        padding-inline: 0.5rem;
-    }
-
-    .header-tab__grip {
-        display: none;
-    }
-
-    .header-drawer--left .header-tab {
-        margin-left: 0;
-    }
-
-    .header-drawer--right .header-tab {
-        margin-right: 0;
-    }
-}
-
-@media (max-width: 349px) {
-    .header-tab svg {
-        display: none;
-    }
-}
-
-/* Contents. The inner part scrolls once the drawer would run past the bottom of the screen
-   (the header's height is --header-h, from main.js; the rest leaves room for the tab and a
-   margin), and the scroll doesn't spill over to the page. */
-.header-drawer__inner {
-    max-height: calc(100dvh - var(--header-h, 5rem) - 3.5rem);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-}
-
-.header-drawer__status {
-    color: var(--color-muted);
-}
-
-.header-drawer__retry {
-    align-self: start;
-    padding: 0.375rem 0.875rem;
-    color: var(--color-brand);
-    font: inherit;
-    font-weight: 600;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-    cursor: pointer;
-}
-
-.header-drawer__body {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-lg);
-}
-
-.stats-tiles {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-sm);
-}
-
-.stats-tiles > div {
-    padding: var(--space-sm) var(--space-md);
-    background: var(--color-canvas);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-}
-
-.stats-tile__value {
-    color: var(--color-ink);
-    font-size: 1.3125rem;
-    font-weight: 700;
-    line-height: 1.625rem;
-    font-variant-numeric: tabular-nums;
-    white-space: nowrap;
-}
-
-.stats-tile__label {
-    color: var(--color-muted);
-    font-size: 0.75rem;
-    line-height: 1rem;
-}
-
-.stats-subhead {
-    margin-bottom: var(--space-xs);
-    color: var(--color-ink);
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1rem;
-}
-
-/* Visits per day: a scale on the left, then one column per day over gridlines at 0, half and
-   the top. Empty days keep a faint slot so the 30 days read as a timeline, not blank space. */
-.stats-chart {
-    margin: 0;
-}
-
-.stats-chart figcaption {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 0 var(--space-md);
-    margin-bottom: var(--space-xs);
-    color: var(--color-ink);
-    font-size: 0.75rem;
-    font-weight: 600;
-    line-height: 1rem;
-}
-
-.stats-chart__peak {
-    color: var(--color-muted);
-    font-weight: 400;
-}
-
-.stats-chart__plot {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: var(--space-xs);
-    height: 7.5rem;
-}
-
-.stats-chart__y {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    margin-block: -0.375rem;
-    color: var(--color-muted);
-    font-size: 0.6875rem;
-    line-height: 0.75rem;
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-}
-
-.stats-chart__bars {
-    display: grid;
-    grid-auto-columns: 1fr;
-    grid-auto-flow: column;
-    align-items: end;
-    gap: 2px;
-    border-bottom: 1px solid var(--color-axis);
-    background: linear-gradient(var(--color-border) 1px, transparent 1px) 0 0 / 100% 50%;
-}
-
-.stats-chart__col {
-    display: flex;
-    align-items: flex-end;
-    height: 100%;
-    border-radius: 2px 2px 0 0;
-}
-
-.stats-chart__col:hover {
-    background: rgb(39 59 112 / 0.06);
-}
-
-.stats-chart__col.is-empty::after {
-    content: "";
-    width: 100%;
-    height: 2px;
-    border-radius: 1px;
-    background: var(--color-border);
-}
-
-.stats-chart__bar {
-    width: 100%;
-    border-radius: 2px 2px 0 0;
-    background: var(--color-brand);
-}
-
-.stats-chart__x {
-    display: flex;
-    justify-content: space-between;
-    margin-top: 0.25rem;
-    padding-left: 1.5rem;
-    color: var(--color-muted);
-    font-size: 0.6875rem;
-}
-
-.stats-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-lg);
-}
-
-.stats-grid--small {
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-md);
-}
-
-.stats-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.375rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: 0.75rem;
-}
-
-.stats-list li {
-    display: grid;
-    grid-template-columns: minmax(0, 6.5rem) 1fr 2.75rem;
-    align-items: center;
-    gap: var(--space-xs);
-}
-
-.stats-grid--small .stats-list li {
-    grid-template-columns: minmax(0, 1fr) 2.5rem;
-}
-
-.stats-grid--small .stats-meter {
-    display: none;
-}
-
-.stats-list__name {
-    overflow: hidden;
-    color: var(--color-ink);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.stats-list li.stats-list__empty {
-    display: block;
-    color: var(--color-muted);
-}
-
-.stats-meter {
-    height: 0.375rem;
-    overflow: hidden;
-    background: var(--color-canvas);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-}
-
-.stats-meter > span {
-    display: block;
-    height: 100%;
-    background: var(--color-brand);
-}
-
-.stats-num {
-    color: var(--color-ink);
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-}
-
-@media (max-width: 899px) {
-    .stats-grid--small {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 640px) {
-    .header-drawer__inner {
-        max-height: calc(100dvh - var(--header-h, 7rem) - 3.5rem);
-        padding-inline: var(--space-md);
-    }
-
-    .stats-tiles {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .stats-tile__value {
-        font-size: 1.0625rem;
-    }
-
-    .stats-grid {
-        grid-template-columns: 1fr;
-        gap: var(--space-md);
-    }
-
-    .stats-grid--small {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media print {
-    .header-drawer {
-        display: none;
-    }
-}
-
-/* ---------- To-do list ----------
-   todo-list.js: the "To-do list" tab on the left of the header opens a drawer with my goals
-   (words in index.html's <template id="todo-list">): how many are done, with a navy bar for that
-   share, then each goal with a ring that's filled and ticked once it's done, and its date on the
-   right. It's read-only, so nothing in it is a control. */
-.todo-progress {
-    display: flex;
-    align-items: center;
-    gap: var(--space-sm);
-    color: var(--color-muted);
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-}
-
-.todo-progress p {
-    white-space: nowrap;
-}
-
-.todo-progress strong {
-    color: var(--color-ink);
-}
-
-/* The same meter as in Site stats' lists, a little taller. */
-.todo-progress__bar {
-    flex: 1;
-    height: 0.5rem;
-    overflow: hidden;
-    background: var(--color-canvas);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-}
-
-.todo-progress__bar > span {
-    display: block;
-    height: 100%;
-    background: var(--color-brand);
-}
-
-.todo-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-/* A row per goal with a hairline between them. The ring sits on the first line of a goal that
-   wraps. */
-.todo-item {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-sm);
-    padding-block: 0.625rem;
-    border-top: 1px solid var(--color-border);
-}
-
-.todo-item:first-child {
-    padding-top: 0;
-    border-top: 0;
-}
-
-.todo-item:last-child {
-    padding-bottom: 0;
-}
-
-.todo-item__check {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 1.125rem;
-    height: 1.125rem;
-    margin-top: 0.0625rem;
-    color: var(--color-on-brand);
-    border: 1.5px solid var(--color-axis);
-    border-radius: 50%;
-}
-
-.todo-item.is-done .todo-item__check {
-    background: var(--color-brand);
-    border-color: var(--color-brand);
-}
-
-.todo-item__text {
-    flex: 1;
-    min-width: 0;
-    color: var(--color-ink);
-    font-weight: 600;
-    line-height: 1.25rem;
-}
-
-.todo-item.is-done .todo-item__text {
-    color: var(--color-muted);
-    font-weight: 400;
-}
-
-.todo-item__text cite {
-    font-style: italic;
-}
-
-/* Under an item: links to the material, and the odd note, small and grey. */
-.todo-item__links {
-    display: block;
-    margin-top: 0.125rem;
-    color: var(--color-muted);
-    font-size: 0.75rem;
-    font-weight: 400;
-    line-height: 1.125rem;
-}
-
-.todo-item__links a {
-    color: var(--color-brand);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 2px;
-}
-
-.todo-item__when {
-    flex: none;
-    color: var(--color-muted);
-    font-size: 0.75rem;
-    font-variant-numeric: tabular-nums;
-    line-height: 1.25rem;
-}
-
-/* ---------- Site map ----------
-   site-map.js: "Map" in the header, or "Open as a map" on the timeline, turns the whole site into
-   a full-screen, hand-drawn map, in the spirit of Excalidraw: an island per section down the
-   paper, with cards for what's in each, joined by a sketchy thread. The paper
-   (.site-map__viewport) carries the dot grid, scaled and shifted with the view so it feels
-   endless; the world (.site-map__world) is one transformed box holding the islands and threads (a
-   Rough.js sketch under the cards), the island titles, the cards, and the ink drawn on top. Only
-   the world's transform changes while panning and zooming. Clicking a card closes the map and
-   goes there. */
-
-/* "Open as a map", next to the timeline's arrows: a chip with a folded-map icon. */
-.timeline-map-open {
-    gap: 0.4375rem;
-}
-
-/* While it's open the page underneath stays still; see :root.journey-open for why snapping is
-   off too. The things pinned to the window step aside. */
-:root.map-open {
-    overflow: hidden;
-    scrollbar-gutter: stable;
-    scroll-snap-type: none;
-}
-
-html.map-open :is(.office-toggle, .section-guide, .scroll-progress) {
-    visibility: hidden;
-}
-
-/* The map comes first: index.html's inline script adds map-first before the first paint, so the
-   page waits out of sight until site-map.js has opened the map (and takes the class off when the
-   map closes). Should the script never run, the page shows itself after 4 s anyway. */
-html.map-first :is(.page, .office-toggle, .section-guide, .scroll-progress) {
-    visibility: hidden;
-    animation: map-first-failsafe 0s 4s forwards;
-}
-
-@keyframes map-first-failsafe {
-    to {
-        visibility: visible;
-    }
-}
-
-.site-map {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    font-family: "Patrick Hand", "Segoe Print", "Comic Sans MS", cursive;
-}
-
-.site-map[hidden] {
-    display: none;
-}
-
-.site-map__viewport {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
-    -webkit-user-select: none;
-    background-color: var(--color-canvas);
-    background-image: radial-gradient(circle, rgb(157 174 196 / 0.7) 1.2px, transparent 1.9px);
-    background-size: 28px 28px;
-}
-
-.site-map__viewport.is-panning {
-    cursor: grabbing;
-}
-
-.site-map--pen .site-map__viewport {
-    cursor: crosshair;
-}
-
-.site-map__world {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 0;
-    height: 0;
-    transform-origin: 0 0;
-    will-change: transform;
-}
-
-/* The drawing layers sit at the world's origin and simply overflow: their contents can be
-   anywhere on the paper. */
-.map-thread,
-.map-ink,
-.map-labels {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 1px;
-    height: 1px;
-    overflow: visible;
-    pointer-events: none;
-}
-
-.map-stroke {
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-/* An island's name, hanging over its outline's top edge; a click goes to that section. */
-.map-island__title {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.75rem;
-    padding: 0 0.625rem;
-    color: var(--color-brand);
-    font: inherit;
-    font-size: 1.75rem;
-    line-height: 2.25rem;
-    white-space: nowrap;
-    background: var(--color-canvas);
-    border: 0;
-    cursor: pointer;
-    pointer-events: auto;
-}
-
-.site-map--pen .map-island__title {
-    pointer-events: none;
-}
-
-.map-island__here {
-    display: none;
-    color: var(--color-brand);
-    font-size: 1rem;
-}
-
-.map-island__title.is-here .map-island__here {
-    display: inline;
-}
-
-/* A card: a sketchy rectangle (its own little SVG) with the words on top. */
-.map-card {
-    position: absolute;
-    top: 0;
-    left: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.125rem;
-    width: 200px;
-    height: 96px;
-    padding: 0.75rem 1rem;
-    color: var(--color-ink);
-    line-height: 1.15;
-}
-
-.site-map--move .map-card {
-    cursor: pointer;
-}
-
-.site-map--move .map-card:hover .map-card__type {
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-.map-card.is-dragging {
-    cursor: grabbing;
-    filter: drop-shadow(0 10px 10px rgb(34 43 54 / 0.22));
-}
-
-.map-card__paper {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-}
-
-.map-card > span {
-    position: relative;
-}
-
-.map-card__date {
-    overflow: hidden;
-    color: var(--color-muted);
-    font-size: 0.9375rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-}
-
-.map-card__title {
-    overflow: hidden;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    font-size: 1.125rem;
-}
-
-.map-card__type {
-    margin-top: auto;
-    color: var(--color-brand);
-    font-size: 0.9375rem;
-}
-
-.map-card--today {
-    color: #fff;
-}
-
-.map-card--today .map-card__date,
-.map-card--today .map-card__type {
-    color: rgb(255 255 255 / 0.8);
-}
-
-/* A little label hanging over the card's top edge: where it began, you are here, upcoming. */
-.map-card__badge {
-    position: absolute;
-    top: -1.375rem;
-    left: 0.5rem;
-    color: var(--color-brand);
-    font-size: 0.9375rem;
-    white-space: nowrap;
-}
-
-.map-card--upcoming .map-card__badge {
-    color: var(--color-muted);
-}
-
-/* Where a click from the map lands on the page: the card, fact or project lights up for a
-   moment. */
-.is-spotlit {
-    animation: spotlight 2.4s ease-out;
-}
-
-@keyframes spotlight {
-    0%,
-    60% {
-        box-shadow: 0 0 0 4px rgb(39 59 112 / 0.35), 0 0 0 12px rgb(39 59 112 / 0.12);
-    }
-
-    100% {
-        box-shadow: 0 0 0 0 rgb(39 59 112 / 0), 0 0 0 0 rgb(39 59 112 / 0);
-    }
-}
-
-/* Floating controls, in the site's own (non-handwritten) type. */
-.site-map__head,
-.site-map__close,
-.site-map__tools {
-    position: absolute;
-    font-family: var(--font-sans);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    box-shadow: 0 10px 28px -16px rgb(34 43 54 / 0.35);
-}
-
-.site-map__head {
-    top: 1rem;
-    left: 1rem;
-    max-width: 24rem;
-    padding: 0.75rem 1rem;
-    border-radius: var(--radius-card);
-}
-
-.site-map__title {
-    color: var(--color-ink);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    line-height: 1.25rem;
-}
-
-.site-map__hint {
-    margin-top: 0.125rem;
-    color: var(--color-muted);
-    font-size: 0.8125rem;
-    line-height: 1.125rem;
-}
-
-.site-map__close {
-    top: 1rem;
-    right: 1rem;
-    display: grid;
-    place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0;
-    color: var(--color-muted);
-    border-radius: var(--radius-pill);
-    cursor: pointer;
-}
-
-.site-map__close:hover {
-    color: var(--color-ink);
-    border-color: var(--color-axis);
-}
-
-.site-map__tools {
-    bottom: 1.25rem;
-    left: 50%;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    align-items: center;
-    gap: 0.5rem;
-    max-width: calc(100% - 2rem);
-    padding: 0.375rem;
-    border-radius: 999px;
-    transform: translateX(-50%);
-}
-
-.site-map__group {
-    display: flex;
-    align-items: center;
-    gap: 0.125rem;
-}
-
-.site-map__group + .site-map__group,
-.site-map__group + .map-tool--reset {
-    padding-left: 0.5rem;
-    border-left: 1px solid var(--color-border);
-}
-
-.map-tool {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.375rem;
-    min-width: 2.25rem;
-    height: 2.25rem;
-    padding: 0 0.5rem;
-    color: var(--color-muted);
-    font: inherit;
-    font-size: 0.8125rem;
-    font-weight: 600;
-    background: none;
-    border: 0;
-    border-radius: var(--radius-pill);
-    cursor: pointer;
-    transition: color 160ms ease, background-color 160ms ease;
-}
-
-.map-tool:hover {
-    color: var(--color-ink);
-    background: var(--color-canvas);
-}
-
-.map-tool[aria-pressed="true"] {
-    color: var(--color-on-brand);
-    background: var(--color-brand);
-}
-
-.site-map__zoom {
-    min-width: 3rem;
-    color: var(--color-muted);
-    font-size: 0.8125rem;
-    font-variant-numeric: tabular-nums;
-    text-align: center;
-}
-
-/* The pen colours: a dot each, ringed when chosen. */
-.map-colour {
-    width: 1.75rem;
-    height: 1.75rem;
-    padding: 0;
-    background: none;
-    border: 0;
-    border-radius: 50%;
-    cursor: pointer;
-}
-
-.map-colour::before {
-    content: "";
-    display: block;
-    width: 0.875rem;
-    height: 0.875rem;
-    margin: auto;
-    background: var(--ink);
-    border-radius: 50%;
-    box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3px transparent;
-    transition: box-shadow 160ms ease;
-}
-
-.map-colour[aria-pressed="true"]::before {
-    box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 4px var(--ink);
-}
-
-@media (max-width: 640px) {
-    .site-map__head {
-        max-width: calc(100% - 5rem);
-        padding: 0.625rem 0.75rem;
-    }
-
-    .site-map__hint {
-        display: none;
-    }
-
-    /* The tools wrap onto two rows in a rounded box; the zoom readout goes (pinch instead). */
-    .site-map__tools {
-        bottom: 0.75rem;
-        gap: 0.25rem;
-        width: calc(100% - 1.5rem);
-        padding: 0.375rem 0.5rem;
-        border-radius: var(--radius-card);
-    }
-
-    .site-map__zoom,
-    .map-tool--reset span {
-        display: none;
-    }
-}
-
-@media print {
-    .site-map {
-        display: none;
-    }
-}
-
-/* ---------- My story ----------
-   my-story.js: the "My story" tab opens a journey in 3D (words in index.html's
-   <template id="my-story">). The camera pulls back and tilts: the page (.page) lies back like a
-   sheet on the site's own dotted background, cut to the part that was on screen, with a thin edge
-   and a soft shadow under it. A panel pops up out of the page from the tab, and on it a timeline
-   plays forward, a stop at a time, ending on a quote. The camera and the pop are Web Animations in
-   my-story.js; the rest is here. */
-
-/* This tab opens the journey rather than a drawer, so it needs only its own row. */
-.header-drawer--launcher {
-    grid-template-rows: auto;
-}
-
-/* While it's open the page underneath stays still. The scrollbar's gutter is kept, so nothing
-   shifts sideways when the scrollbar goes. Section snapping (motion.css) is off too: browsers
-   measure snap points after transforms, so tilting the page would move them and the page would
-   scroll to follow. (:root outranks motion.css's html.motion-ok, which loads later.) */
-:root.journey-open {
-    overflow: hidden;
-    scrollbar-gutter: stable;
-    scroll-snap-type: none;
-}
-
-/* The page as a sheet: its own white paper with the dot grid printed on it. Around it is the
-   site's usual background, the drifting dot grid (body::before), so the sheet lies on the same
-   dots. That grid holds still while the journey is open. my-story.js cuts the sheet to the part
-   that was on screen (clip-path) and lines its dots up with the grid at the same strength
-   (background-position and -image), so the page doesn't flicker as it lies back or comes up
-   again. It sets those directly on the page rather than through custom properties, which every
-   element on the page would inherit and have to restyle. The things pinned to the window (the
-   mug, the section guide, the progress bar) step aside. */
-html.journey-open .page {
-    background-color: var(--color-surface);
-    background-image: radial-gradient(circle at 0.875rem 0.875rem, rgb(157 174 196 / 0.7) 0.0781rem, transparent 0.1094rem);
-    background-size: 1.75rem 1.75rem;
-}
-
-html.journey-open body::before {
-    animation-play-state: paused;
-}
-
-html.journey-open :is(.office-toggle, .section-guide, .scroll-progress) {
-    visibility: hidden;
-}
-
-/* White on white, the sheet needs an edge: a thin line around it, with a soft shadow just outside
-   it. my-story.js moves it with the page; the corners match the page's 22 px cut. It's a plain
-   box-shadow, painted once and then only moved, rather than a blurred layer the graphics card
-   would have to blur again on every frame. */
-.journey-frame {
-    position: fixed;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    border: 1px solid rgb(157 174 196 / 0.75);
-    border-radius: 22px;
-    box-shadow: 0 1.5rem 3rem -1rem rgb(34 43 54 / 0.3);
-    opacity: 0;
-}
-
-/* Over everything but the skip link and the Office banner. The panel sits a little above the
-   middle, leaving the page in view below it. */
-.journey {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    display: flex;
-    padding: 1rem 1rem 14vh;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-}
-
-.journey[hidden] {
-    display: none;
-}
-
-.journey.is-closing {
-    pointer-events: none;
-}
-
-/* Reduced motion (or a page without .page): no camera, just the panel over the page, frosted. */
-.journey--flat {
-    padding-bottom: 1rem;
-    background: rgb(250 251 253 / 0.72);
-    -webkit-backdrop-filter: blur(6px);
-    backdrop-filter: blur(6px);
-}
-
-.journey__panel {
-    width: min(44rem, 100%);
-    margin: auto;
-}
-
-/* A white slab with a little thickness along its bottom edge. It leans a touch toward the mouse:
-   my-story.js sets the same transform with small angles, and it eases there. */
-.journey__card {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    padding: 1.5rem 1.75rem 1.25rem;
-    color: var(--color-ink);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 1rem;
-    box-shadow:
-        0 1px 0 #dde3eb,
-        0 2px 0 #d3dbe5,
-        0 3px 0 #c9d2de,
-        0 4px 0 #bfc9d7,
-        0 28px 60px -22px rgb(34 43 54 / 0.4);
-    outline: none;
-    transform: perspective(1000px) rotateX(0deg) rotateY(0deg);
-    transition: transform 400ms var(--ease-out, ease);
-}
-
-.journey__head {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: var(--space-md);
-}
-
-.journey__sub {
-    margin-top: 0.25rem;
-    color: var(--color-ink);
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1.5rem;
-}
-
-.journey__close {
-    display: grid;
-    flex: none;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    padding: 0;
-    color: var(--color-muted);
-    background: none;
-    border: 0;
-    border-radius: var(--radius-pill);
-    cursor: pointer;
-}
-
-.journey__close:hover {
-    color: var(--color-ink);
-    background: var(--color-canvas);
-}
-
-/* The story itself: a few paragraphs in Tony's own voice, scrolling inside the card when they
-   run past about half the screen, so the card never outgrows the window. */
-.journey__body {
-    display: flex;
-    flex-direction: column;
-    gap: 0.875rem;
-    max-height: max(14rem, 52vh);
-    padding-right: 0.25rem;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    scrollbar-width: thin;
-}
-
-.journey__body p {
-    color: var(--color-ink);
-    font-size: 1.0625rem;
-    line-height: 1.625rem;
-}
-
-.journey__body a {
-    color: var(--color-brand);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-/* The way out: a navy button through to the Python note map. */
-.journey__foot {
-    display: flex;
-    justify-content: flex-start;
-    padding-top: 1rem;
-    border-top: 1px solid var(--color-border);
-}
-
-.journey__cta {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.625rem 1.25rem;
-    color: var(--color-on-brand);
-    font-size: 0.9375rem;
-    font-weight: 600;
-    line-height: 1.25rem;
-    white-space: pre;
-    background: var(--color-brand);
-    border-radius: var(--radius-button);
-    text-decoration: none;
-}
-
-.journey__cta:hover {
-    background: #1d2d57;
-}
-
-/* Phones: smaller type and a shorter scrolling window. */
-@media (max-width: 640px) {
-    .journey {
-        padding: 0.75rem 0.75rem 10vh;
-    }
-
-    .journey__card {
-        gap: 1rem;
-        padding: 1.25rem 1.125rem 1rem;
-    }
-
-    .journey__sub {
+    .nav-links a {
         font-size: 1rem;
     }
-
-    .journey__body {
-        max-height: max(12rem, 46vh);
-    }
-
-    .journey__body p {
-        font-size: 1rem;
-        line-height: 1.5rem;
-    }
-}
-
-@media print {
-    .journey,
-    .journey-frame {
-        display: none;
-    }
-}
-
-/* ---------- Card pages ----------
-   timeline.js makes each card a little book: the cover (date, title, type) with back / forward
-   arrows and "1 / 5" at the bottom. Turning past the cover opens the card (see "Opened cards"):
-   inside are a mini timeline and a page per stop on it. Turning forward swings the current page
-   away over its left edge like a book page while the next one shows underneath; turning back
-   swings it back.
-
-   The inside is laid over the cover's space rather than beside it, so it never changes the
-   card's height: every card keeps room for it (min-height), and the open card is held at its
-   closed height. The line and the other cards stay put. */
-.card-pages {
-    position: relative;
-    display: grid;
-    min-height: 7rem;
-    perspective: 800px;
-}
-
-.card-page {
-    grid-area: 1 / 1;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-xs);
-    min-width: 0;
-    transform-origin: left center;
-    backface-visibility: hidden;
-    transition: transform 520ms cubic-bezier(0.3, 0.7, 0.25, 1), opacity 320ms ease, visibility 0s;
-}
-
-/* Turned away over the left edge. */
-.card-page.is-before {
-    transform: rotateY(-105deg);
-    opacity: 0;
-    visibility: hidden;
-    transition: transform 520ms cubic-bezier(0.3, 0.7, 0.25, 1), opacity 420ms ease 100ms, visibility 0s 520ms;
-}
-
-/* Waiting underneath: comes up as the page above it turns away. */
-.card-page.is-after {
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 200ms ease, visibility 0s 200ms;
-}
-
-.card-page.is-current {
-    opacity: 1;
-    visibility: visible;
-}
-
-.card-page.is-current:not(.card-page--cover) {
-    transition: transform 520ms cubic-bezier(0.3, 0.7, 0.25, 1), opacity 320ms ease 140ms, visibility 0s;
-}
-
-.card-page__label {
-    color: var(--color-muted);
-    font-size: 0.625rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    line-height: 0.75rem;
-    text-transform: uppercase;
-}
-
-.card-page__heading {
-    color: var(--color-ink);
-    font-size: 0.8125rem;
-    font-weight: 700;
-    line-height: 1.0625rem;
-}
-
-/* A topic's sentence in two lines, the About summary in three; the details panel under the
-   thread has the whole text. */
-.card-page__text {
-    display: -webkit-box;
-    overflow: hidden;
-    color: var(--color-ink);
-    font-size: 0.75rem;
-    line-height: 1.0625rem;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-}
-
-.card-page__text--long {
-    -webkit-line-clamp: 3;
-}
-
-/* ---------- Opened cards ----------
-   timeline.js adds .is-open to the centred track item when its card turns past the cover, and
-   sets --open-extra on the thread: how much wider the card gets (about twice as wide, never
-   wider than the window). The card grows by half of that to each side, so its middle (and the
-   strip's positions) stay put, while every card before it slides left by half and every card
-   after it slides right by half, so nothing overlaps; the two run in step. The dashed stretch
-   into a start or upcoming card reaches between dots, so it lengthens by the same half where its
-   ends move apart (--prev-extra). Turning back to the cover reverses it all. */
-.thread--timeline .thread__item {
-    grid-template-columns: minmax(0, 1fr);
-}
-
-.thread--timeline .thread__item > button.event-card {
-    transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease,
-        width var(--open-ms) var(--open-ease), margin var(--open-ms) var(--open-ease);
-}
-
-.thread--timeline .thread__item.is-open > button.event-card {
-    width: calc(100% + var(--open-extra, 0px));
-    margin-inline: calc(var(--open-extra, 0px) / -2);
-}
-
-.thread--timeline .thread__item.is-open > button.event-card:hover {
-    transform: none;
-}
-
-.thread--timeline .thread__item.is-open ~ .thread__item {
-    translate: calc(var(--open-extra, 0px) / 2) 0;
-}
-
-.thread--timeline .thread__item:has(~ .thread__item.is-open) {
-    translate: calc(var(--open-extra, 0px) / -2) 0;
-}
-
-.thread--timeline .thread__item.is-open,
-.thread--timeline .thread__item.is-open + .thread__item {
-    --prev-extra: calc(var(--open-extra, 0px) / 2);
-}
-
-/* The inside: the mini timeline over the stop's page. It fades in once the card has started to
-   widen, and out at once when it closes. */
-.card-inside {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
-    overflow: hidden;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 140ms ease, visibility 0s 140ms;
-}
-
-.is-open .card-inside {
-    opacity: 1;
-    visibility: visible;
-    transition: opacity 280ms ease 180ms, visibility 0s;
-}
-
-.card-stage {
-    display: grid;
-    flex: 1;
-    min-height: 0;
-    perspective: 800px;
-}
-
-.card-stage .card-page {
-    gap: 0.25rem;
-}
-
-/* The mini timeline: a dot per stop on a thin line, like the big one, with the stretch already
-   travelled in navy. Labels sit under the dots and are cut short with an ellipsis when long; the
-   page below names the stop in full. */
-.mini-thread {
-    --dot: 0.625rem;
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(var(--stops), minmax(0, 1fr));
-}
-
-.mini-thread::before,
-.mini-thread::after {
-    content: "";
-    position: absolute;
-    top: calc(var(--dot) / 2 - 1px);
-    left: calc(50% / var(--stops));
-    height: 2px;
-    border-radius: 1px;
-}
-
-.mini-thread::before {
-    right: calc(50% / var(--stops));
-    background: var(--color-axis);
-}
-
-.mini-thread::after {
-    width: calc((100% - 100% / var(--stops)) * var(--progress, 0));
-    background: var(--color-brand);
-    transition: width 420ms var(--open-ease);
-}
-
-.mini-stop {
-    position: relative;
-    z-index: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.3125rem;
-    min-width: 0;
-    cursor: pointer;
-}
-
-.mini-stop__dot {
-    width: var(--dot);
-    height: var(--dot);
-    border: 2px solid var(--color-axis);
-    border-radius: 50%;
-    background: var(--color-surface);
-    transition: border-color 200ms ease, background-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
-}
-
-.mini-stop:hover .mini-stop__dot {
-    border-color: var(--color-brand);
-    transform: scale(1.25);
-}
-
-.mini-stop.is-done .mini-stop__dot,
-.mini-stop.is-current .mini-stop__dot {
-    border-color: var(--color-brand);
-    background: var(--color-brand);
-}
-
-.mini-stop.is-current .mini-stop__dot {
-    box-shadow: 0 0 0 2px var(--color-surface), 0 0 0 3.5px var(--color-brand);
-}
-
-.mini-stop__label {
-    max-width: 100%;
-    padding-inline: 0.125rem;
-    overflow: hidden;
-    color: var(--color-muted);
-    font-size: 0.625rem;
-    line-height: 0.75rem;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    transition: color 200ms ease;
-}
-
-.mini-stop:hover .mini-stop__label,
-.mini-stop.is-current .mini-stop__label {
-    color: var(--color-ink);
-}
-
-.mini-stop.is-current .mini-stop__label {
-    font-weight: 700;
-}
-
-/* The pager: back, "1 / 3", forward, under a faint rule. */
-.card-pager {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-top: 0.125rem;
-    padding-top: 0.375rem;
-    border-top: 1px solid var(--color-border);
-}
-
-.card-pager__btn {
-    display: grid;
-    place-items: center;
-    width: 1.375rem;
-    height: 1.375rem;
-    color: var(--color-brand);
-    font-size: 0.9375rem;
-    font-weight: 700;
-    line-height: 1;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-pill);
-    background: var(--color-surface);
-    cursor: pointer;
-    transition: border-color 160ms ease, background-color 160ms ease;
-}
-
-.card-pager__btn:hover {
-    border-color: var(--color-brand);
-}
-
-.card-pager__btn.is-disabled {
-    opacity: 0.35;
-    cursor: default;
-    pointer-events: none;
-}
-
-.card-pager__count {
-    color: var(--color-muted);
-    font-size: 0.6875rem;
-    font-variant-numeric: tabular-nums;
-}
-
-/* On the navy Today card. */
-.thread__item--today .card-page__label,
-.thread__item--today .card-pager__count {
-    color: rgb(245 245 245 / 0.75);
-}
-
-.thread__item--today .card-page__text,
-.thread__item--today .card-page__heading,
-.thread__item--today .mini-stop:hover .mini-stop__label,
-.thread__item--today .mini-stop.is-current .mini-stop__label {
-    color: var(--color-on-brand);
-}
-
-.thread__item--today .mini-stop__label {
-    color: rgb(245 245 245 / 0.75);
-}
-
-.thread__item--today .mini-thread::before {
-    background: rgb(245 245 245 / 0.3);
-}
-
-.thread__item--today .mini-thread::after {
-    background: var(--color-on-brand);
-}
-
-.thread__item--today .mini-stop__dot {
-    border-color: rgb(245 245 245 / 0.5);
-    background: var(--color-brand);
-}
-
-.thread__item--today .mini-stop:hover .mini-stop__dot,
-.thread__item--today .mini-stop.is-done .mini-stop__dot,
-.thread__item--today .mini-stop.is-current .mini-stop__dot {
-    border-color: var(--color-on-brand);
-    background: var(--color-on-brand);
-}
-
-.thread__item--today .mini-stop.is-current .mini-stop__dot {
-    box-shadow: 0 0 0 2px var(--color-brand), 0 0 0 3.5px var(--color-on-brand);
-}
-
-.thread__item--today .card-pager {
-    border-top-color: rgb(245 245 245 / 0.25);
-}
-
-.thread__item--today .card-pager__btn {
-    color: var(--color-brand);
-    border-color: transparent;
 }

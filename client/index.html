@@ -5,412 +5,203 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
-    <meta name="description" content="Portfolio of Tony Nguyen, an accountant who also builds software: projects, a timeline of work and learning, and how to get in touch.">
+    <meta name="description" content="Portfolio of Tony, an accountant moving into software engineering: projects, a timeline of work and learning, and how to get in touch.">
     <link rel="canonical" href="https://nutritiousblueberrymuffins.github.io/personal-website/">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#ffead1">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Tony Nguyen | Accountant and Software Engineer">
-    <meta property="og:description" content="Portfolio of Tony Nguyen, an accountant who also builds software: projects, a timeline of work and learning, and how to get in touch.">
+    <meta property="og:title" content="Tony | Accountant and Aspiring Software Engineer">
+    <meta property="og:description" content="Portfolio of Tony, an accountant moving into software engineering: projects, a timeline of work and learning, and how to get in touch.">
     <meta property="og:url" content="https://nutritiousblueberrymuffins.github.io/personal-website/">
-    <meta property="og:site_name" content="Tony Nguyen">
+    <meta property="og:site_name" content="Tony's portfolio">
     <meta property="og:image" content="https://nutritiousblueberrymuffins.github.io/personal-website/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Tony Nguyen, accountant and software engineer: “Balanced books and working code.” beside a short thread of About me, Projects and Timeline cards.">
+    <meta property="og:image:alt" content="Tony, accountant and aspiring software engineer">
     <meta name="twitter:card" content="summary_large_image">
-    <title>Tony Nguyen | Accountant and Software Engineer</title>
+    <title>Tony | Accountant and Aspiring Software Engineer</title>
     <link rel="stylesheet" href="./src/styles/designtoken.css">
-    <link rel="stylesheet" href="./src/styles/site.css">
-    <link rel="stylesheet" href="./src/styles/motion.css">
     <link rel="stylesheet" href="./src/styles/animations.css">
-    <!-- Turns on the page's motion (motion.css / motion.js) before the first paint, unless the
-         visitor prefers reduced motion. -->
-    <script>
-        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.documentElement.classList.add('motion-ok');
-        }
-        // The site map comes first on every load (site-map.js opens it and takes this off again),
-        // so the page stays out of sight until then. A link straight to a section (#timeline, say)
-        // skips it.
-        if (!window.location.hash) {
-            document.documentElement.classList.add('map-first');
-        }
-    </script>
+    <link rel="stylesheet" href="./src/styles/site.css">
+    <link rel="stylesheet" href="./src/styles/hero.css">
 </head>
 
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- The whole page in one box, so "My story" can tilt it back like a sheet on a desk
-         (my-story.js). Nothing else depends on it. -->
-    <div class="page">
-
     <header class="site-header">
-        <div class="container">
-            <a class="wordmark" href="#top"><span aria-hidden="true">✦  </span>Tony Nguyen</a>
-            <nav aria-label="Primary navigation">
-                <ul class="nav-links">
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#projects">Projects</a></li>
-                    <li><a href="#timeline">Timeline</a></li>
-                    <li><a href="#contact">Contact</a></li>
-                    <!-- The Python mind map page (python-mindmap/). -->
-                    <li><a href="python-mindmap/" data-track-mindmap="nav">Python notemap 😂</a></li>
-                    <!-- site-map.js shows this: the whole site as a hand-drawn map to click through. -->
-                    <li><button class="nav-map" type="button" id="site-map-open" aria-haspopup="dialog" hidden>Map</button></li>
-                    <!-- Resume: put resume.pdf in client/public/ and remove "hidden" here and on the
-                         hero's "Download resume" button. -->
-                    <li hidden><a class="nav-resume" href="/resume.pdf" target="_blank" rel="noopener">Resume<span aria-hidden="true">  ↗</span></a></li>
-                </ul>
-            </nav>
-        </div>
+        <nav class="navigation" aria-label="Primary navigation">
+            <a class="logo" href="#about">nutritiousblueberrymuffins</a>
+
+            <ul class="nav-links"> 
+                <li><a class="active" href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="./timeline/">Timeline</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
     </header>
-
-    <!-- "My story": my-story.js turns this into the tab in the middle of the header and the 3D
-         panel it opens. The first <p> is the greeting, shown as the panel's title; the rest are
-         the story, a paragraph each; the <a class="journey__cta"> is the button at the bottom.
-         Edit the words freely. -->
-    <template id="my-story">
-        <p>hey, i'm tony 👋</p>
-        <p>if you clicked on this card you're probably curious about me.</p>
-        <p>so i didn't start out in software at all. i was an accounting kid who barely knew what coding was. freshman year i tried it anyway and signed up for intro to c++, and it did not go well. on literally the first assignment i couldn't even figure out how to run the program. before that i'd only touched python, which has a run button you just click, and c++ didn't have one. i spent hours trying to figure out why it wouldn't run and never really recovered after that. i flunked the class and went back to accounting.</p>
-        <p>fast forward to friendsgiving, where i met these guys who turned out to be part of a student innovation program funded by northrop grumman, where students run their own projects and startups tied to the company. one of them was the president of the program, and he started showing me all the stuff they were building. the most surprising one was mr. wheely, a floating trash interceptor that eats trash out of the water. they just kept showing me projects, and eventually i gave coding another try.</p>
-        <p>i remember trying to figure out why i failed the first time and what i could do differently to learn the material better. that's when i started making <a href="python-mindmap/">note maps</a>, these 2d canvases that give you the freedom to do pretty much whatever you want, and that's how i'd take my notes. i also started talking to the guys more, telling them what i was studying, and they'd give me advice on what to do next. we started hanging out more, they introduced me to more people, and that's when i started getting introduced to projects and realized how much fun it was.</p>
-        <p>at one of my internships (a research co-op) we were trying to build an autonomous aircraft. i remember having no clue what i was doing, so during the internship i'd literally take notes in these ginormous note maps so i could understand why they were doing things the way they were.</p>
-        <p>when i used to take notes, i'd literally just open up google docs and write down whatever they told me, and i don't think i was really absorbing the material that well. that's what inspired the big note maps, and i wanted the site's theme to represent them, since they're how i documented and understood different disciplines of software engineering. i don't think learning is a linear path, and there's no one conventional way to do it, so the theme of this site is supposed to be a real-time look at how i've been trying to learn software engineering.</p>
-        <a class="journey__cta" href="python-mindmap/">see my python note map<span aria-hidden="true">  →</span></a>
-    </template>
-
-    <!-- "To-do list": todo-list.js turns this into the tab on the left of the header and the
-         drawer it opens, a read-only checklist: the things I'm working through to learn software
-         engineering, in order. Each <li> is an item: data-done ticks it off, data-when is the
-         short note on its right (optional), and a <span class="todo-item__links"> holds links to
-         the material. Edit the words freely. -->
-    <template id="todo-list">
-        <ul>
-            <li data-done>Basic computer shortcuts, and how to use a computer without being a boomer <span class="todo-item__links"><a href="https://support.microsoft.com/en-us/windows/" target="_blank" rel="noopener">Windows</a> · <a href="https://support.apple.com/guide/mac-help/welcome/mac" target="_blank" rel="noopener">Mac</a> · <a href="https://help.ubuntu.com/" target="_blank" rel="noopener">Ubuntu</a></span></li>
-            <li data-done data-when="Jul 2026"><cite>Code: The Hidden Language of Computer Hardware and Software</cite></li>
-            <li><cite>Computer Systems: A Programmer’s Perspective</cite> <span class="todo-item__links"><a href="https://www.cs.cmu.edu/afs/cs/academic/class/15213-f15/www/" target="_blank" rel="noopener">CMU 15-213</a></span></li>
-            <li>Exploring How Computers Work <span class="todo-item__links"><a href="https://www.youtube.com/watch?v=QZwneRb-zqA" target="_blank" rel="noopener">YouTube</a></span></li>
-            <li>Crash Course Computer Science <span class="todo-item__links"><a href="https://www.youtube.com/playlist?list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo" target="_blank" rel="noopener">YouTube playlist</a></span></li>
-            <li>Build a Modern Computer from First Principles: From Nand to Tetris <span class="todo-item__links"><a href="https://www.coursera.org/learn/build-a-computer" target="_blank" rel="noopener">Coursera</a></span></li>
-            <li data-done data-when="Jan 2026">Start Harvard’s CS50</li>
-            <li><cite>C Programming: A Modern Approach</cite>, or <cite>Beej’s Guide to C Programming</cite></li>
-            <li>Tutorial on pointers and arrays in C <span class="todo-item__links"><a href="https://github.com/jflaherty/ptrtut13" target="_blank" rel="noopener">GitHub</a></span></li>
-            <li data-done data-when="Summer 2026">Work through the foundations: HTML, CSS, JavaScript, Python and C</li>
-            <li data-done data-when="Oct 2026">Learn Git and GitHub</li>
-            <li data-when="almost">Data structures <span class="todo-item__links"><a href="https://www.tableau.com/learn/articles/books-about-data-structures-algorithms" target="_blank" rel="noopener">books to pick from</a></span></li>
-            <li data-done>Networking</li>
-            <li data-done>Terminal</li>
-            <li data-done>Web development</li>
-            <li data-done>Databases basics and SQL</li>
-            <li data-done>Computer architecture</li>
-            <li>Linux and operating systems</li>
-            <li>Teach Yourself Computer Science <span class="todo-item__links"><a href="https://teachyourselfcs.com/" target="_blank" rel="noopener">teachyourselfcs.com</a></span></li>
-        </ul>
-    </template>
 
     <main id="main" tabindex="-1">
 
-        <section class="hero" id="top" aria-labelledby="intro-title">
-            <div class="container">
-                <div class="hero__top">
-                    <!-- Photo frame: a slideshow under the name tag. photo-slides.js shows one photo at a
-                         time and wires the arrows, the counter, clicking or swiping the photo and the
-                         arrow keys (it loops). Without the script the first photo shows.
-                         To add a photo: put it in client/public/assets/photos/ and copy a .photo__slide.
-                         object-position steers the crop; data-fit="contain" keeps a wide shot whole over
-                         a blurred copy of itself (the .photo__fill image). -->
-                    <div class="photo dot-grid" id="photo">
-                        <div class="photo__slides" id="photo-slides" role="group" aria-label="Photos of Tony">
-                            <div class="photo__slide" data-fit="contain">
-                                <img class="photo__fill" src="/assets/photos/stadium-suite.webp" alt="" aria-hidden="true">
-                                <img src="/assets/photos/stadium-suite.webp" alt="A group of nine students posing together in a stadium suite, several in Maryland red." width="1280" height="720" fetchpriority="high">
-                            </div>
-                            <div class="photo__slide">
-                                <img src="/assets/photos/couch-selfie.jpg" alt="Tony and a friend smiling for a selfie on a couch." width="800" height="1067" loading="lazy" style="object-position: 50% 100%">
-                            </div>
-                            <div class="photo__slide">
-                                <img src="/assets/photos/rainy-day.jpg" alt="Tony and a friend sharing a red and black umbrella on a rainy city sidewalk." width="800" height="1422" loading="lazy" style="object-position: 50% 20%">
-                            </div>
-                            <div class="photo__slide">
-                                <img src="/assets/photos/seds-lab.jpg" alt="Two students at a cluttered electronics bench in the SEDS@UMD lab, one typing on a laptop." width="1280" height="960" loading="lazy" style="object-position: 13% 50%">
-                            </div>
-                            <div class="photo__slide" data-fit="contain">
-                                <img class="photo__fill" src="/assets/photos/halloween.jpg" alt="" aria-hidden="true" loading="lazy">
-                                <img src="/assets/photos/halloween.jpg" alt="Tony in a white T-shirt and cap with a friend in face paint at a Halloween party." width="1438" height="960" loading="lazy">
-                            </div>
-                            <div class="photo__slide">
-                                <img src="/assets/photos/networking.jpg" alt="Tony and a friend with name tags at an event, high above the Baltimore skyline." width="590" height="787" loading="lazy" style="object-position: 50% 0%">
-                            </div>
+        <section class="hero" id="about" aria-labelledby="intro-title">
+            <div class="profile-column">
+                <div class="portrait-slides" role="region" aria-roledescription="carousel" aria-label="Portraits">
+                    <div class="portrait-slide is-active" role="tabpanel" id="portrait-slide-1" aria-roledescription="slide" aria-label="1 of 3">
+                        <img src="/assets/portraits/portrait-1.svg" alt="Portrait placeholder 1" width="542" height="470" fetchpriority="high">
+                    </div>
+                    <div class="portrait-slide" role="tabpanel" id="portrait-slide-2" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
+                        <img src="/assets/portraits/portrait-2.svg" alt="Portrait placeholder 2" width="542" height="470">
+                    </div>
+                    <div class="portrait-slide" role="tabpanel" id="portrait-slide-3" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
+                        <img src="/assets/portraits/portrait-3.svg" alt="Portrait placeholder 3" width="542" height="470">
+                    </div>
+                </div>
+
+                <div class="portrait-pagination" role="tablist" aria-label="Choose portrait">
+                    <button type="button" role="tab" aria-selected="true" aria-controls="portrait-slide-1" aria-label="Portrait 1"></button>
+                    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="portrait-slide-2" aria-label="Portrait 2"></button>
+                    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="portrait-slide-3" aria-label="Portrait 3"></button>
+                </div>
+                <div class="introduction-caption">
+                    <h1 id="intro-title">Hello, I'm <span>Tony</span></h1>
+                    <p>Accountant | Aspiring Software Engineer</p>
+                </div>
+
+                <div class="profile-actions">
+                    <div class="social-links" aria-label="Social links">
+                        <a href="https://github.com/nutritiousblueberrymuffins" aria-label="GitHub" target="_blank" rel="noopener">
+                            <img src="/assets/hero/svg-previews/github-icon.svg" alt="" width="23" height="23">
+                        </a>
+                        <a href="https://www.linkedin.com/in/tonyngyn/" aria-label="LinkedIn" target="_blank" rel="noopener">
+                            <img src="/assets/hero/svg-previews/linkedin-icon.svg" alt="" width="23" height="23">
+                        </a>
+                        <a href="mailto:tonynscholar@gmail.com" aria-label="Email">
+                            <img src="/assets/hero/svg-previews/mail-icon.svg" alt="" width="23" height="23">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="showcase-column">
+                <div class="music-player" role="region" aria-label="Music player">
+                    <div class="record" aria-hidden="true"><img src="/assets/hero/vinyl.svg" alt="" width="156" height="137" fetchpriority="high"></div>
+                    <div class="track-window">
+                        <p class="track-eyebrow" id="track-status" aria-live="polite">PAUSED</p>
+                        <p class="track-title"><span aria-hidden="true">&#9835;</span> <span id="track-name">Loading</span> <span aria-hidden="true">&#9835;</span></p>
+                        <p class="track-artist" id="track-artist"></p>
+                        <input type="range" id="progress" min="0" max="100" value="0" step="0.1" aria-label="Track position" aria-valuetext="0:00 of 0:00">
+                        <div class="track-times" aria-hidden="true">
+                            <span id="current-time">0:00</span>
+                            <span id="duration">0:00</span>
                         </div>
-                        <div class="photo__controls" role="group" aria-label="Move through the photos" hidden>
-                            <button class="arrow-button photo__arrow" type="button" id="photo-prev" aria-label="Previous photo" aria-controls="photo-slides">
-                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <div class="playback-controls" role="group" aria-label="Playback controls">
+                            <button type="button" id="prev-track" aria-label="Previous track">
+                                <img src="/assets/hero/svg-previews/previous-track.svg" alt="" width="18" height="18">
                             </button>
-                            <p class="photo__count" id="photo-count" aria-hidden="true"></p>
-                            <button class="arrow-button photo__arrow" type="button" id="photo-next" aria-label="Next photo" aria-controls="photo-slides">
-                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            </button>
+                            <button class="playback-toggle" type="button" id="play-pause" aria-label="Play" aria-pressed="false"><img src="/assets/hero/svg-previews/play.svg" alt="" width="18" height="18"></button>
+                            <button type="button" id="next-track" aria-label="Next track"><img src="/assets/hero/svg-previews/next-track.svg" alt="" width="18" height="18"></button>
                         </div>
-                        <p class="visually-hidden" id="photo-status" role="status" aria-live="polite"></p>
-                        <div class="event-card">
-                            <p class="event-card__date">2026</p>
-                            <p class="event-card__title">Tony Nguyen</p>
-                            <p class="event-card__type">Accountant  ·  Software engineer</p>
+                        <p class="track-credit" id="track-credit"></p>
+                    </div>
+                </div>
+
+                
+                <div class="animation-panel" id="showcase" role="region" aria-roledescription="carousel" aria-label="Animation showcase">
+                    <figure class="showcase-slide is-active" aria-roledescription="slide" aria-label="1 of 3: Balanced books">
+                        <div class="ledger" aria-hidden="true">
+                            <div class="ledger__row ledger__head"><span>Account</span><span>Debit</span><span>Credit</span></div>
+                            <div class="ledger__row"><span>Cash</span><span>1,200</span><span></span></div>
+                            <div class="ledger__row"><span>Revenue</span><span></span><span>1,200</span></div>
+                            <div class="ledger__row"><span>Equipment</span><span>800</span><span></span></div>
+                            <div class="ledger__row"><span>Cash</span><span></span><span>800</span></div>
+                            <div class="ledger__row ledger__total"><span>Balanced <span class="ledger__check">&#10003;</span></span><span>2,000</span><span>2,000</span></div>
                         </div>
-                    </div>
-
-                    <div class="intro">
-                        <p class="label-section">Accountant  ·  Software engineer</p>
-                        <h1 class="display-hero" id="intro-title">Balanced books<br> and working code.</h1>
-                        <p class="body-large">Hello, I'm Tony. I work in accounting and also build software, and this site is my thread: who I am, what I've built, and where it is going next.</p>
-                        <div class="actions">
-                            <a class="button button--primary" href="#projects">View projects</a>
-                            <a class="button button--secondary" href="/resume.pdf" target="_blank" rel="noopener" hidden>Download resume</a>
+                        <figcaption>Balanced books</figcaption>
+                    </figure>
+                    <figure class="showcase-slide" aria-roledescription="slide" aria-label="2 of 3: Growth" aria-hidden="true">
+                        <div class="bars" aria-hidden="true">
+                            <div class="bars__bar"><i></i>2021</div>
+                            <div class="bars__bar"><i></i>2022</div>
+                            <div class="bars__bar"><i></i>2023</div>
+                            <div class="bars__bar"><i></i>2024</div>
+                            <div class="bars__bar"><i></i>2025</div>
+                            <div class="bars__bar"><i></i>2026</div>
                         </div>
-                        <ul class="social" aria-label="Elsewhere">
-                            <li><a class="icon-link" href="https://github.com/nutritiousblueberrymuffins" target="_blank" rel="noopener"><img src="/assets/icons/github.svg" alt="" width="20" height="20"><span>GitHub</span></a></li>
-                            <li><a class="icon-link" href="https://www.linkedin.com/in/tonyngyn/" target="_blank" rel="noopener"><img src="/assets/icons/linkedin.svg" alt="" width="20" height="20"><span>LinkedIn</span></a></li>
-                            <li><a class="icon-link" href="mailto:tonynscholar@gmail.com"><img src="/assets/icons/mail.svg" alt="" width="20" height="20"><span>Email</span></a></li>
-                            <!-- Phone: set the tel: number and remove "hidden" (also on the contact card). -->
-                            <li hidden><a class="icon-link" href="tel:"><img src="/assets/icons/phone.svg" alt="" width="20" height="20"><span>Phone</span></a></li>
-                        </ul>
-                    </div>
+                        <figcaption>Growth</figcaption>
+                    </figure>
+                    <figure class="showcase-slide" aria-roledescription="slide" aria-label="3 of 3: Code" aria-hidden="true">
+                        <pre class="typewriter" aria-hidden="true"><code><span class="typewriter__line"><span class="kw">const</span> entries = ledger.read(<span class="str">'2026-Q3'</span>);</span><span class="typewriter__line"><span class="kw">const</span> debits = total(entries, <span class="str">'debit'</span>);</span><span class="typewriter__line"><span class="kw">const</span> credits = total(entries, <span class="str">'credit'</span>);</span><span class="typewriter__line">assert(debits === credits); <span class="comment">// balanced</span></span></code></pre>
+                        <figcaption>Code</figcaption>
+                    </figure>
                 </div>
-
-                <nav class="thread-nav" aria-labelledby="thread-nav-title">
-                    <p class="label-section" id="thread-nav-title">On this thread</p>
-                    <!-- The thread drifts slowly to the left, forever (hero-thread.js repeats the four
-                         cards so it never runs out). Hovering eases it to a stop, dragging or swiping
-                         moves it, and tabbing to a card stops it and brings that card into view. -->
-                    <div class="thread-marquee" id="thread-marquee">
-                    <ol class="thread thread--nav" id="thread-nav-track">
-                        <li class="thread__item thread__item--above" style="--col: 1">
-                            <a class="event-card" data-track-section="about" href="#about">
-                                <span class="event-card__date">01</span>
-                                <span class="event-card__title">About me</span>
-                                <span class="event-card__type">Who I am and how I got here<span aria-hidden="true">  →</span></span>
-                            </a>
-                            <span class="thread__tick" aria-hidden="true"></span>
-                            <span class="thread__dot" aria-hidden="true"></span>
-                        </li>
-                        <li class="thread__item thread__item--below" style="--col: 2">
-                            <a class="event-card" data-track-section="projects" href="#projects">
-                                <span class="event-card__date">02</span>
-                                <span class="event-card__title">Projects</span>
-                                <span class="event-card__type">What I’ve worked on<span aria-hidden="true">  →</span></span>
-                            </a>
-                            <span class="thread__tick" aria-hidden="true"></span>
-                            <span class="thread__dot" aria-hidden="true"></span>
-                        </li>
-                        <li class="thread__item thread__item--above" style="--col: 3">
-                            <a class="event-card" data-track-section="timeline" href="#timeline">
-                                <span class="event-card__date">03</span>
-                                <span class="event-card__title">Timeline</span>
-                                <span class="event-card__type">The road so far<span aria-hidden="true">  →</span></span>
-                            </a>
-                            <span class="thread__tick" aria-hidden="true"></span>
-                            <span class="thread__dot" aria-hidden="true"></span>
-                        </li>
-                        <li class="thread__item thread__item--below" style="--col: 4">
-                            <a class="event-card" data-track-section="contact" href="#contact">
-                                <span class="event-card__date">04</span>
-                                <span class="event-card__title">Contact</span>
-                                <span class="event-card__type">Let’s talk<span aria-hidden="true">  →</span></span>
-                            </a>
-                            <span class="thread__tick" aria-hidden="true"></span>
-                            <span class="thread__dot" aria-hidden="true"></span>
-                        </li>
-                    </ol>
-                    </div>
-                </nav>
-            </div>
-        </section>
-
-        <section class="band" id="about" aria-labelledby="about-title">
-            <div class="container about">
-                <div class="about__aside">
-                    <div class="glance" id="glance">
-                        <h3>At a glance</h3>
-                        <dl>
-                            <div><dt>Background</dt><dd>Accounting</dd></div>
-                            <div><dt>Focus</dt><dd>Front-end and tooling</dd></div>
-                            <div><dt>Stack</dt><dd>JavaScript, TypeScript, Vite, Git</dd></div>
-                            <div><dt>Next</dt><dd>Software engineering roles</dd></div>
-                        </dl>
-                    </div>
-                    <!-- The Python mind map: a page of its own (python-mindmap/), with the drawing in
-                         Excalidraw's viewer. -->
-                    <a class="icon-link about__mindmap" href="python-mindmap/" data-track-mindmap="about">
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 10h-4.5M10 10h4.5M10 10V5M10 10v5M3 10a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0Zm9 0a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0ZM7.5 5a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0Zm0 10a2.5 2.5 0 1 1 5 0 2.5 2.5 0 0 1-5 0Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-                        My Python notes as a mind map<span aria-hidden="true">  →</span>
-                    </a>
-                </div>
-
-                <div class="about__text">
-                    <p class="label-section">About me</p>
-                    <h2 class="heading-section" id="about-title">An accountant who also ships code.</h2>
-                    <p class="body-large">I work in accounting, where I care about systems that balance, records that can be audited, and work that someone else can pick up later. I bring the same habits to the software I write.</p>
-                    <p class="body-large">Alongside my accounting work, I build careful apps in JavaScript and TypeScript, and I keep track of both on this site, one entry on the thread at a time.</p>
+                <div class="showcase-controls" role="group" aria-label="Showcase navigation">
+                    <button type="button" id="showcase-prev" aria-label="Previous animation"><img src="/assets/hero/svg-previews/previous-animation.svg" alt="" width="22" height="22"></button>
+                    <button type="button" id="showcase-next" aria-label="Next animation"><img src="/assets/hero/svg-previews/next-animation.svg" alt="" width="22" height="22"></button>
                 </div>
             </div>
         </section>
 
-        <section class="band" id="projects" aria-labelledby="projects-title">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="label-section">Projects</p>
-                    <h2 class="heading-section" id="projects-title">What I’ve worked on.</h2>
-                    <p class="body-large">Built while working in both accounting and software.</p>
-                </div>
-
-                <!-- A sideways row of project cards (two at a time, one on phones). The arrows step
-                     one card at a time; it also scrolls by swipe, trackpad and keyboard.
-                     project-carousel.js wires the arrows and hides each at its end. -->
-                <div class="project-carousel">
-                <div class="project-grid" id="project-track">
-                    <a class="project-card" data-track-project="notestudo" href="https://notestudo.com/" target="_blank" rel="noopener">
-                        <img class="project-card__image" src="/assets/projects/notestudo.jpg" alt="NoTestudo’s home page: a plush turtle in glasses waving on a campus lawn, beside the headline “We said October 31. We’re a turtle.”" width="960" height="540" loading="lazy" decoding="async">
-                        <p class="project-card__eyebrow">01  ·  iPhone app</p>
-                        <h3 class="project-card__title">NoTestudo</h3>
-                        <p class="project-card__description">A free iPhone habit tracker that counts your visits for you: goals become places to visit more or less, with streaks, badges and friend groups. Built at the University of Maryland.</p>
-                        <p class="project-card__tech">iOS  ·  Location-based  ·  Habit tracking</p>
-                        <p class="project-card__link">Visit notestudo.com<span aria-hidden="true">  →</span></p>
-                    </a>
-
-                    <a class="project-card" data-track-project="nexus" href="https://trynexus.cc/" target="_blank" rel="noopener">
-                        <img class="project-card__image" src="/assets/projects/nexus.jpg" alt="Nexus’s home page: the headline “See how the work was made.” above a teacher’s Work check view of a class lab report." width="960" height="540" loading="lazy" decoding="async">
-                        <p class="project-card__eyebrow">02  ·  Education</p>
-                        <h3 class="project-card__title">Nexus</h3>
-                        <p class="project-card__description">A Work check for middle and high school teachers: it replays how each assignment was written and asks students to explain their work in their own words.</p>
-                        <p class="project-card__tech">Browser extension  ·  Canvas  ·  Word for the web</p>
-                        <p class="project-card__link">Visit trynexus.cc<span aria-hidden="true">  →</span></p>
-                    </a>
-
-                    <a class="project-card" data-track-project="this-website" href="https://github.com/nutritiousblueberrymuffins/personal-website" target="_blank" rel="noopener">
-                        <img class="project-card__image" src="/assets/projects/personal-website.jpg" alt="This site’s home page: the headline “Balanced books and working code.” beside a photo frame, on a dot-grid background." width="960" height="540" loading="lazy" decoding="async">
-                        <p class="project-card__eyebrow">03  ·  Portfolio</p>
-                        <h3 class="project-card__title">This website</h3>
-                        <p class="project-card__description">A Vite front end deployed to GitHub Pages by GitHub Actions, with a drifting dot-grid background and a data-driven timeline.</p>
-                        <p class="project-card__tech">Vite  ·  GitHub Actions  ·  JavaScript</p>
-                        <p class="project-card__link">Open on GitHub<span aria-hidden="true">  →</span></p>
-                    </a>
-                </div>
-                    <button class="arrow-button project-arrow project-arrow--prev" type="button" id="project-prev" aria-label="Previous project" aria-controls="project-track" hidden>
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </button>
-                    <button class="arrow-button project-arrow project-arrow--next" type="button" id="project-next" aria-label="Next project" aria-controls="project-track" hidden>
-                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                    </button>
-                </div>
+        <section class="projects-section" id="projects" aria-labelledby="projects-title">
+            <div class="section-heading">
+                <h2 id="projects-title">My Projects</h2>
+                <p>Things I have built while moving from accounting into software.</p>
             </div>
-        </section>
 
-        <section class="band" id="timeline" aria-labelledby="timeline-title">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="label-section">Timeline</p>
-                    <h2 class="heading-section" id="timeline-title">The road so far: my software journey.</h2>
-                    <p class="body-large">What I’ve studied, built and worked on, in the order it happened.</p>
-                </div>
-
-                <div class="timeline-controls">
-                    <div class="timeline-arrows" role="group" aria-label="Move through the timeline">
-                        <button class="arrow-button" type="button" id="timeline-prev" aria-label="Previous entry">
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </button>
-                        <button class="arrow-button" type="button" id="timeline-next" aria-label="Next entry">
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 15L12.5 10L7.5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </button>
+            <div class="project-grid">
+                <a class="project-card" href="https://notestudo.com/" target="_blank" rel="noopener">
+                    <div class="project-icon" aria-hidden="true">
+                        <img src="/assets/hero/svg-previews/taxcalc.svg" alt="" width="28" height="28">
                     </div>
-                    <p class="timeline-position" id="timeline-position" aria-hidden="true"></p>
-                    <!-- Shown by timeline.js: it rewinds the thread back through every entry to where the
-                         journey began. -->
-                    <button class="chip timeline-start" type="button" id="timeline-start" hidden>
-                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3v10M13 3.5 6.5 8l6.5 4.5v-9Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        Back to the start
-                    </button>
-                    <!-- Shown by timeline.js: it brings the thread back to the present, the "You are
-                         here" card. -->
-                    <button class="chip timeline-now" type="button" id="timeline-now" hidden>
-                        <span class="timeline-now__dot" aria-hidden="true"></span>
-                        Jump to now
-                    </button>
-                    <!-- site-map.js shows this: it opens the site map (hand-drawn, to pan, zoom,
-                         rearrange, draw on and click through) zoomed in on the timeline. -->
-                    <button class="chip timeline-map-open" type="button" id="timeline-map-open" hidden>
-                        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.5 3.5 5.5 2l5 2 4-1.5v10L10.5 14l-5-2-4 1.5v-10ZM5.5 2v10M10.5 4v10" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-                        Open as a map
-                    </button>
-                    <p class="timeline-hint"><span class="hint-pointer">Drag the thread or use the arrows</span><span class="hint-touch">Swipe the thread or use the arrows</span></p>
-                </div>
+                    <h3>NoTestudo</h3>
+                    <p>A free iPhone habit tracker that counts your visits for you: goals become places to visit more or less, with streaks, badges and friend groups. Built at the University of Maryland.</p>
+                    <p class="project-card__tech">iOS &middot; Location-based &middot; Habit tracking</p>
+                </a>
 
-                <!-- Filled by timeline.js from src/data/timeline.json: drag or swipe it, step through it
-                     with the arrows or the arrow keys, and the selected entry's details show below. -->
-                <!-- An endless strip: the track repeats the entries in both directions. Keyboard and
-                     screen-reader users move through it with the arrows or the arrow keys on this
-                     focusable region; the details panel below announces the selected entry. -->
-                <div class="thread-scroll" id="timeline-viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Timeline. Use the left and right arrow keys to move through the entries.">
-                    <ol class="thread thread--timeline" id="timeline-thread" aria-hidden="true"></ol>
-                </div>
+                <a class="project-card" href="https://trynexus.cc/" target="_blank" rel="noopener">
+                    <div class="project-icon" aria-hidden="true">
+                        <img src="/assets/hero/svg-previews/ledgercode.svg" alt="" width="28" height="28">
+                    </div>
+                    <h3>Nexus</h3>
+                    <p>A Work check for middle and high school teachers: it replays how each assignment was written and asks students to explain their work in their own words.</p>
+                    <p class="project-card__tech">Browser extension &middot; Canvas &middot; Word for the web</p>
+                </a>
 
-                <div class="timeline-detail" id="timeline-detail" aria-live="polite"></div>
+                <a class="project-card" href="https://github.com/nutritiousblueberrymuffins/personal-website" target="_blank" rel="noopener">
+                    <div class="project-icon" aria-hidden="true">
+                        <img src="/assets/hero/svg-previews/auditengine.svg" alt="" width="28" height="28">
+                    </div>
+                    <h3>This website</h3>
+                    <p>A Vite front end deployed to GitHub Pages by GitHub Actions, with a music player, an animated hero and a data-driven timeline.</p>
+                    <p class="project-card__tech">Vite &middot; GitHub Actions &middot; JavaScript</p>
+                </a>
             </div>
         </section>
 
-        <section class="band contact" id="contact" aria-labelledby="contact-title">
-            <div class="container">
-                <div class="section-heading">
-                    <p class="label-section">Contact</p>
-                    <h2 class="heading-section" id="contact-title">Let’s talk.</h2>
-                    <p class="body-large">Email is the fastest way to reach me. I usually reply within a day.</p>
-                </div>
+        <section class="contact-section" id="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">Contact Me</h2>
+            <address>
+                <a href="mailto:tonynscholar@gmail.com">tonynscholar@gmail.com</a>
+                <a href="https://github.com/nutritiousblueberrymuffins" target="_blank" rel="noopener">github.com/nutritiousblueberrymuffins</a>
+                <a href="https://www.linkedin.com/in/tonyngyn/" target="_blank" rel="noopener">linkedin.com/in/tonyngyn</a>
+            </address>
 
-                <ul class="contact-grid">
-                    <li>
-                        <a class="contact-card" data-track-contact="email" href="mailto:tonynscholar@gmail.com">
-                            <img src="/assets/icons/mail.svg" alt="" width="20" height="20">
-                            <span class="label-section">Email</span>
-                            <span class="contact-card__value">tonynscholar@gmail.com</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="contact-card" data-track-contact="linkedin" href="https://www.linkedin.com/in/tonyngyn/" target="_blank" rel="noopener">
-                            <img src="/assets/icons/linkedin.svg" alt="" width="20" height="20">
-                            <span class="label-section">LinkedIn</span>
-                            <span class="contact-card__value">linkedin.com/in/tonyngyn</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a class="contact-card" data-track-contact="github" href="https://github.com/nutritiousblueberrymuffins" target="_blank" rel="noopener">
-                            <img src="/assets/icons/github.svg" alt="" width="20" height="20">
-                            <span class="label-section">GitHub</span>
-                            <span class="contact-card__value">nutritiousblueberrymuffins</span>
-                        </a>
-                    </li>
-                    <li hidden>
-                        <a class="contact-card" data-track-contact="phone" href="tel:">
-                            <img src="/assets/icons/phone.svg" alt="" width="20" height="20">
-                            <span class="label-section">Phone</span>
-                            <span class="contact-card__value"></span>
-                        </a>
-                    </li>
-                </ul>
+            <div class="social-links contact-socials" aria-label="Social links">
+                <a href="https://github.com/nutritiousblueberrymuffins" aria-label="GitHub" target="_blank" rel="noopener">
+                    <img src="/assets/hero/svg-previews/github-icon.svg" alt="" width="23" height="23">
+                </a>
+                <a href="https://www.linkedin.com/in/tonyngyn/" aria-label="LinkedIn" target="_blank" rel="noopener">
+                    <img src="/assets/hero/svg-previews/linkedin-icon.svg" alt="" width="23" height="23">
+                </a>
+                <a href="mailto:tonynscholar@gmail.com" aria-label="Email">
+                    <img src="/assets/hero/svg-previews/mail-icon.svg" alt="" width="23" height="23">
+                </a>
             </div>
+
+            <p class="footer-line">Creating Financial Systems Through Code</p>
         </section>
     </main>
-
-    <footer class="site-footer">
-        <div class="container">
-            <p>Creating Financial Systems Through Code</p>
-            <p>© 2026 Tony Nguyen  ·  Built with Vite, hosted on GitHub Pages</p>
-        </div>
-    </footer>
-
-    </div>
 
     <script type="module" src="./src/scripts/main.js"></script>
     <script type="module" src="./src/scripts/home.js"></script>

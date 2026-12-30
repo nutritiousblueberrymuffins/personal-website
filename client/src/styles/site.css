@@ -48,11 +48,10 @@
 }
 
 .profile-column,
-.showcase-column {
+.intro {
     min-width: 0;
 }
 
-.introduction-caption h1 span,
 .resume-button {
     min-width: 120px;
     min-height: 53px;
@@ -102,7 +101,7 @@
 
 .projects-section {
     width: min(100% - 9.5rem, 1288px);
-    margin: 6.2rem auto 6rem;
+    margin: 3.75rem auto;
 }
 
 .section-heading {
@@ -125,11 +124,17 @@
     color: var(--muted);
 }
 
+#projects-title {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 6px;
+}
+
 .project-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.4rem;
-    margin-top: 3.55rem;
+    margin-top: 2rem;
 }
 
 .project-card {
@@ -146,18 +151,13 @@
     box-shadow: 0 18px 35px rgba(187, 0, 0, 0.16);
 }
 
-.project-icon {
-    width: 53px;
-    height: 53px;
-    display: grid;
-    place-items: center;
+.project-card__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
     border-radius: 12px;
-    background: rgba(255, 255, 255, 0.1);
-}
-
-.project-icon img {
-    width: 28px;
-    height: 28px;
 }
 
 .project-card h3 {
@@ -175,8 +175,7 @@
 }
 
 .contact-section {
-    min-height: 485px;
-    padding: 6.25rem 1.5rem 3rem;
+    padding: 3.25rem 1.5rem 2rem;
     border-top: 1px solid var(--line);
     text-align: center;
 }
@@ -184,7 +183,7 @@
 .contact-section address {
     display: flex;
     flex-direction: column;
-    margin-top: 1.9rem;
+    margin-top: 1.4rem;
     color: var(--muted);
     font-size: 1.35rem;
     font-style: normal;
@@ -198,29 +197,24 @@
 
 .contact-socials {
     justify-content: center;
-    margin-top: 3.5rem;
+    margin-top: 1.4rem;
 }
 
+/* The 404 page's message. */
 .footer-line {
     margin: 3.8rem 0 0;
     color: var(--muted);
     font-size: 1.25rem;
 }
 
-/* Hero layout follows the supplied 1440 x 760 reference. */
+/* Hero: photos on the left, the introduction centred beside them. */
 .hero {
     width: min(calc(100% - 114px), 1326px);
     margin: 29px auto 0;
     display: grid;
-    grid-template-columns: minmax(0, 542fr) minmax(0, 699fr);
-    gap: clamp(32px, 5.7vw, 82px);
-    align-items: start;
-}
-.portrait-placeholder {
-    width: 100%;
-    aspect-ratio: 542 / 470;
-    border: 2px solid var(--black);
-    background: #f0ddc5;
+    grid-template-columns: minmax(0, 460fr) minmax(0, 781fr);
+    gap: clamp(32px, 5vw, 72px);
+    align-items: center;
 }
 .portrait-pagination {
     display: flex;
@@ -228,8 +222,30 @@
     gap: 0;
     margin-top: 6px;
 }
-.introduction-caption { margin-top: 22px; text-align: center; }
-.introduction-caption h1 {
+/* Under the photos: what I do on the left edge, links on the right edge. Wraps when narrow. */
+.profile-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px 12px;
+    margin-top: 14px;
+}
+.profile-role {
+    margin: 0;
+    color: var(--muted);
+    font-size: clamp(16px, 1.3vw, 18px);
+    line-height: 1.35;
+}
+.profile-role strong,
+.profile-role span { display: block; }
+.profile-role strong {
+    color: var(--red-text);
+    font-size: 1.25em;
+    font-weight: 800;
+}
+.profile-bar .social-links { gap: 10px; }
+.intro h1 {
     margin: 0;
     color: var(--black);
     font-size: clamp(36px, 4.45vw, 64px);
@@ -237,107 +253,22 @@
     line-height: 1.1;
     letter-spacing: -0.025em;
 }
-.introduction-caption p {
-    margin: 8px 0 0;
-    color: var(--red-text);
-    font-size: clamp(16px, 1.75vw, 25px);
-    font-weight: 800;
-    line-height: 1.25;
+.intro p {
+    max-width: 64ch;
+    margin: 1em 0 0;
+    font-size: clamp(16px, 1.55vw, 22px);
+    font-weight: 400;
+    line-height: 1.6;
 }
-.profile-actions { display: flex; justify-content: center; margin-top: 32px; }
-.hero .social-links { gap: 41px; }
-.hero .social-links a { width: 45px; height: 45px; }
-.music-player {
-    display: grid;
-    grid-template-columns: 156px minmax(0, 1fr);
-    gap: 8px;
-    align-items: center;
-    min-height: 137px;
-    color: #111827;
-}
-.record {
-    width: 156px;
-    aspect-ratio: 156 / 137;
-    background: #090b0c;
-    border-radius: 50%;
-}
-.record img { display: block; width: 100%; height: 100%; }
-.track-window { min-width: 0; }
-.track-eyebrow {
-    margin: 0 0 4px;
-    color: var(--muted);
-    font-size: 12px;
-    font-weight: 700;
-}
-.track-title { margin: 0; font-size: 20px; font-weight: 700; line-height: 1.25; }
-.track-progress { height: 6px; margin-top: 16px; border-radius: 3px; background: #f3f4f6; overflow: hidden; }
-.track-progress span { display: block; height: 100%; width: 44.3%; border-radius: inherit; background: var(--red); }
-.track-times { display: flex; justify-content: space-between; margin-top: 8px; color: var(--muted); font-size: 12px; font-weight: 600; }
-.playback-controls { display: flex; justify-content: center; gap: 12px; margin-top: 5px; }
-.playback-controls button {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 26px;
-    padding: 2px;
-    border: 1px solid #f3f4f6;
-    border-radius: 20px;
-    color: #111827;
-    background: white;
-    box-shadow: 0 2px 4px #00000012;
-}
-.playback-controls .playback-toggle { width: 44px; background: var(--red); border-color: var(--red); box-shadow: none; }
-.playback-controls img { width: 18px; height: 18px; }
-.animation-panel {
-    width: 100%;
-    aspect-ratio: 699 / 454;
-    margin-top: 35px;
-    display: grid;
-    place-items: center;
-    border: 2px solid var(--black);
-    overflow: hidden;
-    border-radius: 0;
-    color: #f4f2ef;
-    background: #f0ddc5;
-    font-size: clamp(36px, 4.45vw, 64px);
-    font-weight: 900;
-}
-.animation-panel span { animation: none; }
-.showcase-controls { display: flex; gap: 11px; margin-top: 22px; }
-.showcase-controls button {
-    display: grid;
-    place-items: center;
-    width: 45px;
-    height: 44px;
-    padding: 0;
-    border: 0;
-    border-radius: 50%;
-    color: white;
-    background: #060202;
-}
-.showcase-controls img { width: 22px; height: 22px; }
-.hero button:disabled { opacity: 1; cursor: default; }
 .hero a:focus-visible { outline: 3px solid var(--red); outline-offset: 5px; }
 @media (max-width: 1100px) {
-    .hero { width: calc(100% - 64px); gap: 32px; }
-    .music-player { grid-template-columns: 112px minmax(0, 1fr); }
-    .record { width: 112px; }
-    .track-title { font-size: 16px; }
-    .hero .social-links { gap: 28px; }
+    .hero { width: calc(100% - 64px); grid-template-columns: minmax(0, 542fr) minmax(0, 699fr); gap: 32px; }
 }
 @media (max-width: 760px) {
-    .hero { width: min(calc(100% - 32px), 620px); grid-template-columns: 1fr; margin-top: 24px; gap: 36px; }
-    .portrait-placeholder { aspect-ratio: 542 / 470; }
-    .introduction-caption h1 { font-size: clamp(36px, 8vw, 56px); }
-    .introduction-caption p { font-size: clamp(16px, 3.5vw, 22px); }
-    .profile-actions { flex-direction: row; align-items: center; margin-top: 28px; }
-    .music-player { grid-template-columns: 112px minmax(0, 1fr); }
-    .animation-panel { margin-top: 24px; font-size: clamp(36px, 8vw, 56px); }
-}
-@media (max-width: 400px) {
-    .music-player { grid-template-columns: 84px minmax(0, 1fr); }
-    .record { width: 84px; }
-    .track-title { font-size: 14px; }
+    .hero { width: min(calc(100% - 32px), 620px); grid-template-columns: 1fr; margin-top: 24px; gap: 28px; }
+    .intro h1 { font-size: clamp(36px, 8vw, 56px); }
+    .profile-bar .social-links { gap: 8px; }
+    .hero .social-links a { width: 38px; height: 38px; }
 }
 
 /* Project cards are links to their repositories (phase 4). */
@@ -348,14 +279,6 @@
 .project-card:focus-visible {
     outline: 3px solid var(--black);
     outline-offset: 4px;
-}
-
-.project-card__tech {
-    margin: 1.1rem 0 0;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
 }
 
 /* ---------- Responsive layout ----------
@@ -394,12 +317,12 @@
 
     .projects-section {
         width: min(100% - 2rem, 620px);
-        margin-top: 5rem;
+        margin-top: 3rem;
     }
 
     .project-grid {
         grid-template-columns: 1fr;
-        margin-top: 2.5rem;
+        margin-top: 1.75rem;
     }
 
     .project-card {
@@ -407,8 +330,7 @@
     }
 
     .contact-section {
-        min-height: 0;
-        padding-top: 4.5rem;
+        padding-top: 2.75rem;
     }
 }
 

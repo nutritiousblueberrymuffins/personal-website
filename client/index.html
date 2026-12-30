@@ -5,22 +5,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="light">
-    <meta name="description" content="Portfolio of Tony, an accountant moving into software engineering: projects, a timeline of work and learning, and how to get in touch.">
+    <meta name="description" content="Portfolio of Tony, an accounting student moving into software engineering: projects and how to get in touch.">
     <link rel="canonical" href="https://nutritiousblueberrymuffins.github.io/personal-website/">
     <meta name="theme-color" content="#ffead1">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Tony | Accountant and Aspiring Software Engineer">
-    <meta property="og:description" content="Portfolio of Tony, an accountant moving into software engineering: projects, a timeline of work and learning, and how to get in touch.">
+    <meta property="og:title" content="Tony | Accounting Student and Aspiring Software Engineer">
+    <meta property="og:description" content="Portfolio of Tony, an accounting student moving into software engineering: projects and how to get in touch.">
     <meta property="og:url" content="https://nutritiousblueberrymuffins.github.io/personal-website/">
     <meta property="og:site_name" content="Tony's portfolio">
     <meta property="og:image" content="https://nutritiousblueberrymuffins.github.io/personal-website/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="Tony, accountant and aspiring software engineer">
+    <meta property="og:image:alt" content="Tony, accounting student and aspiring software engineer">
     <meta name="twitter:card" content="summary_large_image">
-    <title>Tony | Accountant and Aspiring Software Engineer</title>
+    <title>Tony | Accounting Student and Aspiring Software Engineer</title>
     <link rel="stylesheet" href="./src/styles/designtoken.css">
     <link rel="stylesheet" href="./src/styles/animations.css">
     <link rel="stylesheet" href="./src/styles/site.css">
@@ -37,7 +37,6 @@
             <ul class="nav-links"> 
                 <li><a class="active" href="#about">About</a></li>
                 <li><a href="#projects">Projects</a></li>
-                <li><a href="./timeline/">Timeline</a></li>
                 <li><a href="#contact">Contact</a></li>
             </ul>
         </nav>
@@ -47,29 +46,33 @@
 
         <section class="hero" id="about" aria-labelledby="intro-title">
             <div class="profile-column">
-                <div class="portrait-slides" role="region" aria-roledescription="carousel" aria-label="Portraits">
-                    <div class="portrait-slide is-active" role="tabpanel" id="portrait-slide-1" aria-roledescription="slide" aria-label="1 of 3">
-                        <img src="/assets/portraits/portrait-1.svg" alt="Portrait placeholder 1" width="542" height="470" fetchpriority="high">
+                <!-- To add a photo: put it in client/public/assets/photos/, copy a .portrait-slide and add a
+                     dot below. object-position steers the crop; data-fit="contain" keeps a wide shot whole
+                     over a blurred copy of itself (the .portrait-slide__fill image). -->
+                <div class="portrait-slides" role="region" aria-roledescription="carousel" aria-label="Photos of Tony">
+                    <div class="portrait-slide is-active" role="tabpanel" id="portrait-slide-1" aria-roledescription="slide" aria-label="1 of 4" data-fit="contain">
+                        <img class="portrait-slide__fill" src="/assets/photos/stadium-suite.webp" alt="" aria-hidden="true">
+                        <img src="/assets/photos/stadium-suite.webp" alt="A group of nine students posing together in a stadium suite, several in Maryland red." width="1280" height="720" fetchpriority="high">
                     </div>
-                    <div class="portrait-slide" role="tabpanel" id="portrait-slide-2" aria-roledescription="slide" aria-label="2 of 3" aria-hidden="true">
-                        <img src="/assets/portraits/portrait-2.svg" alt="Portrait placeholder 2" width="542" height="470">
+                    <div class="portrait-slide" role="tabpanel" id="portrait-slide-2" aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+                        <img src="/assets/photos/couch-selfie.jpg" alt="Tony and a friend smiling for a selfie on a couch." width="800" height="1067" loading="lazy" style="object-position: 50% 100%">
                     </div>
-                    <div class="portrait-slide" role="tabpanel" id="portrait-slide-3" aria-roledescription="slide" aria-label="3 of 3" aria-hidden="true">
-                        <img src="/assets/portraits/portrait-3.svg" alt="Portrait placeholder 3" width="542" height="470">
+                    <div class="portrait-slide" role="tabpanel" id="portrait-slide-3" aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+                        <img src="/assets/photos/rainy-day.jpg" alt="Tony and a friend sharing a red and black umbrella on a rainy city sidewalk." width="800" height="1422" loading="lazy" style="object-position: 50% 20%">
+                    </div>
+                    <div class="portrait-slide" role="tabpanel" id="portrait-slide-4" aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
+                        <img src="/assets/photos/seds-lab.jpg" alt="Two students at a cluttered electronics bench in the SEDS@UMD lab, one typing on a laptop." width="1280" height="960" loading="lazy" style="object-position: 13% 50%">
                     </div>
                 </div>
 
-                <div class="portrait-pagination" role="tablist" aria-label="Choose portrait">
-                    <button type="button" role="tab" aria-selected="true" aria-controls="portrait-slide-1" aria-label="Portrait 1"></button>
-                    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="portrait-slide-2" aria-label="Portrait 2"></button>
-                    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="portrait-slide-3" aria-label="Portrait 3"></button>
+                <div class="portrait-pagination" role="tablist" aria-label="Choose photo">
+                    <button type="button" role="tab" aria-selected="true" aria-controls="portrait-slide-1" aria-label="Photo 1"></button>
+                    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="portrait-slide-2" aria-label="Photo 2"></button>
+                    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="portrait-slide-3" aria-label="Photo 3"></button>
+                    <button type="button" role="tab" aria-selected="false" tabindex="-1" aria-controls="portrait-slide-4" aria-label="Photo 4"></button>
                 </div>
-                <div class="introduction-caption">
-                    <h1 id="intro-title">Hello, I'm <span>Tony</span></h1>
-                    <p>Accountant | Aspiring Software Engineer</p>
-                </div>
-
-                <div class="profile-actions">
+                <div class="profile-bar">
+                    <p class="profile-role"><strong>Accounting Student</strong> <span>Aspiring Software Engineer</span></p>
                     <div class="social-links" aria-label="Social links">
                         <a href="https://github.com/nutritiousblueberrymuffins" aria-label="GitHub" target="_blank" rel="noopener">
                             <img src="/assets/hero/svg-previews/github-icon.svg" alt="" width="23" height="23">
@@ -84,108 +87,40 @@
                 </div>
             </div>
 
-            <div class="showcase-column">
-                <div class="music-player" role="region" aria-label="Music player">
-                    <div class="record" aria-hidden="true"><img src="/assets/hero/vinyl.svg" alt="" width="156" height="137" fetchpriority="high"></div>
-                    <div class="track-window">
-                        <p class="track-eyebrow" id="track-status" aria-live="polite">PAUSED</p>
-                        <p class="track-title"><span aria-hidden="true">&#9835;</span> <span id="track-name">Loading</span> <span aria-hidden="true">&#9835;</span></p>
-                        <p class="track-artist" id="track-artist"></p>
-                        <input type="range" id="progress" min="0" max="100" value="0" step="0.1" aria-label="Track position" aria-valuetext="0:00 of 0:00">
-                        <div class="track-times" aria-hidden="true">
-                            <span id="current-time">0:00</span>
-                            <span id="duration">0:00</span>
-                        </div>
-                        <div class="playback-controls" role="group" aria-label="Playback controls">
-                            <button type="button" id="prev-track" aria-label="Previous track">
-                                <img src="/assets/hero/svg-previews/previous-track.svg" alt="" width="18" height="18">
-                            </button>
-                            <button class="playback-toggle" type="button" id="play-pause" aria-label="Play" aria-pressed="false"><img src="/assets/hero/svg-previews/play.svg" alt="" width="18" height="18"></button>
-                            <button type="button" id="next-track" aria-label="Next track"><img src="/assets/hero/svg-previews/next-track.svg" alt="" width="18" height="18"></button>
-                        </div>
-                        <p class="track-credit" id="track-credit"></p>
-                    </div>
-                </div>
-
-                
-                <div class="animation-panel" id="showcase" role="region" aria-roledescription="carousel" aria-label="Animation showcase">
-                    <figure class="showcase-slide is-active" aria-roledescription="slide" aria-label="1 of 3: Balanced books">
-                        <div class="ledger" aria-hidden="true">
-                            <div class="ledger__row ledger__head"><span>Account</span><span>Debit</span><span>Credit</span></div>
-                            <div class="ledger__row"><span>Cash</span><span>1,200</span><span></span></div>
-                            <div class="ledger__row"><span>Revenue</span><span></span><span>1,200</span></div>
-                            <div class="ledger__row"><span>Equipment</span><span>800</span><span></span></div>
-                            <div class="ledger__row"><span>Cash</span><span></span><span>800</span></div>
-                            <div class="ledger__row ledger__total"><span>Balanced <span class="ledger__check">&#10003;</span></span><span>2,000</span><span>2,000</span></div>
-                        </div>
-                        <figcaption>Balanced books</figcaption>
-                    </figure>
-                    <figure class="showcase-slide" aria-roledescription="slide" aria-label="2 of 3: Growth" aria-hidden="true">
-                        <div class="bars" aria-hidden="true">
-                            <div class="bars__bar"><i></i>2021</div>
-                            <div class="bars__bar"><i></i>2022</div>
-                            <div class="bars__bar"><i></i>2023</div>
-                            <div class="bars__bar"><i></i>2024</div>
-                            <div class="bars__bar"><i></i>2025</div>
-                            <div class="bars__bar"><i></i>2026</div>
-                        </div>
-                        <figcaption>Growth</figcaption>
-                    </figure>
-                    <figure class="showcase-slide" aria-roledescription="slide" aria-label="3 of 3: Code" aria-hidden="true">
-                        <pre class="typewriter" aria-hidden="true"><code><span class="typewriter__line"><span class="kw">const</span> entries = ledger.read(<span class="str">'2026-Q3'</span>);</span><span class="typewriter__line"><span class="kw">const</span> debits = total(entries, <span class="str">'debit'</span>);</span><span class="typewriter__line"><span class="kw">const</span> credits = total(entries, <span class="str">'credit'</span>);</span><span class="typewriter__line">assert(debits === credits); <span class="comment">// balanced</span></span></code></pre>
-                        <figcaption>Code</figcaption>
-                    </figure>
-                </div>
-                <div class="showcase-controls" role="group" aria-label="Showcase navigation">
-                    <button type="button" id="showcase-prev" aria-label="Previous animation"><img src="/assets/hero/svg-previews/previous-animation.svg" alt="" width="22" height="22"></button>
-                    <button type="button" id="showcase-next" aria-label="Next animation"><img src="/assets/hero/svg-previews/next-animation.svg" alt="" width="22" height="22"></button>
-                </div>
+            <div class="intro">
+                <h1 id="intro-title">Hello, I'm Tony!</h1>
+                <p>I'm an accounting student with a strong passion for software engineering. My journey into tech wasn't traditional. I didn't start out in software at all. Not long ago, I was just an accounting student who barely knew what a line of code looked like. My goal is to learn more about software engineering and accounting to further my career in both fields!</p>
             </div>
         </section>
 
         <section class="projects-section" id="projects" aria-labelledby="projects-title">
             <div class="section-heading">
                 <h2 id="projects-title">My Projects</h2>
-                <p>Things I have built while moving from accounting into software.</p>
             </div>
 
             <div class="project-grid">
                 <a class="project-card" href="https://notestudo.com/" target="_blank" rel="noopener">
-                    <div class="project-icon" aria-hidden="true">
-                        <img src="/assets/hero/svg-previews/taxcalc.svg" alt="" width="28" height="28">
-                    </div>
+                    <img class="project-card__image" src="/assets/projects/notestudo.jpg" alt="NoTestudo’s home page: a plush turtle in glasses waving on a campus lawn, beside the headline “We said October 31. We’re a turtle.”" width="960" height="540" loading="lazy" decoding="async">
                     <h3>NoTestudo</h3>
                     <p>A free iPhone habit tracker that counts your visits for you: goals become places to visit more or less, with streaks, badges and friend groups. Built at the University of Maryland.</p>
-                    <p class="project-card__tech">iOS &middot; Location-based &middot; Habit tracking</p>
                 </a>
 
                 <a class="project-card" href="https://trynexus.cc/" target="_blank" rel="noopener">
-                    <div class="project-icon" aria-hidden="true">
-                        <img src="/assets/hero/svg-previews/ledgercode.svg" alt="" width="28" height="28">
-                    </div>
+                    <img class="project-card__image" src="/assets/projects/nexus.jpg" alt="Nexus’s home page: the headline “See how the work was made.” above a teacher’s Work check view of a class lab report." width="960" height="540" loading="lazy" decoding="async">
                     <h3>Nexus</h3>
                     <p>A Work check for middle and high school teachers: it replays how each assignment was written and asks students to explain their work in their own words.</p>
-                    <p class="project-card__tech">Browser extension &middot; Canvas &middot; Word for the web</p>
                 </a>
 
                 <a class="project-card" href="https://github.com/nutritiousblueberrymuffins/personal-website" target="_blank" rel="noopener">
-                    <div class="project-icon" aria-hidden="true">
-                        <img src="/assets/hero/svg-previews/auditengine.svg" alt="" width="28" height="28">
-                    </div>
+                    <img class="project-card__image" src="/assets/projects/personal-website.jpg" alt="This site’s home page: a photo of Tony and friends beside a short introduction, on a sandy background." width="960" height="540" loading="lazy" decoding="async">
                     <h3>This website</h3>
-                    <p>A Vite front end deployed to GitHub Pages by GitHub Actions, with a music player, an animated hero and a data-driven timeline.</p>
-                    <p class="project-card__tech">Vite &middot; GitHub Actions &middot; JavaScript</p>
+                    <p>A Vite front end deployed to GitHub Pages by GitHub Actions, with a photo slideshow and no framework.</p>
                 </a>
             </div>
         </section>
 
         <section class="contact-section" id="contact" aria-labelledby="contact-title">
             <h2 id="contact-title">Contact Me</h2>
-            <address>
-                <a href="mailto:tonynscholar@gmail.com">tonynscholar@gmail.com</a>
-                <a href="https://github.com/nutritiousblueberrymuffins" target="_blank" rel="noopener">github.com/nutritiousblueberrymuffins</a>
-                <a href="https://www.linkedin.com/in/tonyngyn/" target="_blank" rel="noopener">linkedin.com/in/tonyngyn</a>
-            </address>
 
             <div class="social-links contact-socials" aria-label="Social links">
                 <a href="https://github.com/nutritiousblueberrymuffins" aria-label="GitHub" target="_blank" rel="noopener">
@@ -199,7 +134,11 @@
                 </a>
             </div>
 
-            <p class="footer-line">Creating Financial Systems Through Code</p>
+            <address>
+                <a href="mailto:tonynscholar@gmail.com">tonynscholar@gmail.com</a>
+                <a href="https://github.com/nutritiousblueberrymuffins" target="_blank" rel="noopener">github.com/nutritiousblueberrymuffins</a>
+                <a href="https://www.linkedin.com/in/tonyngyn/" target="_blank" rel="noopener">linkedin.com/in/tonyngyn</a>
+            </address>
         </section>
     </main>
 

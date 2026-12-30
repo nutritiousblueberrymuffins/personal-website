@@ -1,7 +1,7 @@
 # Personal Website — Plan (approved 2026-11-05)
 
 Status: **approved 2026-11-05** with the recommended choices, hosting changed to GitHub Pages the same day.
-Phases 0 to 6 are done, except for content that needs files or facts from Tony: the resume PDF, real portrait photos, and real timeline entries (the sample entries are drafts, shown in local development only). The site is live at https://nutritiousblueberrymuffins.github.io/personal-website/. The polish checks and Lighthouse scores are recorded in the README.
+Phases 0 to 6 are done, except for content that needs files or facts from Tony: the resume PDF and real timeline entries (the sample entries are drafts, shown in local development only). The site is live at https://nutritiousblueberrymuffins.github.io/personal-website/. The polish checks and Lighthouse scores are recorded in the README.
 
 ## Hosting change (2026-11-05)
 

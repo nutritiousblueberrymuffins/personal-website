@@ -132,9 +132,10 @@
 
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.4rem;
-    margin-top: 2rem;
+    max-width: 940px;
+    margin: 2rem auto 0;
 }
 
 .project-card {
@@ -167,7 +168,6 @@
 }
 
 .project-card p {
-    max-width: 330px;
     margin: 1.25rem 0 0;
     font-size: 0.93rem;
     font-weight: 400;
